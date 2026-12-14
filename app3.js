@@ -205,7 +205,7 @@ let FOLDERS=store.get('folders',null)||[{id:'user',n:'Личные',k:'type',on:
 let FILTERS=[];
 function syncFilters(){FILTERS=[['all','Все'],...FOLDERS.filter(f=>f.on).map(f=>[f.id,f.n]),...(CHATS.some(c=>c.arch&&!c.gone)?[['arch','Архив']]:[])]}syncFilters();
 const match=(c,f)=>{if(f==='arch')return !!c.arch;if(c.arch)return false;if(f==='all')return true;const fo=FOLDERS.find(x=>x.id===f);if(fo&&fo.k==='custom')return fo.ids.includes(c.id);return f==='user'?(c.t==='user'||c.t==='saved'||c.t==='bot'):c.t===f};
-const sorted=()=>CHATS.filter(c=>!c.gone).slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||last(b).t-last(a).t);
+const sorted=()=>CHATS.filter(c=>!c.gone&&(!c.hid||S.hidOpen)).slice().sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||last(b).t-last(a).t);
 function buildTabs(){$('#tabs').innerHTML=FILTERS.map(([k,n])=>`<button class="tab" data-f="${k}">${n}<b class="cnt" hidden></b></button>`).join('')+'<i class="ink"></i>'}
 function updateTabs(){
   FILTERS.forEach(([k])=>{const t=$(`.tab[data-f="${k}"]`);if(!t)return;const u=CHATS.filter(c=>!c.gone&&!c.muted&&c.unread&&match(c,k)).length,b=$('.cnt',t),prev=+b.textContent||0;
@@ -270,7 +270,8 @@ function msgHTML(c,x,f){
   if(grp&&!x.out)b+=`<div class="sender" style="color:${NC[hash(x.f)%NC.length]}">${esc(PEOPLE[x.f].n)}</div>`;
   if(x.fwd)b+=`<div class="fwd">Переслано от<small>${esc(x.fwd)}</small></div>`;
   if(x.reU){const r=c.msgs.find(y=>y.uid===x.reU);if(r)b+=`<div class="rq" data-go="${r.uid}"><i></i><div><b>${esc(nameOf(c,r))}</b><span>${esc(previewOf(r))}</span></div></div>`}
-  if(x.photo)b+=`<div class="ph" data-ph="${x.photo}" data-s="${x.uid}">${phIn(x.photo,x.uid)}</div>`;
+  if(x.photo&&x.stk&&/^data:image\//.test(x.photo))b+=`<img class="o10stk" src="${x.photo}" alt="Стикер">`;
+  else if(x.photo)b+=`<div class="ph" data-ph="${x.photo}" data-s="${x.uid}">${phIn(x.photo,x.uid)}</div>`;
   if(x.ce&&CE[x.ce])b+=`<div class="cebig" data-cebig="${x.ce}">${ceH(x.ce)}</div>`;
   if(x.vid)b+=vidHTML(x);
   if(x.voice)b+=`<div class="vc"><button class="pl" aria-label="Воспроизвести"><span class="ic-play">${I('play')}</span><span class="ic-pause">${I('pause')}</span></button><div class="wf">${wave(x.uid,x.wave)}</div><div class="vi"><small>${mmss(x.voice)}</small><button class="vs" data-vs>${S.vsp}×</button></div></div>`;
