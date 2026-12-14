@@ -118,5 +118,16 @@ o.addEventListener('click',ev=>{if(ev.target===o)closeNet();else netClick(ev)});
 function closeNet(){stopScan();cancelPending();if(NET.el){NET.el.remove();NET.el=null}}
 ORB.openNet=openNet;
 function rowsHTML(){const f=(($('#nfind',NET.el)||{}).value||'').toLowerCase(),ks=Object.keys(PEOPLE).filter(k=>PEOPLE[k].net&&(!f||(PEOPLE[k].n+' '+PEOPLE[k].u).toLowerCase().indexOf(f)>=0));return ks.length?ks.map(k=>{const p=PEOPLE[k];return`<div class='nrow'><span>${esc(p.n)} <small>${p.u?'@'+esc(p.u):''} ${CONN[k]?'· в сети':''}</small></span><button data-open='${k}'>Чат</button><button data-del='${k}'>${NET.cd===k?'Точно?':'Удалить'}</button></div>`}).join(''):`<p class='nsub'>Контактов нет. Пригласите друга по QR-коду.</p>`}
+function netRender(listOnly){const o=NET.el;if(!o)return;if(listOnly){const l=$('#nlist',o);if(l){l.innerHTML=rowsHTML();return}}
+const tabs=[['f','Друзья'],['g','Группа'],['p','ПК'],['a','Аккаунт']].map(t=>`<button data-tab='${t[0]}' class='${NET.tab===t[0]?'on':''}'>${t[1]}</button>`).join('');
+const back=`<button class='nbk' data-home>Назад</button>`,vid=`<video id='nvid' class='nvid' playsinline muted hidden></video>`;
+let b='';
+if(NET.tab==='f'){
+if(NET.scr==='home')b=`<input class='nin' id='nfind' type='text' placeholder='Поиск контактов'><div id='nlist'>${rowsHTML()}</div><button class='nbtn' data-inv>Пригласить друга</button><button class='nbtn gh' data-join>Ввести код друга</button>`;
+else if(NET.scr==='inv')b=`<p class='nsub'>1. Покажите этот QR другу или отправьте ему код.</p>${NET.offer?`<div class='nqr'>${ORBQR.svg(NET.offer)}</div><button class='nbtn gh' data-copy='o'>Скопировать код</button><p class='nsub'>2. Отсканируйте QR друга с ответом или вставьте его код.</p>${vid}<button class='nbtn gh' data-scan>Сканировать</button><textarea class='nin' id='nin' rows='3' placeholder='Код ответа'></textarea><button class='nbtn' data-conn>Подключить</button>`:`<p class='nsub'>Готовим код…</p>`}${back}`;
+else b=`<p class='nsub'>${NET.ans?'Покажите этот QR другу и подождите подключения.':'Отсканируйте QR друга или вставьте код приглашения.'}</p>${NET.ans?`<div class='nqr'>${ORBQR.svg(NET.ans)}</div><button class='nbtn gh' data-copy='a'>Скопировать код</button>`:`${vid}<button class='nbtn gh' data-scan>Сканировать</button><textarea class='nin' id='nin' rows='3' placeholder='Код приглашения'></textarea><button class='nbtn' data-gen>Продолжить</button>`}${back}`}
+else if(NET.tab==='g'){const ks=Object.keys(CONN).filter(k=>PEOPLE[k]);b=ks.length?`<input class='nin' id='ngn' type='text' maxlength='40' placeholder='Название группы'><p class='nsub'>Участники (только те, кто сейчас в сети):</p>${ks.map(k=>`<label class='nrow'><input type='checkbox' data-gm='${k}'><span>${esc(PEOPLE[k].n)}</span></label>`).join('')}<button class='nbtn' data-mkg>Создать группу</button><p class='nsub'>Группа работает через ваше устройство: оно пересылает сообщения участникам.</p>`:`<p class='nsub'>Сначала подключите хотя бы одного друга на вкладке «Друзья».</p>`}
+/*TABS*/
+o.innerHTML=`<div class='nbox'><div class='ntabs'>${tabs}</div>${NET.err?`<p class='nerr'>${esc(NET.err)}</p>`:''}${NET.msg?`<p class='nok'>${esc(NET.msg)}</p>`:''}${b}</div>`}
 /*END*/
 }
