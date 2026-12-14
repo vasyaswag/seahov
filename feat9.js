@@ -45,27 +45,28 @@ async function acceptAnswer(code){if(!PENDING)throw new Error('no offer');await 
 async function mkAnswer(code){const pc=new RTCPeerConnection({iceServers:ICE}),st={pc,rx:{}};pc.ondatachannel=e=>{st.dc=e.channel;wire(st)};await pc.setRemoteDescription({type:'offer',sdp:unpack(code)});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);return pack('answer',pc.localDescription.sdp)}
 function cancelPending(){if(PENDING){try{PENDING.pc.close()}catch(e){}PENDING=null}}
 function wire(st){const dc=st.dc;dc.onopen=async()=>{if(PENDING===st)PENDING=null;tx(st,await helloMsg())};dc.onmessage=e=>{if(typeof e.data==='string')onNet(st,JSON.parse(e.data)).catch(()=>{})};dc.onclose=()=>gone(st);st.pc.onconnectionstatechange=()=>{if(st.pc.connectionState==='failed'){toast('Не удалось соединиться: сеть блокирует прямое соединение');gone(st)}}}
-function gone(st){if(st.k&&CONN[st.k]===st){delete CONN[st.k];const p=PEOPLE[st.k];if(p){p.on=0;p.s='не в сети'}delete ACTP[st.k];renderList();if(NET.el)netRender(true)}}
+function gone(st){if(st.k&&CONN[st.k]===st){delete CONN[st.k];const p=PEOPLE[st.k];if(p){p.on=0;p.s='был(а) в сети в '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}delete ACTP[st.k];renderList();if(NET.el)netRender(true)}}
 const CH=12000;
 function sendImg(st,x){const d=x.photo,n=Math.ceil(d.length/CH);if(!tx(st,{t:'img',id:x.uid,n}))return false;for(let i=0;i<n;i++)tx(st,{t:'ic',id:x.uid,i,d:d.slice(i*CH,(i+1)*CH)});return true}
 function setAct(k,a){if(a&&typeof a.n==='string'){ACTS['r_'+k]={ty:'custom',name:'Активность',ico:'star',g:['#2563eb','#06b6d4'],d1:a.n.slice(0,60),d2:'',el:0};ACTP[k]={k:'r_'+k,s:Date.now()}}else delete ACTP[k]}
-async function onNet(st,m){
+async function onNet(st,m){const now=Date.now();st.w=(st.w||[]).filter(t=>now-t<1000);st.w.push(now);if(st.w.length>60)return;if(m.t==='ping'){tx(st,{t:'pong'});return}if(m.t==='pong'){st.pong=now;return}
 if(m.t==='hello'){if(typeof m.id!=='string'||m.id.length<4||m.id.length>24||m.id===MYID)return;
 const k='p_'+m.id;let ok=false;if(m.pub&&m.sig)ok=await verStr(m.pub,m.sig,m.id+'|'+m.n);
 const kk=store.get('pk',{});if(ok){const old=kk[m.id];if(old&&(old.x!==m.pub.x||old.y!==m.pub.y)){toast('Внимание: ключ контакта '+String(m.n).slice(0,30)+' изменился');ok=false}else if(!old){kk[m.id]={x:m.pub.x,y:m.pub.y};store.set('pk',kk)}}
-st.k=k;CONN[k]=st;const was=!!PEOPLE[k];
+st.k=k;st.pong=Date.now();CONN[k]=st;const was=!!PEOPLE[k];
 PEOPLE[k]=Object.assign(PEOPLE[k]||{},{n:String(m.n||'Без имени').slice(0,40),s:'в сети',on:1,u:String(m.u||'').slice(0,32),bio:String(m.bio||'').slice(0,200),net:1,vk:ok?1:0});AVA[k]=cleanImg(m.av);
 const c=p2pChat(k);if(!was)toast('Подключён: '+PEOPLE[k].n);
 c.msgs.filter(z=>z.out&&z.pend).forEach(z=>{if(z.photo?sendImg(st,z):tx(st,{t:'msg',id:z.uid,x:z.x}))delete z.pend});
 pushAct(st);renderList();saveNet();if(NET.el&&(NET.scr==='inv'||NET.scr==='join')){closeNet();openChat(c.id)}return}
 const k=st.k;if(!k)return;const p=PEOPLE[k];if(!p)return;
-if(m.t==='msg'){const c=p2pChat(k);clearTimeout(st.tt);delete S.typing[c.id];addMsg(c,{f:k,out:false,x:String(m.x||'').slice(0,4000),st:'read',rid:m.id});if(S.rcpt!==false)tx(st,{t:'ack',id:m.id});return}
+if(m.t==='msg'){const c=p2pChat(k);clearTimeout(st.tt);delete S.typing[c.id];addMsg(c,{f:k,out:false,x:String(m.x||'').slice(0,4000),st:'read',rid:m.id});return}
 if(m.t==='img'){if(!(m.n>0&&m.n<200))return;st.rx[m.id]={n:m.n,p:[],c:0};return}
-if(m.t==='ic'){const r=st.rx[m.id];if(!r||typeof m.d!=='string'||!(m.i>=0&&m.i<r.n)||r.p[m.i]!==undefined)return;r.p[m.i]=m.d;r.c++;if(r.c===r.n){delete st.rx[m.id];const d=cleanImg(r.p.join(''));if(d){const c=p2pChat(k);addMsg(c,{f:k,out:false,x:'',photo:d,st:'read',rid:m.id});if(S.rcpt!==false)tx(st,{t:'ack',id:m.id})}}return}
+if(m.t==='ic'){const r=st.rx[m.id];if(!r||typeof m.d!=='string'||!(m.i>=0&&m.i<r.n)||r.p[m.i]!==undefined)return;r.p[m.i]=m.d;r.c++;if(r.c===r.n){delete st.rx[m.id];const d=cleanImg(r.p.join(''));if(d){const c=p2pChat(k);addMsg(c,{f:k,out:false,x:'',photo:d,st:'read',rid:m.id})}}return}
 if(m.t==='edit'){const c=p2pChat(k),x=c.msgs.find(z=>z.rid===m.id&&z.f===k);if(x&&typeof m.x==='string'){x.x=m.x.slice(0,4000);x.ed=1;rerenderMsg(c,x);renderList();saveNet()}return}
 if(m.t==='del'){const c=p2pChat(k),x=c.msgs.find(z=>z.rid===m.id&&z.f===k);if(x)delMsg(c,x);saveNet();return}
 if(m.t==='typ'){const c=p2pChat(k);S.typing[c.id]=p.n;S.tkey[c.id]=k;typing(c);clearTimeout(st.tt);st.tt=setTimeout(()=>{delete S.typing[c.id];typing(c)},3500);return}
 if(m.t==='ack'){const c=p2pChat(k),x=c.msgs.find(z=>z.uid===m.id&&z.out);if(x){x.st='read';updTick(c,x);renderList()}return}
+if(m.t==='prof'){p.n=String(m.n||p.n).slice(0,40);p.u=String(m.u||'').slice(0,32);p.bio=String(m.bio||'').slice(0,200);const a=cleanImg(m.av);if(a)AVA[k]=a;renderList();saveNet();return}
 if(m.t==='act'){setAct(k,m.a);return}
 if(m.t==='ginfo'){if(m.own!==k||typeof m.gid!=='string'||!Array.isArray(m.mem))return;const keys=[];m.mem.slice(0,50).forEach(o=>{if(!o||typeof o.k!=='string'||o.k.indexOf('p_')!==0)return;if(o.k!==MYK)keys.push(o.k);if(o.k!==MYK&&!PEOPLE[o.k]){PEOPLE[o.k]={n:String(o.n||'').slice(0,40),s:'',on:0,u:String(o.u||'').slice(0,32),bio:'',grp:1};AVA[o.k]=cleanImg(o.av)}});
 let c=CHATS.find(z=>z.gid===m.gid);if(!c){c={id:'g_'+m.gid,t:'group',n:String(m.n||'Группа').slice(0,40),gid:m.gid,own:k,mem:keys,desc:'Группа',unread:0,draft:'',byKey:{},muted:false,p2p:1,msgs:[{uid:++UID,f:k,out:false,x:'Вас добавили в группу',t:new Date(),rx:{},st:'read'}]};CHATS.push(c)}else{c.mem=keys;c.n=String(m.n||c.n).slice(0,40)}renderList();saveNet();return}
@@ -117,7 +118,7 @@ function openNet(tab){if(NET.el)return;if(!$('#ncss')){const s=document.createEl
 o.addEventListener('click',ev=>{if(ev.target===o)closeNet();else netClick(ev)});o.addEventListener('input',ev=>{if(ev.target.id==='nfind')netRender(true)});o.addEventListener('change',ev=>{if(ev.target.id==='nhide'){S.hideNick=ev.target.checked;store.set('hide',S.hideNick)}});netRender()}
 function closeNet(){stopScan();cancelPending();if(NET.el){NET.el.remove();NET.el=null}}
 ORB.openNet=openNet;
-function rowsHTML(){const f=(($('#nfind',NET.el)||{}).value||'').toLowerCase(),ks=Object.keys(PEOPLE).filter(k=>PEOPLE[k].net&&(!f||(PEOPLE[k].n+' '+PEOPLE[k].u).toLowerCase().indexOf(f)>=0));return ks.length?ks.map(k=>{const p=PEOPLE[k];return`<div class='nrow'><span>${esc(p.n)} <small>${p.u?'@'+esc(p.u):''} ${CONN[k]?'· в сети':''}</small></span><button data-open='${k}'>Чат</button><button data-del='${k}'>${NET.cd===k?'Точно?':'Удалить'}</button></div>`}).join(''):`<p class='nsub'>Контактов нет. Пригласите друга по QR-коду.</p>`}
+function rowsHTML(){const f=(($('#nfind',NET.el)||{}).value||'').toLowerCase(),ks=Object.keys(PEOPLE).filter(k=>PEOPLE[k].net&&(!f||(PEOPLE[k].n+' '+PEOPLE[k].u).toLowerCase().indexOf(f)>=0));return ks.length?ks.map(k=>{const p=PEOPLE[k];return`<div class='nrow'><span>${esc(p.n)} <small>${p.u?'@'+esc(p.u):''} ${CONN[k]?'· в сети':''} ${p.vk?'· 🔒 проверен':''}</small></span><button data-open='${k}'>Чат</button>${CONN[k]?'':`<button data-inv>Связь</button>`}<button data-del='${k}'>${NET.cd===k?'Точно?':'Удалить'}</button></div>`}).join(''):`<p class='nsub'>Контактов нет. Пригласите друга по QR-коду.</p>`}
 function netRender(listOnly){const o=NET.el;if(!o)return;if(listOnly){const l=$('#nlist',o);if(l){l.innerHTML=rowsHTML();return}}
 const tabs=[['f','Друзья'],['g','Группа'],['p','ПК'],['a','Аккаунт']].map(t=>`<button data-tab='${t[0]}' class='${NET.tab===t[0]?'on':''}'>${t[1]}</button>`).join('');
 const back=`<button class='nbk' data-home>Назад</button>`,vid=`<video id='nvid' class='nvid' playsinline muted hidden></video>`;
