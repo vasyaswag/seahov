@@ -18,7 +18,7 @@ ORB.hi=(st,c,m,ok)=>{st.pub=m.pub&&m.pub.x?m.pub:null;st.idok=!!ok;hi2(st);[1500
 async function dispatch(from,o,ctx){const h=o&&M.h[o.t];if(!h)return;try{await h(ctx,from,o)}catch(e){}}
 M.dispatch=dispatch;
 /* группы: сообщение подписано автором, владелец только пересылает */
-M.gsend=async(c,i,only)=>{await N.keyReady;const j=JSON.stringify(i),s=await N.signStr(c.gid+'|'+N.key+'|'+j),env={t:'g2',gid:c.gid,from:N.key,pub:N.pub,j,s};let n=0;(c.own==='me'?(only||c.mem):[c.own]).forEach(k=>{if(N.tx(CONN[k],env))n++});return n};
+M.gsend=async(c,i,only)=>{await N.keyReady;const j=JSON.stringify(i),s=await N.signStr(c.gid+'|'+N.key+'|'+j),env={t:'g2',gid:c.gid,from:N.key,pub:N.pub,j,s};const ok=[];(c.own==='me'?(only||c.mem):[c.own]).forEach(k=>{if(N.tx(CONN[k],env))ok.push(k)});return ok};
 async function onG2(st,m,k){if(typeof m.gid!=='string'||typeof m.j!=='string'||typeof m.s!=='string'||m.j.length>300000||!m.pub||typeof m.pub.x!=='string')return;const c=CHATS.find(z=>z.gid===m.gid&&z.t==='group');if(!c)return;const from=String(m.from||'');if(from.indexOf('p_')!==0||from===N.key||!PEOPLE[from])return;
 if(c.own==='me'){if(c.mem.indexOf(k)<0||from!==k)return}else{if(k!==c.own||c.mem.indexOf(from)<0)return}
 const id=from.slice(2),kn=pks()[id];if(kn&&(kn.x!==m.pub.x||kn.y!==m.pub.y))return;if(!kn){const g=store.get('gpk',{});if(g[id]&&(g[id].x!==m.pub.x||g[id].y!==m.pub.y))return;if(!g[id]){g[id]={x:m.pub.x,y:m.pub.y};store.set('gpk',g)}}
