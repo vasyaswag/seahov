@@ -50,6 +50,6 @@
 .sres .sr{border-radius:16px}
 @media (hover:none){.kbd{display:none}}
 @media (max-width:760px){.hd{margin:6px 8px 0;border-radius:20px}.col{padding:0 12px}.cmp{padding:6px 8px 12px}.chat .av{--s:54px}}
-.hint:empty{display:none}
-.prem-star,.pbadge{display:none!important}
-.av.premr::before{display:none}
+
+
+

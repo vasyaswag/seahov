@@ -226,9 +226,9 @@ function drawSearch(){
   const chRow=c=>row(`data-ch="${c.id}"`,`${av(c)}<div class="bd2"><b>${hlq(c.n,q)}</b><span>${short(c.subs)} подписчиков · ${esc(c.cat||'Канал')}${c.u?' · @'+hlq(c.u,q):''}</span></div><button class="sub ${c.gone?'':'on'}" data-sub="${c.id}">${c.gone?'Подписаться':'Вы подписаны'}</button>`);
   const ppRow=kk=>{const p=PEOPLE[kk];return row(`data-pp="${kk}"`,`${avP(kk,46)}<div class="bd2"><b>${hlq(p.n,q)}${bdToday(kk)?' 🎂':''}</b><span>${p.u?'@'+hlq(p.u,q):''}${p.city?' · '+hlq(p.city,q):''}${p.ph?' · '+esc(p.ph):''}</span></div>`)};
   if(!q&&!qd){
-    h+=`<div class="hint">${[].map(t=>`<button data-qs="${t}">${t}</button>`).join('')}</div>`;
+    h+=`<div class="hint">${['@alina_g','пирог','горы','Минск','+375 29','канал'].map(t=>`<button data-qs="${t}">${t}</button>`).join('')}<button data-cat>Каталог каналов</button></div>`;
     const top=chanList().filter(c=>c.gone).sort((a,b)=>b.subs-a.subs).slice(0,5);
-    if(top.length)h+=`<h6>Каналы для вас<small>${top.length} из ${chanList().length}</small></h6>`+top.map(chRow).join('');
+    h+=`<h6>Каналы для вас<small>${top.length} из ${chanList().length}</small></h6>`+top.map(chRow).join('');
     const ppl=Object.keys(PEOPLE).filter(kk=>PEOPLE[kk].dir&&!CHATS.some(c=>c.t==='user'&&c.p===kk&&!c.gone));
     if(ppl.length)h+=`<h6>Люди в Орбите</h6>`+ppl.slice(0,4).map(ppRow).join('');
     sres.innerHTML=h;return;
