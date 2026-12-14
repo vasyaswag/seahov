@@ -246,6 +246,8 @@ function renderList(){
   items.forEach((c,i)=>{let r=LC.get(c.id);if(!r){r={el:mkChat(c,listBoot?i:0)};LC.set(c.id,r)}
     patchChat(c,r);r.el.classList.toggle('active',S.active===c.id);
     if(list.children[i]!==r.el)list.insertBefore(r.el,list.children[i]||null)});
+  const need=!q&&S.filter==='all'&&items.length&&!CHATS.some(c=>c.p2p&&!c.gone);let ie=$('.o10emp',list);
+  if(need){if(!ie){ie=document.createElement('div');ie.className='o10emp';ie.style.cssText='text-align:center;padding:26px 16px';ie.innerHTML='<div style="opacity:.65">Пригласите друга по QR-коду или ссылке</div><button class="o10invb" data-o10inv>Пригласить друга</button>'}list.appendChild(ie)}else if(ie)ie.remove();
   if(S.anim&&!reduce)items.forEach(c=>{const r=LC.get(c.id),o=old[c.id];if(o==null)return;const d=o-r.el.getBoundingClientRect().top;if(Math.abs(d)>2)r.el.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:D(520),easing:EASE})});
   updateTabs();
 }
