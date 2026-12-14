@@ -1,0 +1,9 @@
+{
+  "name": "orbit-messenger",
+  "version": "1.0.0",
+  "description": "Орбита — мессенджер для компьютера",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder" },
+  "devDependencies": { "electron": "^33.0.0", "electron-builder": "^25.0.0" },
+  "build": { "appId": "app.orbit.messenger", "productName": "Орбита", "files": ["main.js", "index.html"], "win": { "target": "nsis" }, "mac": { "target": "dmg" }, "linux": { "target": "AppImage" } }
+}
