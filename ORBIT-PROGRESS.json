@@ -37,17 +37,18 @@
     },
     {
       "id": "s9-agent",
-      "title": "orbit_agent.py: реальная активность ПК",
-      "state": "todo"
+      "title": "orbit_agent.py + опрос агента и передача активности друзьям (осталось создать orbit_agent.py)",
+      "state": "review"
     }
   ],
   "errors": {},
-  "note": "feat9.js часть 3b: группы через владельца, отправка/правка/удаление, фото из любого формата, перехват скрепки и FAB, «печатает», удаление контакта (не проверено запуском)",
-  "next": "feat9 часть 4: активность ПК (agentAct, agPoll, pushAct) и UI-панель (openNet, netRender, netClick)",
+  "note": "feat9.js часть 4a: активность ПК (agPoll, mkAgAct, рассылка друзьям), CSS и каркас панели openNet/closeNet/rowsHTML (не проверено запуском)",
+  "next": "feat9 часть 4b: netRender (вкладки Друзья/Группа/ПК/Аккаунт)",
   "changed": [
     "feat9.js"
   ],
   "receipts": [
+    "8202768707350-12570051-d56c-47b5-ac17-37f2f1870ff8",
     "8202768729144-86b2dc81-b429-4951-b99b-0d982f66114a",
     "8202768753108-8dbc351f-4fea-449a-b50c-196945a18f37",
     "8202768768898-877737b8-eccd-44ce-aba6-1c6b72b78c54",
@@ -56,6 +57,10 @@
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "feat9.js",
+      "purpose": "feat9.js часть 4a: активность ПК (agPoll, mkAgAct, рассылка друзьям), CSS и каркас панели openNet/closeNet/rowsHTML (не "
+    },
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 3b: группы через владельца, отправка/правка/удаление, фото из любого формата, перехват скрепки и FAB, «пе"
@@ -71,10 +76,6 @@
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 1: чистый старт, id, ключи ECDSA, сохранение/восстановление контактов и чатов, p2pChat (не проверено запу"
-    },
-    {
-      "files": "qr.js",
-      "purpose": "qr.js часть B: encode, маски, window.ORBQR.svg; qr.js готов (не проверено запуском)"
     }
   ]
 }

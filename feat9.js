@@ -88,5 +88,35 @@ let lastTyp=0;document.addEventListener('input',e=>{if(e.target.id!=='inp')retur
 function rmContact(k){const i=CHATS.findIndex(x=>x.p2p&&x.t==='user'&&x.p===k);if(i>=0){if(S.active===CHATS[i].id)S.active=null;CHATS.splice(i,1)}const st=CONN[k];delete CONN[k];if(st){try{st.pc.close()}catch(e){}}delete PEOPLE[k];delete ACTP[k];renderList();saveNet()}
 function mkGroup(name,keys){const gid=Math.random().toString(36).slice(2,10),c={id:'g_'+gid,t:'group',n:name,gid,own:'me',mem:keys.slice(),desc:'Группа',unread:0,draft:'',byKey:{},muted:false,p2p:1,msgs:[{uid:++UID,f:'me',out:true,x:'Группа «'+name+'» создана',t:new Date(),rx:{},st:'read'}]};CHATS.push(c);
 const mem=[{k:MYK,n:ME.name,u:ME.user,av:ME.av}].concat(keys.map(k=>({k,n:PEOPLE[k].n,u:PEOPLE[k].u,av:AVA[k]})));keys.forEach(k=>tx(CONN[k],{t:'ginfo',gid,n:name,own:MYK,mem}));renderList();saveNet();return c}
+/* активность ПК через orbit_agent.py */
+const AGN={'code.exe':'Visual Studio Code','chrome.exe':'Chrome','msedge.exe':'Edge','firefox.exe':'Firefox','spotify.exe':'Spotify','discord.exe':'Discord','telegram.exe':'Telegram','steam.exe':'Steam','explorer.exe':'Проводник','winword.exe':'Word','excel.exe':'Excel','powerpnt.exe':'PowerPoint','blender.exe':'Blender','obs64.exe':'OBS Studio'};
+let agCur=null,agSince=0,agKey='';
+function mkAgAct(j){const e=String(j.exe||'').toLowerCase(),nm=AGN[e]||String(j.exe||'').replace('.exe',''),code=e==='code.exe';return{ty:code?'code':'custom',name:nm,ico:code?'code':'star',g:code?['#0f766e','#22d3ee']:['#2563eb','#06b6d4'],d1:code?'Редактирует код в '+nm:'Использует '+nm,d2:'',el:0}}
+function agentAct(){return agCur?{a:agCur,s:agSince}:null}
+async function agPoll(){const a=store.get('agent',null);if(!a)return false;try{const r=await fetch('http://127.0.0.1:'+(a.port||47831)+'/activity?token='+encodeURIComponent(a.token),{cache:'no-store'});if(!r.ok)throw new Error('http');const j=await r.json(),key=j.exe||'';if(key!==agKey){agKey=key;agSince=Date.now()}agCur=key?mkAgAct(j):null;return true}catch(e){agCur=null;agKey='';return false}}
+setInterval(agPoll,5000);agPoll();
+let lastAct='';
+function curAct(){if(!S.showAct||S.actWho==='none')return null;const g=agentAct();return g?{n:g.a.d1}:null}
+function pushAct(st){tx(st,{t:'act',a:curAct()})}
+setInterval(()=>{const j=JSON.stringify(curAct());if(j!==lastAct){lastAct=j;for(const k in CONN)pushAct(CONN[k])}},5000);
+/* панель «Друзья / Группа / ПК / Аккаунт» */
+const NCSS=`#orbnet{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px;animation:onbF .25s both}
+.nbox{width:min(460px,100%);max-height:92vh;overflow:auto;background:var(--panel,#fff);color:var(--fg,#17212b);border-radius:22px;padding:18px;box-sizing:border-box}
+.ntabs{display:flex;gap:6px;margin-bottom:12px}.ntabs button{flex:1;padding:8px 4px;border:0;border-radius:10px;background:rgba(128,128,128,.14);color:inherit;font:inherit;font-size:14px;cursor:pointer}.ntabs button.on{background:var(--accent,#3390ec);color:#fff}
+.nrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(128,128,128,.2)}.nrow span{flex:1;min-width:0}.nrow small{opacity:.6}
+.nrow button{padding:6px 10px;border:0;border-radius:9px;background:rgba(128,128,128,.18);color:inherit;font:inherit;cursor:pointer}
+.nqr{width:min(280px,100%);margin:8px auto;border-radius:10px;overflow:hidden;background:#fff}.nqr svg{display:block;width:100%;height:auto}
+.nin{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:11px 12px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1.5px solid rgba(128,128,128,.35);border-radius:12px;outline:none}
+.nbtn{display:block;width:100%;margin:8px 0 0;padding:12px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--accent,#3390ec),var(--accent2,#7c5cff));border:0;border-radius:12px;cursor:pointer}
+.nbtn.gh{background:transparent;color:var(--accent,#3390ec);border:1.5px solid var(--accent,#3390ec)}
+.nbk{display:block;margin:10px auto 0;background:none;border:0;color:inherit;opacity:.6;font:inherit;cursor:pointer}
+.nsub{margin:8px 0;opacity:.75;font-size:14px;line-height:1.4}.nerr{color:#e5484d;font-size:13.5px;margin:6px 0}.nok{color:#12b886;font-size:13.5px;margin:6px 0}
+.nvid{width:100%;border-radius:12px;margin:8px 0;background:#000}
+@keyframes onbF{from{opacity:0}}`;
+function openNet(tab){if(NET.el)return;if(!$('#ncss')){const s=document.createElement('style');s.id='ncss';s.textContent=NCSS;document.head.appendChild(s)}NET.tab=tab||'f';NET.scr='home';NET.err='';NET.msg='';NET.w=0;const o=NET.el=document.createElement('div');o.id='orbnet';document.body.appendChild(o);
+o.addEventListener('click',ev=>{if(ev.target===o)closeNet();else netClick(ev)});o.addEventListener('input',ev=>{if(ev.target.id==='nfind')netRender(true)});o.addEventListener('change',ev=>{if(ev.target.id==='nhide'){S.hideNick=ev.target.checked;store.set('hide',S.hideNick)}});netRender()}
+function closeNet(){stopScan();cancelPending();if(NET.el){NET.el.remove();NET.el=null}}
+ORB.openNet=openNet;
+function rowsHTML(){const f=(($('#nfind',NET.el)||{}).value||'').toLowerCase(),ks=Object.keys(PEOPLE).filter(k=>PEOPLE[k].net&&(!f||(PEOPLE[k].n+' '+PEOPLE[k].u).toLowerCase().indexOf(f)>=0));return ks.length?ks.map(k=>{const p=PEOPLE[k];return`<div class='nrow'><span>${esc(p.n)} <small>${p.u?'@'+esc(p.u):''} ${CONN[k]?'· в сети':''}</small></span><button data-open='${k}'>Чат</button><button data-del='${k}'>${NET.cd===k?'Точно?':'Удалить'}</button></div>`}).join(''):`<p class='nsub'>Контактов нет. Пригласите друга по QR-коду.</p>`}
 /*END*/
 }
