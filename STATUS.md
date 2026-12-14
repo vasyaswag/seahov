@@ -20,3 +20,6 @@ feat9.js/feat9.css (онбординг как в Telegram, эмодзи-ават
 В ветке claude-work по факту есть только: app3.js, data.js, data2.js, emoji.*, extra.css, feat.js–feat7.js, main.js, style.css, build.py, smoke_*.js. НЕТ: feat8.js (хотя коммит b05a17c о нём пишет), qr.js, feat9.*, orbit_agent.py, tests/smoke_stage9.py, PROJECT.md. build.py собирает только feat–feat7. Код регистрации (проверка ника «от 3 символов», фильтр \w) в имеющихся файлах не найден: он был в версии 1.8, которой в репозитории нет.
 ## Следующий шаг
 Залить недостающие локальные файлы этапа 9 (feat8.js, qr.js, feat9.js/css, orbit_agent.py, app3.js/feat7.js/data2.js версии 1.8+, build.py с feat8/feat9/qr, tests/smoke_stage9.py). Затем: починить регистрацию (транслитерация кириллического ника, понятные ошибки), дописать feat9, прогнать smoke_stage9.py, закоммитить.
+
+## Этап 10 (старт 14.12)
+В TASKS.md записан список T10-1…T10-25. Работа идёт по порядку, каждый шаг коммитится отдельно, непроверенное = review.
