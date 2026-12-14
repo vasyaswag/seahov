@@ -37,7 +37,7 @@
     },
     {
       "id": "s9-agent",
-      "title": "orbit_agent.py + опрос агента и передача активности друзьям (осталось создать orbit_agent.py)",
+      "title": "orbit_agent.py создан + опрос в feat9 и передача друзьям; не запускалось",
       "state": "review"
     },
     {
@@ -57,14 +57,13 @@
     }
   ],
   "errors": {},
-  "note": "Хуки: app3 (пустой старт, p2p в send/respond/delMsg), feat2 (правка → ORB.edit), feat7 (myAct → ORB.agentAct) (не проверено запуском)",
-  "next": "orbit_agent.py, tests/smoke_stage9.py, PROJECT.md, затем статическая проверка по рискам (TDZ, имена)",
+  "note": "orbit_agent.py: локальный сервер активности Windows (127.0.0.1, токен, явное разрешение); не запускался",
+  "next": "tests/smoke_stage9.py и PROJECT.md",
   "changed": [
-    "app3.js",
-    "feat2.js",
-    "feat7.js"
+    "orbit_agent.py"
   ],
   "receipts": [
+    "8202768610201-f78a8d1b-5f77-406e-834c-c494e6e8ec73",
     "8202768624700-3b79e7c0-8795-4d12-a4a1-86830f02ac58",
     "8202768636936-4ae234bb-3dc2-4618-bd8b-91bd360f9459",
     "8202768645445-b0016cb7-6a8b-42b0-b491-43d29deb04aa",
@@ -80,6 +79,10 @@
   ],
   "map": [
     {
+      "files": "orbit_agent.py",
+      "purpose": "orbit_agent.py: локальный сервер активности Windows (127.0.0.1, токен, явное разрешение); не запускался"
+    },
+    {
       "files": "app3.js feat2.js feat7.js",
       "purpose": "Хуки: app3 (пустой старт, p2p в send/respond/delMsg), feat2 (правка → ORB.edit), feat7 (myAct → ORB.agentAct) (не провер"
     },
@@ -94,10 +97,6 @@
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 4c: вкладки ПК и Аккаунт, сканер QR (BarcodeDetector), doConn/doGen, экспорт/импорт/удаление аккаунта (не"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "feat9.js часть 4b: netRender — вкладки Друзья (приглашение/ввод кода, QR) и Группа; маркер /*TABS*/ для ПК и Аккаунт (не"
     }
   ]
 }
