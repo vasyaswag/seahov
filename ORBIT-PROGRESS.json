@@ -12,8 +12,8 @@
     },
     {
       "id": "s9-feat9",
-      "title": "feat9: контакты, группы, фото по P2P чанками, правка/удаление, печатает",
-      "state": "todo"
+      "title": "feat9 по частям: 1 готова (данные), далее WebRTC, сообщения, UI, агент",
+      "state": "doing"
     },
     {
       "id": "s9-onboarding",
@@ -27,8 +27,8 @@
     },
     {
       "id": "s9-demo-cleanup",
-      "title": "Чистка демо-данных data.js/data2.js, пустой старт",
-      "state": "todo"
+      "title": "Чистый старт в рантайме (feat9), нужна правка openChat('design') в app3",
+      "state": "review"
     },
     {
       "id": "s9-p2p-qr",
@@ -42,16 +42,21 @@
     }
   ],
   "errors": {},
-  "note": "qr.js часть B: encode, маски, window.ORBQR.svg; qr.js готов (не проверено запуском)",
-  "next": "feat9 часть 1: чистый старт, id, ключи, сохранение контактов",
+  "note": "feat9.js часть 1: чистый старт, id, ключи ECDSA, сохранение/восстановление контактов и чатов, p2pChat (не проверено запуском)",
+  "next": "feat9 часть 2: WebRTC (pack/unpack SDP, mkOffer/mkAnswer, wire, gone, tx)",
   "changed": [
-    "qr.js"
+    "feat9.js"
   ],
   "receipts": [
+    "8202768785957-d475269f-5d55-4f8e-80b9-7a2fb2ec47e9",
     "8202768804168-c050f2c7-ba43-4c64-b163-06f6f9888961",
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "feat9.js",
+      "purpose": "feat9.js часть 1: чистый старт, id, ключи ECDSA, сохранение/восстановление контактов и чатов, p2pChat (не проверено запу"
+    },
     {
       "files": "qr.js",
       "purpose": "qr.js часть B: encode, маски, window.ORBQR.svg; qr.js готов (не проверено запуском)"

@@ -1,0 +1,35 @@
+{
+/* ---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- */
+window.ORB=window.ORB||{};
+const NL=String.fromCharCode(10),CR=String.fromCharCode(13),AP=String.fromCharCode(39),DQ=String.fromCharCode(34);
+/* демо-люди, чаты и истории убираются, остаётся бот */
+Object.keys(PEOPLE).forEach(k=>{if(k!=='bot')delete PEOPLE[k]});
+Object.keys(STORIES).forEach(k=>delete STORIES[k]);
+CHATS.splice(0,CHATS.length,...CHATS.filter(c=>c.id==='bot'));
+if(!store.get('act9',0)){if(S.myAct==='rl')S.myAct='none';store.set('act9',1)}
+S.hideNick=store.get('hide',false);
+let MYID=store.get('id','');
+if(!MYID){MYID=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(36).padStart(2,'0')).join('').slice(0,12);store.set('id',MYID)}
+const MYK='p_'+MYID,CONN={},NET={el:null,tab:'f',scr:'home',err:'',msg:'',offer:'',ans:'',cd:'',w:0};
+const cleanImg=s=>{if(typeof s!=='string'||s.length>400000)return'';if(!['data:image/jpeg;','data:image/png;','data:image/webp;','data:image/gif;','data:image/svg+xml;'].some(p=>s.startsWith(p)))return'';for(const ch of [DQ,AP,'<','>',' ',NL,CR])if(s.indexOf(ch)>=0)return'';return s};
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+/* ключ устройства и подпись рукопожатия (ECDSA P-256) */
+let SK=null,PUBJ=null;
+const ECA={name:'ECDSA',namedCurve:'P-256'},ESG={name:'ECDSA',hash:'SHA-256'};
+const keyReady=(async()=>{try{const j=store.get('kp',null);if(j){SK=await crypto.subtle.importKey('jwk',j.priv,ECA,false,['sign']);PUBJ=j.pub}else{const kp=await crypto.subtle.generateKey(ECA,true,['sign','verify']);const pr=await crypto.subtle.exportKey('jwk',kp.privateKey),pu=await crypto.subtle.exportKey('jwk',kp.publicKey);PUBJ={x:pu.x,y:pu.y};store.set('kp',{priv:pr,pub:PUBJ});SK=kp.privateKey}}catch(e){SK=null}})();
+async function signStr(s){if(!SK)return'';try{return b64(await crypto.subtle.sign(ESG,SK,new TextEncoder().encode(s)))}catch(e){return''}}
+async function verStr(pub,sig,s){try{const k=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:pub.x,y:pub.y,ext:true},ECA,false,['verify']);return await crypto.subtle.verify(ESG,k,unb64(sig),new TextEncoder().encode(s))}catch(e){return false}}
+async function helloMsg(){await keyReady;const s=await signStr(MYID+'|'+ME.name);return{t:'hello',id:MYID,n:ME.name,u:S.hideNick?'':ME.user,bio:ME.bio||'',av:ME.av,pub:PUBJ,sig:s}}
+/* сохранение контактов и чатов */
+let lastSig='';
+const saveNet=()=>{lastSig=''};
+function saveNow(){const cs={},ch=[];Object.keys(PEOPLE).forEach(k=>{const p=PEOPLE[k];if(p.net||p.grp)cs[k]={n:p.n,u:p.u,bio:p.bio,av:AVA[k],net:p.net?1:0,grp:p.grp?1:0}});
+CHATS.filter(c=>c.p2p).forEach(c=>ch.push({id:c.id,t:c.t,p:c.p,n:c.n,gid:c.gid,own:c.own,mem:c.mem,unread:c.unread,msgs:c.msgs.slice(-150).map(m=>{const big=m.photo&&m.photo.length>120000;return{f:m.f,out:m.out,x:big?'Фото (не сохранено в архиве)':m.x,t:+m.t,photo:big?undefined:m.photo,rid:m.rid,ed:m.ed,st:m.st==='read'?'read':'sent',pend:m.pend}})}));store.set('net',{cs,ch})}
+const sigNow=()=>CHATS.filter(c=>c.p2p).map(c=>c.id+':'+c.msgs.length+':'+(c.msgs[c.msgs.length-1]||{}).uid+':'+c.msgs.filter(m=>m.ed).length).join('|')+'#'+Object.keys(PEOPLE).filter(k=>PEOPLE[k].net||PEOPLE[k].grp).join(',');
+setInterval(()=>{const s=sigNow();if(s!==lastSig){lastSig=s;saveNow()}},3000);
+addEventListener('pagehide',saveNow);
+(()=>{const d=store.get('net',null);if(!d)return;for(const k in d.cs){const p=d.cs[k];PEOPLE[k]={n:p.n,s:'не в сети',on:0,u:p.u||'',bio:p.bio||'',net:p.net?1:0,grp:p.grp?1:0};AVA[k]=p.av||''}
+(d.ch||[]).forEach(o=>{if(!o.msgs||!o.msgs.length)return;CHATS.push({id:o.id,t:o.t,p:o.p,n:o.n,gid:o.gid,own:o.own,mem:o.mem,desc:o.t==='group'?'Группа':undefined,p2p:1,unread:o.unread||0,draft:'',byKey:{},muted:false,msgs:o.msgs.map(m=>({uid:++UID,f:m.f,out:m.out,x:m.x||'',t:new Date(m.t),rx:{},st:m.st||'sent',photo:m.photo,rid:m.rid,ed:m.ed,pend:m.pend}))})})})();
+function p2pChat(k){let c=CHATS.find(x=>x.p2p&&x.t==='user'&&x.p===k);if(!c){c={id:'n_'+k,t:'user',p:k,unread:0,draft:'',byKey:{},muted:false,p2p:1,msgs:[{uid:++UID,f:k,out:false,x:'Соединение установлено 🔗',t:new Date(),rx:{},st:'read'}]};CHATS.push(c)}c.gone=0;return c}
+/*END*/
+}
