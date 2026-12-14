@@ -2,24 +2,51 @@
   "tasks": [
     {
       "id": "s9-restore-files",
-      "title": "Залить в репозиторий недостающие файлы этапа 9 (feat8, qr.js, feat9, orbit_agent.py, app3/feat7/data2 v1.8+, tests)",
-      "state": "blocked"
+      "title": "Восстановление функционала 1.8 без локальных файлов (решение пользователя)",
+      "state": "doing"
     },
     {
       "id": "s9-nick-translit",
-      "title": "Регистрация: транслитерация кириллического ника, понятные ошибки",
-      "state": "todo"
+      "title": "Транслитерация кириллического ника и понятные ошибки",
+      "state": "review"
     },
     {
       "id": "s9-feat9",
-      "title": "feat9: онбординг, эмодзи-аватары, фото любого формата, P2P-чанки, контакты, группы, правка/удаление, «печатает»",
+      "title": "feat9: контакты, группы, фото по P2P чанками, правка/удаление, печатает",
+      "state": "todo"
+    },
+    {
+      "id": "s9-onboarding",
+      "title": "Регистрация как в Telegram: приветствие, имя, ник, аватар (feat8.js)",
+      "state": "review"
+    },
+    {
+      "id": "s9-avatars",
+      "title": "Эмодзи-аватары и фото любого формата (браузерные декодеры), профиль в localStorage",
+      "state": "review"
+    },
+    {
+      "id": "s9-demo-cleanup",
+      "title": "Чистка демо-данных data.js/data2.js, пустой старт",
+      "state": "todo"
+    },
+    {
+      "id": "s9-p2p-qr",
+      "title": "P2P-чат через WebRTC и QR-соединение (qr.js)",
+      "state": "todo"
+    },
+    {
+      "id": "s9-agent",
+      "title": "orbit_agent.py: реальная активность ПК",
       "state": "todo"
     }
   ],
   "errors": {},
-  "note": "STATUS: сверка репозитория на rev b05a17c — feat8.js, qr.js, feat9.*, orbit_agent.py, tests/, PROJECT.md и код регистрации отсутствуют в claude-work",
-  "next": "Залить недостающие локальные файлы этапа 9 (feat8.js, qr.js, feat9.js/css, orbit_agent.py, app3.js/feat7.js/data2.js версии 1.8+, build.py, tests/smoke_stage9.py), затем чинить регистрацию (транслитерация ника) и дописывать feat9.",
+  "note": "feat8.js: регистрация как в Telegram, транслитерация ника, эмодзи-аватары и фото любого формата, сохранение профиля; подключён в build.py (не проверено запуском)",
+  "next": "Проверить сборку (python build.py) и экран регистрации на ПК 1440 и телефоне 390; затем чистка демо-данных в data.js/data2.js (пустой старт), потом P2P+QR (qr.js).",
   "changed": [
+    "feat8.js",
+    "build.py",
     "STATUS.md"
   ]
 }
