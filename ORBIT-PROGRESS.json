@@ -44,15 +44,22 @@
       "id": "s9-privacy",
       "title": "Приватность: скрыть ник, экспорт/импорт/удаление аккаунта, подпись ключом",
       "state": "review"
+    },
+    {
+      "id": "s9-build",
+      "title": "build.py: feat8 + qr.js + feat9.js подключены; feat8 в блоке",
+      "state": "review"
     }
   ],
   "errors": {},
-  "note": "feat9.js часть 4d: netClick; feat9.js целиком написан, но ещё не подключён в сборку (не проверено запуском)",
-  "next": "Хуки: build.py (qr.js+feat9.js), app3.js (пустой старт, send/respond/delMsg), feat2.js (commitEdit), feat7.js (myAct); затем orbit_agent.py, tests, PROJECT.md",
+  "note": "feat8 обёрнут в блок (без конфликтов имён), исправлена кавычка в SVG-аватаре; build.py подключает qr.js и feat9.js (не проверено запуском)",
+  "next": "Хуки в app3.js, feat2.js, feat7.js",
   "changed": [
-    "feat9.js"
+    "feat8.js",
+    "build.py"
   ],
   "receipts": [
+    "8202768636936-4ae234bb-3dc2-4618-bd8b-91bd360f9459",
     "8202768645445-b0016cb7-6a8b-42b0-b491-43d29deb04aa",
     "8202768661134-85a95dae-6cdb-4f11-af06-9041e89f8862",
     "8202768685444-8710e85f-7a69-4ad0-bfa0-818172176e50",
@@ -65,6 +72,10 @@
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "feat8.js build.py",
+      "purpose": "feat8 обёрнут в блок (без конфликтов имён), исправлена кавычка в SVG-аватаре; build.py подключает qr.js и feat9.js (не п"
+    },
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 4d: netClick; feat9.js целиком написан, но ещё не подключён в сборку (не проверено запуском)"
@@ -80,10 +91,6 @@
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 4a: активность ПК (agPoll, mkAgAct, рассылка друзьям), CSS и каркас панели openNet/closeNet/rowsHTML (не "
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "feat9.js часть 3b: группы через владельца, отправка/правка/удаление, фото из любого формата, перехват скрепки и FAB, «пе"
     }
   ]
 }
