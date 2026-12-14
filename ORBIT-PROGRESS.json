@@ -87,13 +87,13 @@
     },
     {
       "id": "T10-1",
-      "title": "Свой TURN-сервер в настройках",
-      "state": "todo"
+      "title": "Свой TURN: iceList() и relay-кандидаты в feat9 готовы; осталось UI (feat10b)",
+      "state": "doing"
     },
     {
       "id": "T10-2",
-      "title": "Ключ связи для переподключения без QR",
-      "state": "todo"
+      "title": "Ключ связи: mkOffer(keep)/expect готовы; осталось feat10b",
+      "state": "doing"
     },
     {
       "id": "T10-3",
@@ -212,13 +212,13 @@
     }
   ],
   "errors": {},
-  "note": "ЭТАП 10: требования пользователя записаны в TASKS.md (идеи по направлениям, порядок работ)",
-  "next": "Читать feat9.js (сеть/P2P) и начать с T10-1: свой TURN + ключ связи; затем очередь, голосовые, фото в группах, автотест",
+  "note": "feat9 (1/3): iceList() с TURN из настроек, relay-кандидаты в коде, mkOffer(keep,exp)/acceptAnswer(code,st)/mkAnswer(code,exp), хук gone. Не проверено запуском",
+  "next": "feat9 (2/3): хуки onNet (ORB.x/hi/flush), поля сохранения; (3/3): ссылки-приглашения, accX/pcX, экспорт ORB.n; затем feat10.js",
   "changed": [
-    "TASKS.md",
-    "STATUS.md"
+    "feat9.js"
   ],
   "receipts": [
+    "8202763070964-dfa0b997-7c47-4497-9f99-b28147fc7e68",
     "8202763620300-5e9754cd-3276-4dda-a515-f352fe85427d",
     "8202768372965-8a190616-09fb-4fce-9b0d-eb320f300606",
     "8202768390340-8a7b8ae2-00d8-4a60-a108-4d8891c3e1b6",
@@ -241,6 +241,10 @@
   ],
   "map": [
     {
+      "files": "feat9.js",
+      "purpose": "feat9 (1/3): iceList() с TURN из настроек, relay-кандидаты в коде, mkOffer(keep,exp)/acceptAnswer(code,st)/mkAnswer(code"
+    },
+    {
       "files": "TASKS.md STATUS.md",
       "purpose": "ЭТАП 10: требования пользователя записаны в TASKS.md (идеи по направлениям, порядок работ)"
     },
@@ -255,10 +259,9 @@
     {
       "files": "TASKS.md feat9.js",
       "purpose": "План этапа 9Б в TASKS.md; feat9: антифлуд, ping/pong, приём prof, честные ack (убраны мгновенные), был(а) в сети, 🔒 про"
-    },
-    {
-      "files": "STATUS.md",
-      "purpose": "STATUS.md: актуальное состояние этапа 9 (всё review, ограничения, следующий шаг); старые разделы помечены как история"
     }
+  ],
+  "decisions": [
+    "Этап 10: новые файлы feat10*.js в своих блоках, связь через ORB.n и хуки ORB.x/hi/flush/gone. E2E: ECDH P-256+AES-GCM попарно; группы: подпись ECDSA. Автопереподключение: опциональ"
   ]
 }
