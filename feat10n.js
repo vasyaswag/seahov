@@ -21,7 +21,7 @@ M.h.pn=(ctx,from,o)=>{const c=ctx.c,x=c&&findMsg(c,String(o.a),o.id);if(!x)retur
 const TTLS=[[0,'Выключен'],[60,'1 минута'],[3600,'1 час'],[86400,'1 день'],[604800,'1 неделя']];M.TTLS=TTLS;
 const ttlName=v=>(TTLS.find(t=>t[0]===v)||TTLS[0])[1];
 M.setTtl=(c,v)=>{c.ttl=v;N.saveNet();if(c.t==='user')fan(c,{t:'ttl',v});toast(v?'Самоудаление: '+ttlName(v):'Самоудаление выключено')};
-M.h.ttl=(ctx,from,o)=>{if(ctx.grp||!ctx.c)return;const v=TTLS.some(t=>t[0]===o.v)?o.v:0;if(ctx.c.ttl!==v){ctx.c.ttl=v;N.saveNet();toast((PEOPLE[from]?PEOPLE[from].n:'Друг')+': '+(v?'самоудаление '+ttlName(v):'самоудаление выключено')}};
+M.h.ttl=(ctx,from,o)=>{if(ctx.grp||!ctx.c)return;const v=TTLS.some(t=>t[0]===o.v)?o.v:0;if(ctx.c.ttl!==v){ctx.c.ttl=v;N.saveNet();toast((PEOPLE[from]?PEOPLE[from].n:'Друг')+': '+(v?'самоудаление '+ttlName(v):'самоудаление выключено'))}};
 setInterval(()=>{const now=Date.now();CHATS.forEach(c=>{if(!c.p2p)return;c.msgs.filter(x=>x.exp&&x.exp<=now).forEach(x=>{x._exp=1;delMsg(c,x)})})},1000);
 /* восстановление после загрузки: закрепы и ссылки ответов */
 CHATS.forEach(c=>{if(!c.p2p)return;c.pins=c.msgs.filter(x=>x.pn).map(x=>x.uid);c.pi=Math.max(0,c.pins.length-1);c.msgs.forEach(x=>{if(x.rr){const r=findMsg(c,x.rr.a,x.rr.id);if(r)x.reU=r.uid}})});
