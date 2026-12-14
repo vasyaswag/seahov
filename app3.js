@@ -242,7 +242,7 @@ function renderList(){
   const keep=new Set(items.map(c=>c.id));
   LC.forEach((r,id)=>{if(!keep.has(id)){r.el.remove();LC.delete(id)}});
   let emp=$('.empty',list);
-  if(!items.length){if(!emp)list.insertAdjacentHTML('beforeend',`<div class="empty">${I('search')}<h4>Ничего не найдено</h4><span>Попробуйте другой запрос</span></div>`)}else if(emp)emp.remove();
+  if(!items.length){if(!emp)list.insertAdjacentHTML('beforeend',(!q&&!CHATS.some(c=>!c.gone&&!c.hid))?`<div class="empty"><h4>Пока нет чатов</h4><span>Пригласите друга по QR-коду или ссылке</span><button class="o10invb" data-o10inv>Пригласить друга</button></div>`:`<div class="empty">${I('search')}<h4>Ничего не найдено</h4><span>Попробуйте другой запрос</span></div>`)}else if(emp)emp.remove();
   items.forEach((c,i)=>{let r=LC.get(c.id);if(!r){r={el:mkChat(c,listBoot?i:0)};LC.set(c.id,r)}
     patchChat(c,r);r.el.classList.toggle('active',S.active===c.id);
     if(list.children[i]!==r.el)list.insertBefore(r.el,list.children[i]||null)});
