@@ -24,12 +24,12 @@ async function helloMsg(){await keyReady;const s=await signStr(MYID+'|'+ME.name)
 let lastSig='';
 const saveNet=()=>{lastSig=''};
 function saveNow(){const cs={},ch=[];Object.keys(PEOPLE).forEach(k=>{const p=PEOPLE[k];if(p.net||p.grp)cs[k]={n:p.n,u:p.u,bio:p.bio,av:AVA[k],net:p.net?1:0,grp:p.grp?1:0}});
-CHATS.filter(c=>c.p2p).forEach(c=>ch.push({id:c.id,t:c.t,p:c.p,n:c.n,gid:c.gid,own:c.own,mem:c.mem,unread:c.unread,msgs:c.msgs.slice(-150).map(m=>{const big=m.photo&&m.photo.length>120000;return{f:m.f,out:m.out,x:big?'Фото (не сохранено в архиве)':m.x,t:+m.t,photo:big?undefined:m.photo,rid:m.rid,ed:m.ed,st:m.st==='read'?'read':'sent',pend:m.pend}})}));store.set('net',{cs,ch})}
-const sigNow=()=>CHATS.filter(c=>c.p2p).map(c=>c.id+':'+c.msgs.length+':'+(c.msgs[c.msgs.length-1]||{}).uid+':'+c.msgs.filter(m=>m.ed).length).join('|')+'#'+Object.keys(PEOPLE).filter(k=>PEOPLE[k].net||PEOPLE[k].grp).join(',');
+CHATS.filter(c=>c.p2p).forEach(c=>ch.push({id:c.id,t:c.t,p:c.p,n:c.n,gid:c.gid,own:c.own,mem:c.mem,unread:c.unread,hid:c.hid,ttl:c.ttl,msgs:c.msgs.slice(-150).map(m=>{const big=m.photo&&m.photo.length>120000;return{f:m.f,out:m.out,x:big?'Фото (не сохранено в архиве)':m.x,t:+m.t,photo:big?undefined:m.photo,rid:m.rid,ed:m.ed,st:m.st==='read'?'read':'sent',pend:m.pend,pm:m.pm,voice:m.voice,wave:m.wave,aud:m.aud,file:m.file,fwd:m.fwd,rr:m.rr,exp:m.exp,rx:m.rx,pn:m.pn,stk:m.stk}})}));store.set('net',{cs,ch})}
+const sigNow=()=>CHATS.filter(c=>c.p2p).map(c=>c.id+':'+c.msgs.length+':'+(c.msgs[c.msgs.length-1]||{}).uid+':'+c.msgs.filter(m=>m.ed||m.pn).length+':'+c.msgs.reduce((a,m)=>a+Object.keys(m.rx||{}).length,0)).join('|')+'#'+Object.keys(PEOPLE).filter(k=>PEOPLE[k].net||PEOPLE[k].grp).join(',');
 setInterval(()=>{const s=sigNow();if(s!==lastSig){lastSig=s;saveNow()}},3000);
 addEventListener('pagehide',saveNow);
 (()=>{const d=store.get('net',null);if(!d)return;for(const k in d.cs){const p=d.cs[k];PEOPLE[k]={n:p.n,s:'не в сети',on:0,u:p.u||'',bio:p.bio||'',net:p.net?1:0,grp:p.grp?1:0};AVA[k]=p.av||''}
-(d.ch||[]).forEach(o=>{if(!o.msgs||!o.msgs.length)return;CHATS.push({id:o.id,t:o.t,p:o.p,n:o.n,gid:o.gid,own:o.own,mem:o.mem,desc:o.t==='group'?'Группа':undefined,p2p:1,unread:o.unread||0,draft:'',byKey:{},muted:false,msgs:o.msgs.map(m=>({uid:++UID,f:m.f,out:m.out,x:m.x||'',t:new Date(m.t),rx:{},st:m.st||'sent',photo:m.photo,rid:m.rid,ed:m.ed,pend:m.pend}))})})})();
+(d.ch||[]).forEach(o=>{if(!o.msgs||!o.msgs.length)return;CHATS.push({hid:o.hid,ttl:o.ttl,id:o.id,t:o.t,p:o.p,n:o.n,gid:o.gid,own:o.own,mem:o.mem,desc:o.t==='group'?'Группа':undefined,p2p:1,unread:o.unread||0,draft:'',byKey:{},muted:false,msgs:o.msgs.map(m=>({uid:++UID,f:m.f,out:m.out,x:m.x||'',t:new Date(m.t),rx:m.rx||{},st:m.st||'sent',photo:m.photo,rid:m.rid,ed:m.ed,pend:m.pend,pm:m.pm,voice:m.voice,wave:m.wave,aud:m.aud,audio:m.aud,file:m.file,fwd:m.fwd,rr:m.rr,exp:m.exp,pn:m.pn,stk:m.stk}))})})})();
 function p2pChat(k){let c=CHATS.find(x=>x.p2p&&x.t==='user'&&x.p===k);if(!c){c={id:'n_'+k,t:'user',p:k,unread:0,draft:'',byKey:{},muted:false,p2p:1,msgs:[{uid:++UID,f:k,out:false,x:'Соединение установлено 🔗',t:new Date(),rx:{},st:'read'}]};CHATS.push(c)}c.gone=0;return c}
 /* WebRTC: компактный код вместо полного SDP */
 const ICE=[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}];
@@ -55,12 +55,12 @@ async function onNet(st,m){const now=Date.now();st.w=(st.w||[]).filter(t=>now-t<
 if(m.t==='hello'){if(typeof m.id!=='string'||m.id.length<4||m.id.length>24||m.id===MYID)return;
 const k='p_'+m.id;let ok=false;if(m.pub&&m.sig)ok=await verStr(m.pub,m.sig,m.id+'|'+m.n);
 const kk=store.get('pk',{});if(ok){const old=kk[m.id];if(old&&(old.x!==m.pub.x||old.y!==m.pub.y)){toast('Внимание: ключ контакта '+String(m.n).slice(0,30)+' изменился');ok=false}else if(!old){kk[m.id]={x:m.pub.x,y:m.pub.y};store.set('pk',kk)}}
-st.k=k;st.pong=Date.now();CONN[k]=st;const was=!!PEOPLE[k];
+if(st.expect&&st.expect!==k){try{st.pc.close()}catch(e){}return}{const o=CONN[k];if(o&&o!==st){o.k=null;try{o.pc.close()}catch(e){}}}st.k=k;st.pong=Date.now();CONN[k]=st;const was=!!PEOPLE[k];
 PEOPLE[k]=Object.assign(PEOPLE[k]||{},{n:String(m.n||'Без имени').slice(0,40),s:'в сети',on:1,u:String(m.u||'').slice(0,32),bio:String(m.bio||'').slice(0,200),net:1,vk:ok?1:0});AVA[k]=cleanImg(m.av);
 const c=p2pChat(k);if(!was)toast('Подключён: '+PEOPLE[k].n);
-c.msgs.filter(z=>z.out&&z.pend).forEach(z=>{if(z.photo?sendImg(st,z):tx(st,{t:'msg',id:z.uid,x:z.x}))delete z.pend});
-pushAct(st);renderList();saveNet();if(NET.el&&(NET.scr==='inv'||NET.scr==='join')){closeNet();openChat(c.id)}return}
-const k=st.k;if(!k)return;const p=PEOPLE[k];if(!p)return;
+if(ORB.flush)ORB.flush(st,c);else c.msgs.filter(z=>z.out&&z.pend).forEach(z=>{if(z.photo?sendImg(st,z):tx(st,{t:'msg',id:z.uid,x:z.x}))delete z.pend});
+pushAct(st);if(ORB.hi)ORB.hi(st,c,m,ok);renderList();saveNet();if(NET.el&&(NET.scr==='inv'||NET.scr==='join')){closeNet();openChat(c.id)}return}
+const k=st.k;if(!k)return;const p=PEOPLE[k];if(!p)return;if(ORB.x&&await ORB.x(st,m,k,p))return;
 if(m.t==='msg'){const c=p2pChat(k);clearTimeout(st.tt);delete S.typing[c.id];addMsg(c,{f:k,out:false,x:String(m.x||'').slice(0,4000),st:'read',rid:m.id});return}
 if(m.t==='img'){if(!(m.n>0&&m.n<200))return;st.rx[m.id]={n:m.n,p:[],c:0};return}
 if(m.t==='ic'){const r=st.rx[m.id];if(!r||typeof m.d!=='string'||!(m.i>=0&&m.i<r.n)||r.p[m.i]!==undefined)return;r.p[m.i]=m.d;r.c++;if(r.c===r.n){delete st.rx[m.id];const d=cleanImg(r.p.join(''));if(d){const c=p2pChat(k);addMsg(c,{f:k,out:false,x:'',photo:d,st:'read',rid:m.id})}}return}
