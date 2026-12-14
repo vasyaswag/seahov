@@ -12,7 +12,7 @@
     },
     {
       "id": "s9-feat9",
-      "title": "feat9 по частям: 1 готова (данные), далее WebRTC, сообщения, UI, агент",
+      "title": "feat9: части 1-2 готовы (данные, WebRTC); далее сообщения, UI, агент",
       "state": "doing"
     },
     {
@@ -42,17 +42,22 @@
     }
   ],
   "errors": {},
-  "note": "feat9.js часть 1: чистый старт, id, ключи ECDSA, сохранение/восстановление контактов и чатов, p2pChat (не проверено запуском)",
-  "next": "feat9 часть 2: WebRTC (pack/unpack SDP, mkOffer/mkAnswer, wire, gone, tx)",
+  "note": "feat9.js часть 2: WebRTC DataChannel, компактный код приглашения/ответа, wire/gone (не проверено запуском)",
+  "next": "feat9 часть 3: onNet (hello/msg/img/edit/del/typ/ack/act/группы) и функции отправки",
   "changed": [
     "feat9.js"
   ],
   "receipts": [
+    "8202768768898-877737b8-eccd-44ce-aba6-1c6b72b78c54",
     "8202768785957-d475269f-5d55-4f8e-80b9-7a2fb2ec47e9",
     "8202768804168-c050f2c7-ba43-4c64-b163-06f6f9888961",
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "feat9.js",
+      "purpose": "feat9.js часть 2: WebRTC DataChannel, компактный код приглашения/ответа, wire/gone (не проверено запуском)"
+    },
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 1: чистый старт, id, ключи ECDSA, сохранение/восстановление контактов и чатов, p2pChat (не проверено запу"
