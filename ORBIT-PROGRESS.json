@@ -2,8 +2,8 @@
   "tasks": [
     {
       "id": "s9-restore-files",
-      "title": "Восстановление функционала 1.8 без локальных файлов (решение пользователя)",
-      "state": "doing"
+      "title": "Функционал 1.8/этапа 9 восстановлен с нуля в репозитории; нужен запуск в браузере",
+      "state": "review"
     },
     {
       "id": "s9-nick-translit",
@@ -64,16 +64,21 @@
       "id": "s9-docs",
       "title": "PROJECT.md с правилами и архитектурой",
       "state": "review"
+    },
+    {
+      "id": "s9-smoke-old",
+      "title": "Обновить старые smoke_*.js под чистый старт без демо-данных",
+      "state": "todo"
     }
   ],
   "errors": {},
-  "note": "tests/smoke_stage9.py (не запускался) и PROJECT.md с правилами работы, архитектурой и протоколом",
-  "next": "Статическая проверка рисков: ссылки на ACTP/ACTS/typing/rerenderMsg/updTick/avP, структура PEOPLE.bot, формат x.photo, STORIES; затем TASKS.md/STATUS.md",
+  "note": "STATUS.md: актуальное состояние этапа 9 (всё review, ограничения, следующий шаг); старые разделы помечены как история",
+  "next": "Запустить build.py и tests/smoke_stage9.py там, где есть браузер; проверить QR-обмен на двух устройствах; обновить smoke_*.js под чистый старт.",
   "changed": [
-    "tests/smoke_stage9.py",
-    "PROJECT.md"
+    "STATUS.md"
   ],
   "receipts": [
+    "8202768519345-874e5b1d-99f3-4465-98ed-22c1b004c8ad",
     "8202768572360-26d05348-c72e-45ec-905a-44a4882c1bef",
     "8202768610201-f78a8d1b-5f77-406e-834c-c494e6e8ec73",
     "8202768624700-3b79e7c0-8795-4d12-a4a1-86830f02ac58",
@@ -91,6 +96,10 @@
   ],
   "map": [
     {
+      "files": "STATUS.md",
+      "purpose": "STATUS.md: актуальное состояние этапа 9 (всё review, ограничения, следующий шаг); старые разделы помечены как история"
+    },
+    {
       "files": "tests/smoke_stage9.py PROJECT.md",
       "purpose": "tests/smoke_stage9.py (не запускался) и PROJECT.md с правилами работы, архитектурой и протоколом"
     },
@@ -105,10 +114,6 @@
     {
       "files": "feat8.js build.py",
       "purpose": "feat8 обёрнут в блок (без конфликтов имён), исправлена кавычка в SVG-аватаре; build.py подключает qr.js и feat9.js (не п"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "feat9.js часть 4d: netClick; feat9.js целиком написан, но ещё не подключён в сборку (не проверено запуском)"
     }
   ]
 }
