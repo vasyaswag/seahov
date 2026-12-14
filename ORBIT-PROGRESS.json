@@ -54,15 +54,27 @@
       "id": "s9-hooks",
       "title": "Хуки P2P в app3/feat2/feat7 и пустой старт без openChat('design')",
       "state": "review"
+    },
+    {
+      "id": "s9-tests",
+      "title": "tests/smoke_stage9.py написан, не запускался",
+      "state": "review"
+    },
+    {
+      "id": "s9-docs",
+      "title": "PROJECT.md с правилами и архитектурой",
+      "state": "review"
     }
   ],
   "errors": {},
-  "note": "orbit_agent.py: локальный сервер активности Windows (127.0.0.1, токен, явное разрешение); не запускался",
-  "next": "tests/smoke_stage9.py и PROJECT.md",
+  "note": "tests/smoke_stage9.py (не запускался) и PROJECT.md с правилами работы, архитектурой и протоколом",
+  "next": "Статическая проверка рисков: ссылки на ACTP/ACTS/typing/rerenderMsg/updTick/avP, структура PEOPLE.bot, формат x.photo, STORIES; затем TASKS.md/STATUS.md",
   "changed": [
-    "orbit_agent.py"
+    "tests/smoke_stage9.py",
+    "PROJECT.md"
   ],
   "receipts": [
+    "8202768572360-26d05348-c72e-45ec-905a-44a4882c1bef",
     "8202768610201-f78a8d1b-5f77-406e-834c-c494e6e8ec73",
     "8202768624700-3b79e7c0-8795-4d12-a4a1-86830f02ac58",
     "8202768636936-4ae234bb-3dc2-4618-bd8b-91bd360f9459",
@@ -79,6 +91,10 @@
   ],
   "map": [
     {
+      "files": "tests/smoke_stage9.py PROJECT.md",
+      "purpose": "tests/smoke_stage9.py (не запускался) и PROJECT.md с правилами работы, архитектурой и протоколом"
+    },
+    {
       "files": "orbit_agent.py",
       "purpose": "orbit_agent.py: локальный сервер активности Windows (127.0.0.1, токен, явное разрешение); не запускался"
     },
@@ -93,10 +109,6 @@
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 4d: netClick; feat9.js целиком написан, но ещё не подключён в сборку (не проверено запуском)"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "feat9.js часть 4c: вкладки ПК и Аккаунт, сканер QR (BarcodeDetector), doConn/doGen, экспорт/импорт/удаление аккаунта (не"
     }
   ]
 }
