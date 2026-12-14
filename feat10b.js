@@ -45,3 +45,16 @@ document.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.targe
 M.h.fq=async(ctx,from)=>{if(!PEOPLE[from]||!CONN[from])return;const l=Object.keys(CONN).filter(k=>k!==from&&PEOPLE[k]&&CONN[k]&&CONN[k].dc&&CONN[k].dc.readyState==='open').slice(0,30).map(k=>({k,n:String(PEOPLE[k].n).slice(0,40)}));M.sendTo(from,{t:'fl',l})};
 M.h.fl=(ctx,from,o)=>{if(!RLQ[from]||Date.now()-RLQ[from]>60000||!Array.isArray(o.l))return;delete RLQ[from];const l=o.l.filter(z=>z&&okKey(z.k)&&z.k!==N.key&&!CONN[z.k]).slice(0,30);box(l.length?`<b>Друзья «${q(PEOPLE[from]?PEOPLE[from].n:'')}» в сети</b>`+l.map(z=>`<div class="o10r"><span>${q(String(z.n||'').slice(0,40))}</span><button data-o10go="${q(z.k)}" data-via="${q(from)}">Соединить</button></div>`).join(''):'<p>Нет доступных друзей: все уже подключены или не в сети.</p>')};
 }}
+/* feat10b (3b): ретрансляция rl — A→B→C: оффер и ответ идут через общего друга, само соединение A↔C прямое и принимается только при совпадении ключа (expect) */
+{const M=ORB.m,N=ORB.n,O=ORB.o10;if(M&&N&&O&&M.h&&M.sendTo){const CONN=N.CONN,RLP={},q=O.q,okKey=O.okKey,box=O.box,closeBox=O.closeBox;let ASK=null;
+const okCode=c=>typeof c==='string'&&c.length<3000&&c.indexOf('ORB1|')===0;
+async function relayTo(via,to){if(!CONN[via]||RLP[to]||CONN[to])return;let r;try{r=await N.mkOffer(true,to);RLP[to]={st:r.st,via};setTimeout(()=>{const p=RLP[to];if(p&&p.st===r.st){delete RLP[to];if(!r.st.k){try{r.st.pc.close()}catch(e){}}}},90000);if(!(await M.sendTo(via,{t:'rl',to,k:'o',code:r.code})))throw 0;toast('Запрос отправлен через друга: ждём ответа')}catch(e){delete RLP[to];if(r&&r.st&&!r.st.k){try{r.st.pc.close()}catch(x){}}toast('Не удалось отправить запрос')}}
+M.h.rl=async(ctx,from,o)=>{if(!PEOPLE[from]||!o||!okCode(o.code)||(o.k!=='o'&&o.k!=='a'))return;
+if(o.to){if(!okKey(o.to)||o.to===from||o.to===N.key||!PEOPLE[o.to]||!CONN[o.to])return;M.sendTo(o.to,{t:'rl',src:from,k:o.k,code:o.code,n:String(PEOPLE[from].n).slice(0,40)});return}
+if(!okKey(o.src)||o.src===N.key)return;
+if(o.k==='a'){const p=RLP[o.src];if(!p||p.via!==from)return;delete RLP[o.src];try{await N.acceptAnswer(o.code,p.st)}catch(e){}return}
+if(CONN[o.src]||(ASK&&Date.now()-ASK.t<60000))return;
+ASK={via:from,o,t:Date.now()};box(`<p><b>${q(PEOPLE[from].n)}</b> предлагает соединиться с <b>${q(String(o.n||'друг').slice(0,40))}</b>.</p><div class="o10r"><button data-o10ok>Принять</button><button data-o10no>Отклонить</button></div>`)};
+async function accept(){const a=ASK;ASK=null;if(!a||!CONN[a.via])return box('<p>Друг уже не на связи.</p>');box('<p>Соединяюсь…</p>');let r;try{r=await N.mkAnswer(a.o.code,a.o.src);if(!(await M.sendTo(a.via,{t:'rl',to:a.o.src,k:'a',code:r.code})))throw 0;closeBox();toast('Ответ отправлен: ждём подключения');setTimeout(()=>{if(r.st&&!r.st.k){try{r.st.pc.close()}catch(e){}}},90000)}catch(e){if(r&&r.st){try{r.st.pc.close()}catch(x){}}box('<p>Не удалось соединиться: приглашение устарело.</p>')}}
+document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-o10go],[data-o10ok],[data-o10no]');if(!t)return;if(t.hasAttribute('data-o10ok'))return accept();if(t.hasAttribute('data-o10no')){ASK=null;return closeBox()}const to=t.dataset.o10go,via=t.dataset.via;closeBox();if(okKey(to)&&okKey(via))relayTo(via,to)});
+}}
