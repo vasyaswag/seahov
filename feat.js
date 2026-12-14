@@ -226,9 +226,9 @@ function drawSearch(){
   const chRow=c=>row(`data-ch="${c.id}"`,`${av(c)}<div class="bd2"><b>${hlq(c.n,q)}</b><span>${short(c.subs)} подписчиков · ${esc(c.cat||'Канал')}${c.u?' · @'+hlq(c.u,q):''}</span></div><button class="sub ${c.gone?'':'on'}" data-sub="${c.id}">${c.gone?'Подписаться':'Вы подписаны'}</button>`);
   const ppRow=kk=>{const p=PEOPLE[kk];return row(`data-pp="${kk}"`,`${avP(kk,46)}<div class="bd2"><b>${hlq(p.n,q)}${bdToday(kk)?' 🎂':''}</b><span>${p.u?'@'+hlq(p.u,q):''}${p.city?' · '+hlq(p.city,q):''}${p.ph?' · '+esc(p.ph):''}</span></div>`)};
   if(!q&&!qd){
-    h+=`<div class="hint">${['@alina_g','пирог','горы','Минск','+375 29','канал'].map(t=>`<button data-qs="${t}">${t}</button>`).join('')}<button data-cat>Каталог каналов</button></div>`;
+    h+=`<div class="hint">${[].map(t=>`<button data-qs="${t}">${t}</button>`).join('')}</div>`;
     const top=chanList().filter(c=>c.gone).sort((a,b)=>b.subs-a.subs).slice(0,5);
-    h+=`<h6>Каналы для вас<small>${top.length} из ${chanList().length}</small></h6>`+top.map(chRow).join('');
+    if(top.length)h+=`<h6>Каналы для вас<small>${top.length} из ${chanList().length}</small></h6>`+top.map(chRow).join('');
     const ppl=Object.keys(PEOPLE).filter(kk=>PEOPLE[kk].dir&&!CHATS.some(c=>c.t==='user'&&c.p===kk&&!c.gone));
     if(ppl.length)h+=`<h6>Люди в Орбите</h6>`+ppl.slice(0,4).map(ppRow).join('');
     sres.innerHTML=h;return;
@@ -241,7 +241,7 @@ function drawSearch(){
   if(chs.length)h+=`<h6>Каналы<small>${chs.length}</small></h6>`+chs.slice(0,6).map(chRow).join('');
   const ppl=Object.keys(PEOPLE).filter(kk=>kk!=='bot'&&!CHATS.some(c=>c.t==='user'&&c.p===kk&&!c.gone)&&hit(PEOPLE[kk].n,PEOPLE[kk].u,PEOPLE[kk].ph,PEOPLE[kk].city,PEOPLE[kk].bio));
   if(ppl.length)h+=`<h6>Люди в Орбите<small>${ppl.length}</small></h6>`+ppl.slice(0,5).map(ppRow).join('');
-  if(q.length>=2){const ms=[];CHATS.forEach(c=>{if(c.gone&&c.t!=='channel'||c.t==='saved'&&false)return;c.msgs.forEach(x=>{const t=msgText(x);if(t&&norm(t).includes(q))ms.push([c,x,t])})});
+  if(q.length>=2){const ms=[];CHATS.forEach(c=>{if(c.gone&&c.t!=='channel'||c.hid&&!S.hidOpen)return;c.msgs.forEach(x=>{const t=msgText(x);if(t&&norm(t).includes(q))ms.push([c,x,t])})});
     ms.sort((a,b)=>b[1].t-a[1].t);
     if(ms.length)h+=`<h6>Сообщения<small>${ms.length}</small></h6>`+ms.slice(0,12).map(([c,x,t])=>{const i=norm(t).indexOf(q),s=Math.max(0,i-26),sn=(s?'…':'')+t.slice(s,s+90);
       return row(`data-msg="${c.id}:${x.uid}"`,`${av(c)}<div class="bd2"><b>${esc(nameOfChat(c))}${c.gone?' <small style="color:var(--muted);font-weight:600">· не подписаны</small>':''}</b><span>${hlq(sn,q)}</span></div><small style="color:var(--muted)">${fmtList(x.t)}</small>`)}).join('')}
