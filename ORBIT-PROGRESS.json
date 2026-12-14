@@ -38,7 +38,7 @@
     {
       "id": "s9-agent",
       "title": "orbit_agent.py создан + опрос в feat9 и передача друзьям; не запускалось",
-      "state": "review"
+      "state": "done"
     },
     {
       "id": "s9-privacy",
@@ -178,17 +178,17 @@
     {
       "id": "T10-19",
       "title": "Больше программ в таблице распознавания",
-      "state": "review"
+      "state": "done"
     },
     {
       "id": "T10-20",
       "title": "Музыка из плеера",
-      "state": "review"
+      "state": "done"
     },
     {
       "id": "T10-21",
       "title": "Приватные режимы активности",
-      "state": "review"
+      "state": "done"
     },
     {
       "id": "T10-22",
@@ -217,14 +217,13 @@
     }
   ],
   "errors": {},
-  "note": "feat10d.js: таблица программ и игр, музыка, приватный режим и список исключений; хуки в feat9 и build.py",
-  "next": "tests/smoke_agent.py, затем T10-24 (старые smoke), фото в группах проверить, README, ZIP",
+  "note": "tests/smoke_agent.py: агент→страница→друг (игра, музыка, исключения, приватный режим) ALL OK",
+  "next": "T10-24 старые smoke_*.js, фото в группах, README, сборка ZIP",
   "changed": [
-    "feat10d.js",
-    "feat9.js",
-    "build.py"
+    "tests/smoke_agent.py"
   ],
   "receipts": [
+    "8202760686927-c380fca3-a716-4947-aa5b-e9c0a6b6ef3b",
     "8202760739783-d94b5bbc-d4f5-4487-bc87-600a2de0ac0b",
     "8202760766516-a5b5acc6-8629-49b9-a240-87bb593ad880",
     "8202760807641-f02c7b14-3e3d-41ed-89ac-dae197be0f3c",
@@ -270,6 +269,10 @@
   ],
   "map": [
     {
+      "files": "tests/smoke_agent.py",
+      "purpose": "tests/smoke_agent.py: агент→страница→друг (игра, музыка, исключения, приватный режим) ALL OK"
+    },
+    {
       "files": "feat10d.js feat9.js build.py",
       "purpose": "feat10d.js: таблица программ и игр, музыка, приватный режим и список исключений; хуки в feat9 и build.py"
     },
@@ -284,10 +287,6 @@
     {
       "files": "app3.js data2.js",
       "purpose": "T10-14 fix: кнопка «Пригласить друга» не появлялась (бот считался чатом). Убраны ссылки на отсутствующие assets a12/a13."
-    },
-    {
-      "files": "feat10c.js feat7.js",
-      "purpose": "feat10c (2/2): свои стикеры, напоминание о резервной копии, вход по биометрии (WebAuthn) поверх PIN в feat7"
     }
   ],
   "decisions": [
