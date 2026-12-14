@@ -27,7 +27,7 @@ const ACTS={
  custom:{ty:'custom',name:'Статус',ico:'star',g:['#2563eb','#06b6d4'],d1:'',d2:'',el:0}
 };
 const AH={play:'Играет в',watch:'Смотрит',listen:'Слушает',code:'Пишет код',stream:'В эфире',read:'Читает',custom:'Статус'};
-const myAct=()=>{if(!S.showAct||S.actWho==='none'||!ACTS[S.myAct])return null;const a=Object.assign({},ACTS[S.myAct]);if(S.myAct==='custom'){a.d1=S.actT||'Работаю над проектом';a.d2=S.actD||''}if(!S.actSince)S.actSince=Date.now()-a.el*1000;return{a,s:S.actSince}};
+const myAct=()=>{if(S.showAct&&S.actWho!=='none'&&window.ORB&&ORB.agentAct){const g=ORB.agentAct();if(g)return g}if(!S.showAct||S.actWho==='none'||!ACTS[S.myAct])return null;const a=Object.assign({},ACTS[S.myAct]);if(S.myAct==='custom'){a.d1=S.actT||'Работаю над проектом';a.d2=S.actD||''}if(!S.actSince)S.actSince=Date.now()-a.el*1000;return{a,s:S.actSince}};
 const ACTP={};
 (()=>{const ons=Object.keys(PEOPLE).filter(k=>PEOPLE[k].on&&k!=='bot'&&!PEOPLE[k].dir),ks=['music','rl','yt','read','chess','stream','code','music2','mine'];ons.forEach((k,i)=>{if(i%3!==2){const a=ks[i%ks.length];ACTP[k]={k:a,s:Date.now()-ACTS[a].el*1000-Math.random()*6e5}}})})();
 function actOf(k){if(k==='me')return myAct();const o=ACTP[k];return o&&PEOPLE[k]&&PEOPLE[k].on&&!(S.blocked||[]).includes(k)?{a:ACTS[o.k],s:o.s}:null}

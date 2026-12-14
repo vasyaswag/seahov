@@ -27,7 +27,7 @@
     },
     {
       "id": "s9-demo-cleanup",
-      "title": "Чистый старт в рантайме (feat9), нужна правка openChat('design') в app3",
+      "title": "Чистый старт в рантайме + хук в app3",
       "state": "review"
     },
     {
@@ -49,16 +49,23 @@
       "id": "s9-build",
       "title": "build.py: feat8 + qr.js + feat9.js подключены; feat8 в блоке",
       "state": "review"
+    },
+    {
+      "id": "s9-hooks",
+      "title": "Хуки P2P в app3/feat2/feat7 и пустой старт без openChat('design')",
+      "state": "review"
     }
   ],
   "errors": {},
-  "note": "feat8 обёрнут в блок (без конфликтов имён), исправлена кавычка в SVG-аватаре; build.py подключает qr.js и feat9.js (не проверено запуском)",
-  "next": "Хуки в app3.js, feat2.js, feat7.js",
+  "note": "Хуки: app3 (пустой старт, p2p в send/respond/delMsg), feat2 (правка → ORB.edit), feat7 (myAct → ORB.agentAct) (не проверено запуском)",
+  "next": "orbit_agent.py, tests/smoke_stage9.py, PROJECT.md, затем статическая проверка по рискам (TDZ, имена)",
   "changed": [
-    "feat8.js",
-    "build.py"
+    "app3.js",
+    "feat2.js",
+    "feat7.js"
   ],
   "receipts": [
+    "8202768624700-3b79e7c0-8795-4d12-a4a1-86830f02ac58",
     "8202768636936-4ae234bb-3dc2-4618-bd8b-91bd360f9459",
     "8202768645445-b0016cb7-6a8b-42b0-b491-43d29deb04aa",
     "8202768661134-85a95dae-6cdb-4f11-af06-9041e89f8862",
@@ -72,6 +79,10 @@
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "app3.js feat2.js feat7.js",
+      "purpose": "Хуки: app3 (пустой старт, p2p в send/respond/delMsg), feat2 (правка → ORB.edit), feat7 (myAct → ORB.agentAct) (не провер"
+    },
     {
       "files": "feat8.js build.py",
       "purpose": "feat8 обёрнут в блок (без конфликтов имён), исправлена кавычка в SVG-аватаре; build.py подключает qr.js и feat9.js (не п"
@@ -87,10 +98,6 @@
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 4b: netRender — вкладки Друзья (приглашение/ввод кода, QR) и Группа; маркер /*TABS*/ для ПК и Аккаунт (не"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "feat9.js часть 4a: активность ПК (agPoll, mkAgAct, рассылка друзьям), CSS и каркас панели openNet/closeNet/rowsHTML (не "
     }
   ]
 }

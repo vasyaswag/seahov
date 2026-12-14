@@ -416,6 +416,7 @@ function send(text,extra={}){
   const x={f:'me',out:true,x:text,st:'sent',...extra};
   if(S.reply){x.reU=S.reply;clearReply()}
   Snd.play('send');addMsg(c,x);if(x.ce)ceFx(x.ce);
+  if(c.p2p){if(window.ORB&&ORB.send)ORB.send(c,x);return}
   setTimeout(()=>{x.st=S.rcpt===false?'sent':'read';updTick(c,x);renderList()},1200);
   respond(c,text,x);
 }
@@ -450,7 +451,7 @@ function botReply(tx){
   return{x:rnd(['Принято! Напишите /help, если нужна подсказка.','Интересная мысль 🤖','Я всего лишь бот, но слушаю внимательно.','Не знаю такой команды. Попробуйте /help.','Записал. Хотите шутку? Напишите /joke.'])};
 }
 function respond(c,text,x){
-  if(c.t==='saved')return;
+  if(c.t==='saved'||c.p2p)return;
   if(c.t==='group'&&Math.random()<.3)return;
   const who=c.t==='group'?rnd(c.mem):c.p,reply=pickReply(c,text,x);
   const delay=600+Math.random()*800,dur=1000+Math.min(2400,reply.x.length*28);
@@ -483,6 +484,7 @@ function setReply(uid){S.reply=uid;renderReply();Snd.play('tap');const el=$(`[da
 function clearReply(){S.reply=null;const bar=$('.replybar');if(!bar)return;if(!S.anim||reduce){$('#rb').innerHTML='';return}bar.classList.add('out');setTimeout(()=>{if(!S.reply&&bar.isConnected)$('#rb').innerHTML=''},D(300))}
 function goTo(uid){const el=$(`[data-u="${uid}"]`);if(!el)return;const m=$('#msgs');m.classList.add('smooth');el.scrollIntoView({block:'center',behavior:S.anim?'smooth':'auto'});el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl');setTimeout(()=>{m.classList.remove('smooth');el.classList.remove('hl')},1700)}
 function delMsg(c,x){
+  if(c.p2p&&x.out&&window.ORB&&ORB.del)ORB.del(c,x);
   const el=$(`[data-u="${x.uid}"]`),done=()=>{const i=c.msgs.indexOf(x);c.msgs.splice(i,1);if(el){const g=el.parentNode;el.remove();if(g&&g.classList.contains('dg')&&!$('[data-u]',g))g.remove()}
     if(!c.msgs.length){c.msgs.push({uid:++UID,f:'me',out:true,x:'Чат очищен',t:new Date(),rx:{},st:'read'});openChat(c.id,{noFocus:1});return}
     updFlags(c,i-1);updFlags(c,i);renderList()};
@@ -813,7 +815,7 @@ setTimeout(livePost,24000);setTimeout(ambient,9000);
 $$('[data-i]').forEach(e=>e.innerHTML=I(e.dataset.i));
 buildTabs();applySkin(S.skin);applyLook();renderList();renderStories();renderBd();
 setTimeout(()=>{listBoot=false},1200);
-if(matchMedia('(min-width:821px)').matches)openChat('design',{noFocus:1,stag:1});
+{const f0=CHATS[0];if(f0&&matchMedia('(min-width:821px)').matches)openChat(f0.id,{noFocus:1,stag:1})}
 requestAnimationFrame(moveInk);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(moveInk);
 })();

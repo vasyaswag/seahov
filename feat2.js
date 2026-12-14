@@ -148,7 +148,7 @@ function cancelEdit(){
 }
 function commitEdit(c,t){
   const x=c.msgs.find(m=>m.uid===S.edit);if(!x){cancelEdit();return}
-  if(t!==x.x){x.x=t;x.ed=1;rerenderMsg(c,x);renderList();Snd.play('send')}
+  if(t!==x.x){x.x=t;x.ed=1;rerenderMsg(c,x);renderList();Snd.play('send');if(c.p2p&&window.ORB&&ORB.edit)ORB.edit(c,x)}
   cancelEdit();
 }
 $('#main').addEventListener('click',e=>{if(e.target.closest('[data-act="canceledit"]'))cancelEdit()});
