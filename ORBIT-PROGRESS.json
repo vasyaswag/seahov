@@ -12,7 +12,7 @@
     },
     {
       "id": "s9-feat9",
-      "title": "feat9: части 1-2 готовы (данные, WebRTC); далее сообщения, UI, агент",
+      "title": "feat9: части 1-3a готовы; далее группы, отправка, UI, агент",
       "state": "doing"
     },
     {
@@ -42,18 +42,23 @@
     }
   ],
   "errors": {},
-  "note": "feat9.js часть 2: WebRTC DataChannel, компактный код приглашения/ответа, wire/gone (не проверено запуском)",
-  "next": "feat9 часть 3: onNet (hello/msg/img/edit/del/typ/ack/act/группы) и функции отправки",
+  "note": "feat9.js часть 3a: onNet (hello с проверкой подписи, msg, фото чанками, edit/del/typ/ack/act); маркер /*GRP*/ для групп (не проверено запуском)",
+  "next": "feat9 часть 3b: обработка ginfo/gmsg вместо /*GRP*/, функции отправки, фото, группы",
   "changed": [
     "feat9.js"
   ],
   "receipts": [
+    "8202768753108-8dbc351f-4fea-449a-b50c-196945a18f37",
     "8202768768898-877737b8-eccd-44ce-aba6-1c6b72b78c54",
     "8202768785957-d475269f-5d55-4f8e-80b9-7a2fb2ec47e9",
     "8202768804168-c050f2c7-ba43-4c64-b163-06f6f9888961",
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "feat9.js",
+      "purpose": "feat9.js часть 3a: onNet (hello с проверкой подписи, msg, фото чанками, edit/del/typ/ack/act); маркер /*GRP*/ для групп "
+    },
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 2: WebRTC DataChannel, компактный код приглашения/ответа, wire/gone (не проверено запуском)"
