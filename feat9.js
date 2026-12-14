@@ -49,7 +49,7 @@ function gone(st){if(st.k&&CONN[st.k]===st){delete CONN[st.k];const p=PEOPLE[st.
 const CH=12000;
 function sendImg(st,x){const d=x.photo,n=Math.ceil(d.length/CH);if(!tx(st,{t:'img',id:x.uid,n}))return false;for(let i=0;i<n;i++)tx(st,{t:'ic',id:x.uid,i,d:d.slice(i*CH,(i+1)*CH)});return true}
 function setAct(k,a){if(a&&typeof a.n==='string'){ACTS['r_'+k]={ty:'custom',name:'Активность',ico:'star',g:['#2563eb','#06b6d4'],d1:a.n.slice(0,60),d2:'',el:0};ACTP[k]={k:'r_'+k,s:Date.now()}}else delete ACTP[k]}
-async function onNet(st,m){const now=Date.now();st.w=(st.w||[]).filter(t=>now-t<1000);st.w.push(now);if(st.w.length>60)return;if(m.t==='ping'){tx(st,{t:'pong'});return}if(m.t==='pong'){st.pong=now;return}
+async function onNet(st,m){const now=Date.now();st.w=(st.w||[]).filter(t=>now-t<1000);st.w.push(now);if(st.w.length>200)return;if(m.t==='ping'){tx(st,{t:'pong'});return}if(m.t==='pong'){st.pong=now;return}
 if(m.t==='hello'){if(typeof m.id!=='string'||m.id.length<4||m.id.length>24||m.id===MYID)return;
 const k='p_'+m.id;let ok=false;if(m.pub&&m.sig)ok=await verStr(m.pub,m.sig,m.id+'|'+m.n);
 const kk=store.get('pk',{});if(ok){const old=kk[m.id];if(old&&(old.x!==m.pub.x||old.y!==m.pub.y)){toast('Внимание: ключ контакта '+String(m.n).slice(0,30)+' изменился');ok=false}else if(!old){kk[m.id]={x:m.pub.x,y:m.pub.y};store.set('pk',kk)}}
