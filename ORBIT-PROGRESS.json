@@ -1,0 +1,25 @@
+{
+  "tasks": [
+    {
+      "id": "s9-restore-files",
+      "title": "Залить в репозиторий недостающие файлы этапа 9 (feat8, qr.js, feat9, orbit_agent.py, app3/feat7/data2 v1.8+, tests)",
+      "state": "blocked"
+    },
+    {
+      "id": "s9-nick-translit",
+      "title": "Регистрация: транслитерация кириллического ника, понятные ошибки",
+      "state": "todo"
+    },
+    {
+      "id": "s9-feat9",
+      "title": "feat9: онбординг, эмодзи-аватары, фото любого формата, P2P-чанки, контакты, группы, правка/удаление, «печатает»",
+      "state": "todo"
+    }
+  ],
+  "errors": {},
+  "note": "STATUS: сверка репозитория на rev b05a17c — feat8.js, qr.js, feat9.*, orbit_agent.py, tests/, PROJECT.md и код регистрации отсутствуют в claude-work",
+  "next": "Залить недостающие локальные файлы этапа 9 (feat8.js, qr.js, feat9.js/css, orbit_agent.py, app3.js/feat7.js/data2.js версии 1.8+, build.py, tests/smoke_stage9.py), затем чинить регистрацию (транслитерация ника) и дописывать feat9.",
+  "changed": [
+    "STATUS.md"
+  ]
+}
