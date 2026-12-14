@@ -1,5 +1,5 @@
 import re,os
-css=open('style.css',encoding='utf8').read()+open('extra.css',encoding='utf8').read()+open('emoji.css',encoding='utf8').read()
+css=open('style.css',encoding='utf8').read()+open('extra.css',encoding='utf8').read()+open('emoji.css',encoding='utf8').read()+(open('ui11.css',encoding='utf8').read() if os.path.exists('ui11.css') else '')
 def scale(m):
     body=re.sub(r'(?<![\w.#-])(\d*\.?\d+)s(?![\w-])',lambda k:f'calc({k.group(1)}s*var(--spd))',m.group(2))
     return m.group(1)+':'+body

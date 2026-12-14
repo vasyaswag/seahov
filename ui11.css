@@ -1,0 +1,52 @@
+/* Этап 11: скруглённый, насыщенный интерфейс в духе Telegram. Только переопределения, разметка не менялась. */
+:root{--br:20px;--ui-r:18px;--ui-sh:0 4px 18px color-mix(in srgb,#000 14%,transparent)}
+.scroll::-webkit-scrollbar{width:6px}
+/* список чатов */
+.sh{padding:12px 14px 6px;gap:8px}
+.search{height:44px;border-radius:22px;padding:0 16px;background:var(--panel2)}
+.search:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 16%,transparent)}
+.tabs{gap:6px;padding:6px 12px 8px;border-bottom:0}
+.tabs .ink{display:none}
+.tab{padding:7px 14px;border-radius:18px;font-size:13px;background:var(--panel2)}
+.tab.on{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.list{padding:4px 10px 88px}
+.chat{gap:13px;padding:10px 12px;border-radius:var(--ui-r);margin-bottom:2px}
+.chat .av{--s:56px}
+.chat .nm{font-size:15.5px}
+.chat .bg{min-width:24px;height:24px;border-radius:12px;font-size:12.5px}
+.chat.active{box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 38%,transparent)}
+.av{box-shadow:0 2px 8px color-mix(in srgb,var(--c1,#000) 30%,transparent)}
+.av.ch{border-radius:34%}
+.fab{width:60px;height:60px;right:20px;bottom:20px;box-shadow:0 10px 28px color-mix(in srgb,var(--accent) 50%,transparent)}
+.empty{padding:70px 26px}
+.empty h4{font-size:18px}
+.o10invb{border-radius:24px!important;padding:13px 26px!important;font-weight:800;box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 38%,transparent)}
+/* фон и шапка чата */
+.wall{background:radial-gradient(90% 70% at 12% 0%,color-mix(in srgb,var(--accent) 14%,var(--w2)),transparent 62%),radial-gradient(80% 60% at 100% 100%,color-mix(in srgb,var(--accent2) 16%,var(--w1)),transparent 62%),linear-gradient(160deg,var(--w2),var(--w1))}
+.hd{height:64px;margin:8px 10px 0;padding:0 10px 0 6px;border:0;border-radius:22px;box-shadow:var(--ui-sh)}
+.hd .who{border-radius:16px}
+.hd .tt b{font-size:16.5px}
+.pinbar{margin:6px 10px 0;padding:7px 14px;border:0;border-radius:18px;box-shadow:var(--ui-sh)}
+.day{padding:5px 14px;border-radius:16px;font-size:13px}
+/* сообщения */
+.col{padding:0 20px}
+.msg{margin-top:3px}
+.bub{padding:8px 13px 7px;border-radius:var(--br);box-shadow:0 1px 3px color-mix(in srgb,#000 12%,transparent)}
+.msg.in .bub{border-bottom-left-radius:8px}.msg.in:not(.first) .bub{border-top-left-radius:8px}
+.msg.out .bub{border-bottom-right-radius:8px;box-shadow:0 3px 10px color-mix(in srgb,var(--out) 32%,transparent)}.msg.out:not(.first) .bub{border-top-right-radius:8px}
+.msg.in.last .bub{border-bottom-left-radius:3px}.msg.out.last .bub{border-bottom-right-radius:3px}
+.bub.mo{border-radius:22px;overflow:hidden}
+/* поле ввода */
+.cmp{padding:6px 14px 16px}
+.cmp .box{border-radius:28px;padding:0 6px;border:1px solid var(--line);box-shadow:var(--ui-sh)}
+.cmp textarea{padding:13px 8px;height:48px}
+.cmp .box .ib{height:48px;width:44px}
+/* окна и меню */
+.menu{border-radius:20px;padding:8px}
+.menu button,.menu .it{border-radius:12px}
+.modal{border-radius:28px}
+.drawer{border-radius:0 28px 28px 0}
+.info{border-left:0;box-shadow:-6px 0 24px color-mix(in srgb,#000 10%,transparent)}
+.sres .sr{border-radius:16px}
+@media (hover:none){.kbd{display:none}}
+@media (max-width:760px){.hd{margin:6px 8px 0;border-radius:20px}.col{padding:0 12px}.cmp{padding:6px 8px 12px}.chat .av{--s:54px}}
