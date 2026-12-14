@@ -217,12 +217,13 @@
     }
   ],
   "errors": {},
-  "note": "tests/smoke_agent.py: агент→страница→друг (игра, музыка, исключения, приватный режим) ALL OK",
-  "next": "T10-24 старые smoke_*.js, фото в группах, README, сборка ZIP",
+  "note": "T10-24: smoke_common.js — старые smoke на чистом старте (демо-проверки заменены тестовыми контактами). Все 7 прошли локально",
+  "next": "smoke_*.js -> вызовы smoke_common; README; регресс; ZIP+HTML",
   "changed": [
-    "tests/smoke_agent.py"
+    "smoke_common.js"
   ],
   "receipts": [
+    "8202760274348-db958f3b-d3f8-42cb-90b8-146b11847f44",
     "8202760686927-c380fca3-a716-4947-aa5b-e9c0a6b6ef3b",
     "8202760739783-d94b5bbc-d4f5-4487-bc87-600a2de0ac0b",
     "8202760766516-a5b5acc6-8629-49b9-a240-87bb593ad880",
@@ -269,6 +270,10 @@
   ],
   "map": [
     {
+      "files": "smoke_common.js",
+      "purpose": "T10-24: smoke_common.js — старые smoke на чистом старте (демо-проверки заменены тестовыми контактами). Все 7 прошли лока"
+    },
+    {
       "files": "tests/smoke_agent.py",
       "purpose": "tests/smoke_agent.py: агент→страница→друг (игра, музыка, исключения, приватный режим) ALL OK"
     },
@@ -283,10 +288,6 @@
     {
       "files": "tests/smoke_p2p_lib.py tests/smoke_ui10.py",
       "purpose": "tests/smoke_ui10.py + smoke_p2p_lib.py: приглашение, код безопасности, профиль, TTL, ссылки, стикеры, скрытые чаты, TURN"
-    },
-    {
-      "files": "app3.js data2.js",
-      "purpose": "T10-14 fix: кнопка «Пригласить друга» не появлялась (бот считался чатом). Убраны ссылки на отсутствующие assets a12/a13."
     }
   ],
   "decisions": [
