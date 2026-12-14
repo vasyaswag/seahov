@@ -183,7 +183,7 @@
     {
       "id": "T10-20",
       "title": "Музыка из плеера",
-      "state": "todo"
+      "state": "doing"
     },
     {
       "id": "T10-21",
@@ -193,7 +193,7 @@
     {
       "id": "T10-22",
       "title": "Помощник для Mac/Linux",
-      "state": "todo"
+      "state": "review"
     },
     {
       "id": "T10-23",
@@ -217,13 +217,13 @@
     }
   ],
   "errors": {},
-  "note": "tests/smoke_ui10.py + smoke_p2p_lib.py: приглашение, код безопасности, профиль, TTL, ссылки, стикеры, скрытые чаты, TURN/диагностика, копия, PIN+биометрия, ссылка. Локально ALL OK",
-  "next": "orbit_agent.py: T10-19..22 + настройки в feat9; затем smoke_*.js (T10-24), README, ZIP",
+  "note": "orbit_agent.py: Windows/macOS/Linux, трек из плеера (music=1), флаг --yes не добавлялся",
+  "next": "feat10d.js: таблица программ, музыка, приватный режим и исключения; хуки в feat9/build.py; tests/smoke_agent.py",
   "changed": [
-    "tests/smoke_p2p_lib.py",
-    "tests/smoke_ui10.py"
+    "orbit_agent.py"
   ],
   "receipts": [
+    "8202760766516-a5b5acc6-8629-49b9-a240-87bb593ad880",
     "8202760807641-f02c7b14-3e3d-41ed-89ac-dae197be0f3c",
     "8202760869660-50e3c7cb-bd09-4c77-9625-8023d46efa2c",
     "8202760997974-e89d1898-9600-4f27-8007-d37e106161f0",
@@ -267,6 +267,10 @@
   ],
   "map": [
     {
+      "files": "orbit_agent.py",
+      "purpose": "orbit_agent.py: Windows/macOS/Linux, трек из плеера (music=1), флаг --yes не добавлялся"
+    },
+    {
       "files": "tests/smoke_p2p_lib.py tests/smoke_ui10.py",
       "purpose": "tests/smoke_ui10.py + smoke_p2p_lib.py: приглашение, код безопасности, профиль, TTL, ссылки, стикеры, скрытые чаты, TURN"
     },
@@ -281,10 +285,6 @@
     {
       "files": "feat10c.js",
       "purpose": "feat10c (1/2): скрытые чаты с паролем, самоудаление в меню, код безопасности, профиль друга (общие группы, заметка, реал"
-    },
-    {
-      "files": "tests/smoke_p2p.py",
-      "purpose": "tests/smoke_p2p.py: 3 клиента, соединение, E2E, текст/ответ/фото/файл/голос/реакции/удаление/TTL/очередь/ретрансляция/гр"
     }
   ],
   "decisions": [
