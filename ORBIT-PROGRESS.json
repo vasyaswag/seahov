@@ -12,8 +12,8 @@
     },
     {
       "id": "s9-feat9",
-      "title": "feat9: части 1-4b готовы; далее вкладки ПК/Аккаунт, netClick, хуки",
-      "state": "doing"
+      "title": "feat9.js написан целиком; остались хуки в app3/feat2/feat7 и подключение в build.py",
+      "state": "review"
     },
     {
       "id": "s9-onboarding",
@@ -47,12 +47,13 @@
     }
   ],
   "errors": {},
-  "note": "feat9.js часть 4c: вкладки ПК и Аккаунт, сканер QR (BarcodeDetector), doConn/doGen, экспорт/импорт/удаление аккаунта (не проверено запуском)",
-  "next": "feat9 часть 4d: netClick (обработчик кнопок панели) и закрытие блока",
+  "note": "feat9.js часть 4d: netClick; feat9.js целиком написан, но ещё не подключён в сборку (не проверено запуском)",
+  "next": "Хуки: build.py (qr.js+feat9.js), app3.js (пустой старт, send/respond/delMsg), feat2.js (commitEdit), feat7.js (myAct); затем orbit_agent.py, tests, PROJECT.md",
   "changed": [
     "feat9.js"
   ],
   "receipts": [
+    "8202768645445-b0016cb7-6a8b-42b0-b491-43d29deb04aa",
     "8202768661134-85a95dae-6cdb-4f11-af06-9041e89f8862",
     "8202768685444-8710e85f-7a69-4ad0-bfa0-818172176e50",
     "8202768707350-12570051-d56c-47b5-ac17-37f2f1870ff8",
@@ -64,6 +65,10 @@
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "feat9.js",
+      "purpose": "feat9.js часть 4d: netClick; feat9.js целиком написан, но ещё не подключён в сборку (не проверено запуском)"
+    },
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 4c: вкладки ПК и Аккаунт, сканер QR (BarcodeDetector), doConn/doGen, экспорт/импорт/удаление аккаунта (не"
@@ -79,10 +84,6 @@
     {
       "files": "feat9.js",
       "purpose": "feat9.js часть 3b: группы через владельца, отправка/правка/удаление, фото из любого формата, перехват скрепки и FAB, «пе"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "feat9.js часть 3a: onNet (hello с проверкой подписи, msg, фото чанками, edit/del/typ/ack/act); маркер /*GRP*/ для групп "
     }
   ]
 }

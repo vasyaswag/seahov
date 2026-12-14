@@ -139,5 +139,21 @@ async function doGen(code){try{NET.ans=await mkAnswer(code)}catch(e){NET.err='К
 function exportAcc(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('orbit.'))o[k]=localStorage.getItem(k)}const bl=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='orbit-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 function importAcc(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';i.onchange=async()=>{try{const o=JSON.parse(await i.files[0].text());let n=0;for(const k in o){if(k.startsWith('orbit.')&&typeof o[k]==='string'){localStorage.setItem(k,o[k]);n++}}if(!n)throw new Error('empty');location.reload()}catch(e){NET.err='Файл резерва не подошёл';netRender()}};i.click()}
 function wipeAcc(){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('orbit.'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));location.reload()}
-/*END*/
+async function netClick(ev){const t=ev.target.closest('button');if(!t||!NET.el)return;const d=t.dataset,val=id=>((($(id,NET.el)||{}).value)||'');NET.err='';NET.msg='';
+if(d.tab){stopScan();NET.tab=d.tab;NET.scr='home';return netRender()}
+if(t.hasAttribute('data-home')){stopScan();cancelPending();NET.scr='home';NET.offer='';NET.ans='';return netRender()}
+if(t.hasAttribute('data-inv')){NET.scr='inv';NET.offer='';netRender();try{NET.offer=await mkOffer()}catch(e){NET.err='Не удалось создать код: '+(e.message||e)}return netRender()}
+if(t.hasAttribute('data-join')){NET.scr='join';NET.ans='';return netRender()}
+if(t.hasAttribute('data-scan'))return startScan(c=>NET.scr==='inv'?doConn(c):doGen(c));
+if(t.hasAttribute('data-conn'))return doConn(val('#nin'));
+if(t.hasAttribute('data-gen'))return doGen(val('#nin'));
+if(d.copy)return copy(d.copy==='o'?NET.offer:NET.ans);
+if(d.open){const k=d.open;closeNet();return openChat(p2pChat(k).id)}
+if(d.del){if(NET.cd!==d.del){NET.cd=d.del;return netRender(true)}rmContact(d.del);NET.cd='';return netRender(true)}
+if(t.hasAttribute('data-mkg')){const nm=val('#ngn').trim(),ks=$$('[data-gm]',NET.el).filter(i=>i.checked).map(i=>i.dataset.gm);if(!nm){NET.err='Введите название группы.';return netRender()}if(!ks.length){NET.err='Выберите хотя бы одного участника.';return netRender()}const c=mkGroup(nm,ks);closeNet();return openChat(c.id)}
+if(t.hasAttribute('data-agon')){const token=val('#ntok').trim(),port=parseInt(val('#nport')||'47831',10)||47831;if(!token){NET.err='Введите токен из консоли помощника.';return netRender()}store.set('agent',{token,port});if(await agPoll())NET.msg='Помощник подключён.';else NET.err='Помощник не отвечает: проверьте, что orbit_agent.py запущен, и токен.';return netRender()}
+if(t.hasAttribute('data-agoff')){localStorage.removeItem('orbit.agent');agCur=null;agKey='';NET.msg='Помощник отключён.';return netRender()}
+if(t.hasAttribute('data-exp'))return exportAcc();
+if(t.hasAttribute('data-imp'))return importAcc();
+if(t.hasAttribute('data-wipe')){if(!NET.w){NET.w=1;return netRender()}wipeAcc()}}
 }
