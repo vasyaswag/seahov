@@ -16,3 +16,15 @@ box.textContent='Проверяю…';const rows=await Promise.all(ks.map(k=>con
 ORB.diag=runDiag;
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-o10]');if(!t||!NET.el)return;const a=t.dataset.o10;if(a==='turn')saveTurn();else if(a==='diag')runDiag()});
 }
+/* feat10b (2/3): приглашение ссылкой #o=/#a= (T10-15), кнопка «Пригласить друга» в пустом списке (T10-14) */
+{const N=ORB.n,NET=N.NET;
+const sty=document.createElement('style');sty.textContent='.o10invb{margin-top:14px;padding:12px 22px;border:0;border-radius:12px;font-weight:700;font-size:15px;font-family:inherit;background:linear-gradient(135deg,#ffb020,#ff5ea8);color:#fff;cursor:pointer}.o10invb:active{transform:scale(.97)}';document.head.appendChild(sty);
+const base=()=>(location.origin&&location.origin!=='null'?location.origin:'')+location.pathname;
+ORB.copyCode=(k,code)=>{if(!code)return;if(k.length>1){const u=base()+'#'+(k[0]==='o'?'o':'a')+'='+encodeURIComponent(code);if(navigator.share)navigator.share({title:'Орбита',url:u}).catch(e=>{if(!e||e.name!=='AbortError')copy(u)});else copy(u)}else copy(code)};
+async function hashLink(){const m=/^#([oa])=(.+)$/.exec(location.hash);if(!m||document.getElementById('onb'))return;let code;try{code=decodeURIComponent(m[2])}catch(e){return}
+history.replaceState(null,'',location.pathname+location.search);
+if(m[1]==='o'){N.openNet('f');NET.tab='f';NET.scr='join';NET.ans='';NET.err='';NET.msg='';try{NET.ans=await N.mkAnswer(code)}catch(e){NET.err='Ссылка не подошла: возможно, она устарела'}N.netRender()}
+else{copy(code);toast('Код ответа скопирован: вставьте его в приложении, где создавали приглашение')}}
+setTimeout(hashLink,800);addEventListener('hashchange',hashLink);
+document.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.target.closest('[data-o10inv]');if(!t)return;N.openNet('f');NET.scr='inv';NET.offer='';N.netRender();try{NET.offer=await N.mkOffer()}catch(e){NET.err='Не удалось создать код: '+(e.message||e)}N.netRender()});
+}
