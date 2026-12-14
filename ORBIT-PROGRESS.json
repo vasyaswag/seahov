@@ -212,12 +212,13 @@
     }
   ],
   "errors": {},
-  "note": "feat9 (2/3): хуки onNet (ORB.x, ORB.hi, ORB.flush), замена дублирующего соединения, expect-проверка, поля сохранения/загрузки (hid,ttl,pm,voice,file,rr,exp,rx,pn,stk). Не проверено запуском",
-  "next": "feat9 (3/3): pickFile→ORB.attach, кнопки ссылок, accX/pcX, экспорт ORB.n; затем feat10.js",
+  "note": "feat9 (3/3): pickFile→ORB.attach, кнопки «Отправить ссылкой», хуки accX/pcX, экспорт ORB.n. Не проверено запуском",
+  "next": "Создать feat10.js: E2E (ECDH+AES-GCM), протокол m/bh/bc/ed/dl/rx/pn, группы g2, очередь flush, TTL; затем build.py и app3-правки",
   "changed": [
     "feat9.js"
   ],
   "receipts": [
+    "8202763050220-37297d1b-3990-4a23-848c-37fd621496d7",
     "8202763059290-884060bf-4224-4543-917c-ce4021c0ceb0",
     "8202763070964-dfa0b997-7c47-4497-9f99-b28147fc7e68",
     "8202763620300-5e9754cd-3276-4dda-a515-f352fe85427d",
@@ -243,6 +244,10 @@
   "map": [
     {
       "files": "feat9.js",
+      "purpose": "feat9 (3/3): pickFile→ORB.attach, кнопки «Отправить ссылкой», хуки accX/pcX, экспорт ORB.n. Не проверено запуском"
+    },
+    {
+      "files": "feat9.js",
       "purpose": "feat9 (2/3): хуки onNet (ORB.x, ORB.hi, ORB.flush), замена дублирующего соединения, expect-проверка, поля сохранения/заг"
     },
     {
@@ -256,10 +261,6 @@
     {
       "files": "feat9.js PROJECT.md",
       "purpose": "Лимит антифлуда 200/с (фото чанками); PROJECT.md дополнен протоколом 9Б (не проверено запуском)"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "feat9: правка/удаление в группах (gedit/gdel через владельца), пульс 10с, рассылка профиля, ack только при открытом чате"
     }
   ],
   "decisions": [
