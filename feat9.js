@@ -67,6 +67,26 @@ if(m.t==='del'){const c=p2pChat(k),x=c.msgs.find(z=>z.rid===m.id&&z.f===k);if(x)
 if(m.t==='typ'){const c=p2pChat(k);S.typing[c.id]=p.n;S.tkey[c.id]=k;typing(c);clearTimeout(st.tt);st.tt=setTimeout(()=>{delete S.typing[c.id];typing(c)},3500);return}
 if(m.t==='ack'){const c=p2pChat(k),x=c.msgs.find(z=>z.uid===m.id&&z.out);if(x){x.st='read';updTick(c,x);renderList()}return}
 if(m.t==='act'){setAct(k,m.a);return}
-/*GRP*/}
+if(m.t==='ginfo'){if(m.own!==k||typeof m.gid!=='string'||!Array.isArray(m.mem))return;const keys=[];m.mem.slice(0,50).forEach(o=>{if(!o||typeof o.k!=='string'||o.k.indexOf('p_')!==0)return;if(o.k!==MYK)keys.push(o.k);if(o.k!==MYK&&!PEOPLE[o.k]){PEOPLE[o.k]={n:String(o.n||'').slice(0,40),s:'',on:0,u:String(o.u||'').slice(0,32),bio:'',grp:1};AVA[o.k]=cleanImg(o.av)}});
+let c=CHATS.find(z=>z.gid===m.gid);if(!c){c={id:'g_'+m.gid,t:'group',n:String(m.n||'Группа').slice(0,40),gid:m.gid,own:k,mem:keys,desc:'Группа',unread:0,draft:'',byKey:{},muted:false,p2p:1,msgs:[{uid:++UID,f:k,out:false,x:'Вас добавили в группу',t:new Date(),rx:{},st:'read'}]};CHATS.push(c)}else{c.mem=keys;c.n=String(m.n||c.n).slice(0,40)}renderList();saveNet();return}
+if(m.t==='gmsg'){const c=CHATS.find(z=>z.gid===m.gid&&z.t==='group');if(!c||typeof m.x!=='string')return;let from=k;if(c.own==='me'){if(c.mem.indexOf(k)<0)return;c.mem.forEach(o=>{if(o!==k)tx(CONN[o],{t:'gmsg',gid:m.gid,id:m.id,x:m.x,from:k})})}else{if(k!==c.own)return;from=m.from}
+if(from===MYK||!PEOPLE[from])return;addMsg(c,{f:from,out:false,x:m.x.slice(0,4000),st:'read',rid:m.id})}
+}
+/* отправка из интерфейса (вызывается из app3/feat2 через window.ORB) */
+function p2pSend(c,x){if(c.t==='group'){const m={t:'gmsg',gid:c.gid,id:x.uid,x:x.x,from:MYK};let n=0;if(c.own==='me')c.mem.forEach(k=>{if(tx(CONN[k],m))n++});else if(tx(CONN[c.own],m))n=1;if(!n)toast('Нет соединения с участниками: сообщение не доставлено');return}
+if(!tx(CONN[c.p],{t:'msg',id:x.uid,x:x.x})){x.pend=1;toast('Друг не в сети: сообщение отправится при подключении')}}
+function p2pEdit(c,x){if(c.t==='user')tx(CONN[c.p],{t:'edit',id:x.uid,x:x.x})}
+function p2pDel(c,x){if(c.t==='user')tx(CONN[c.p],{t:'del',id:x.uid})}
+Object.assign(ORB,{send:p2pSend,edit:p2pEdit,del:p2pDel,agentAct:()=>agentAct()});
+function imgJpeg(file,max,q){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{let w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw new Error('size');const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);ok(cv.toDataURL('image/jpeg',q))}catch(e){URL.revokeObjectURL(u);no(e)}};im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('fmt'))};im.src=u})}
+async function sendPhoto(c,file){if(c.t==='group'){toast('Фото в группах пока не поддерживаются');return}let d;try{d=await imgJpeg(file,1280,.82)}catch(e){toast('Не удалось открыть изображение: формат не поддерживается браузером');return}
+const x={f:'me',out:true,x:'',photo:d,st:'sent'};Snd.play('send');addMsg(c,x);if(!sendImg(CONN[c.p],x)){x.pend=1;toast('Друг не в сети: фото отправится при подключении')}}
+function pickFile(c){const i=document.createElement('input');i.type='file';i.accept='image/*,.heic,.heif,.avif,.bmp,.gif,.webp,.jpg,.jpeg,.png,.tif,.tiff';i.onchange=()=>{const f=i.files[0];if(f)sendPhoto(c,f)};i.click()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#attBtn');if(b){const c=chatById(S.active);if(c&&c.p2p){e.stopPropagation();e.preventDefault();pickFile(c)}return}
+if(e.target.closest&&e.target.closest('#fab')){e.stopPropagation();e.preventDefault();openNet('f')}},true);
+let lastTyp=0;document.addEventListener('input',e=>{if(e.target.id!=='inp')return;const c=chatById(S.active);if(!c||!c.p2p||c.t!=='user')return;const n=Date.now();if(n-lastTyp>2500){lastTyp=n;tx(CONN[c.p],{t:'typ'})}});
+function rmContact(k){const i=CHATS.findIndex(x=>x.p2p&&x.t==='user'&&x.p===k);if(i>=0){if(S.active===CHATS[i].id)S.active=null;CHATS.splice(i,1)}const st=CONN[k];delete CONN[k];if(st){try{st.pc.close()}catch(e){}}delete PEOPLE[k];delete ACTP[k];renderList();saveNet()}
+function mkGroup(name,keys){const gid=Math.random().toString(36).slice(2,10),c={id:'g_'+gid,t:'group',n:name,gid,own:'me',mem:keys.slice(),desc:'Группа',unread:0,draft:'',byKey:{},muted:false,p2p:1,msgs:[{uid:++UID,f:'me',out:true,x:'Группа «'+name+'» создана',t:new Date(),rx:{},st:'read'}]};CHATS.push(c);
+const mem=[{k:MYK,n:ME.name,u:ME.user,av:ME.av}].concat(keys.map(k=>({k,n:PEOPLE[k].n,u:PEOPLE[k].u,av:AVA[k]})));keys.forEach(k=>tx(CONN[k],{t:'ginfo',gid,n:name,own:MYK,mem}));renderList();saveNet();return c}
 /*END*/
 }
