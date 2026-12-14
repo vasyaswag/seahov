@@ -32,8 +32,8 @@
     },
     {
       "id": "s9-p2p-qr",
-      "title": "P2P WebRTC + QR (qr.js, feat9)",
-      "state": "doing"
+      "title": "qr.js: QR-кодировщик (версии 1-40, ECC L); осталось P2P-часть в feat9",
+      "state": "review"
     },
     {
       "id": "s9-agent",
@@ -42,15 +42,20 @@
     }
   ],
   "errors": {},
-  "note": "qr.js часть A: таблицы, Рид-Соломон, чередование блоков (не проверено запуском)",
-  "next": "qr.js часть B (encode и window.ORBQR), затем feat9 по частям",
+  "note": "qr.js часть B: encode, маски, window.ORBQR.svg; qr.js готов (не проверено запуском)",
+  "next": "feat9 часть 1: чистый старт, id, ключи, сохранение контактов",
   "changed": [
     "qr.js"
   ],
   "receipts": [
+    "8202768804168-c050f2c7-ba43-4c64-b163-06f6f9888961",
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "qr.js",
+      "purpose": "qr.js часть B: encode, маски, window.ORBQR.svg; qr.js готов (не проверено запуском)"
+    },
     {
       "files": "qr.js",
       "purpose": "qr.js часть A: таблицы, Рид-Соломон, чередование блоков (не проверено запуском)"
