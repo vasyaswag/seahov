@@ -35,3 +35,29 @@ if(a.indexOf('ttl:')===0&&CUR&&CUR.c){M.setTtl(CUR.c,+a.slice(4));closeBox();if(
 if(!c)return;if(a==='ttlm')ttlBox(c);else if(a==='safe')safety(c.p);else if(a.indexOf('grp:')===0)openChat(a.slice(4))},true);
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&PW&&e.target.closest&&e.target.closest('#o10rl')){e.preventDefault();pwDone()}},true);
 }}
+/* feat10c (2/2): свои стикеры (T10-16), напоминание о копии (T10-18), биометрия (T10-12) */
+{const N=ORB.n,SEC=ORB.sec;if(N&&SEC){
+const sty=document.createElement('style');sty.textContent='.emo .g.st button img{width:58px;height:58px;object-fit:contain;pointer-events:none}#o10bk{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:8500;width:min(420px,calc(100% - 24px));box-sizing:border-box;padding:14px;border-radius:14px;background:var(--panel,#1f2430);color:var(--fg,#fff);box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;flex-wrap:wrap;gap:8px;align-items:center}#o10bk span{flex:1 1 100%}#o10bk button{padding:8px 14px;border:0;border-radius:10px;background:rgba(128,128,128,.25);color:inherit;font:inherit;cursor:pointer}';document.head.appendChild(sty);
+const list=()=>store.get('stks',[]).filter(d=>N.cleanImg(d));
+function decorate(){const eg=document.getElementById('eg');if(!eg||!eg.classList.contains('st')||eg.querySelector('[data-o10add]'))return;eg.insertAdjacentHTML('afterbegin',`<button data-o10add title="Добавить свой стикер">➕</button>`+list().map((d,i)=>`<button data-o10s="${i}" title="Правый клик: удалить"><img src="${d}" alt="Стикер"></button>`).join(''))}
+function redraw(){const eg=document.getElementById('eg');if(!eg)return;eg.querySelectorAll('[data-o10add],[data-o10s]').forEach(e=>e.remove());decorate()}
+function addSticker(f){const u=URL.createObjectURL(f),im=new Image();im.onerror=()=>{URL.revokeObjectURL(u);toast('Не удалось открыть картинку')};
+im.onload=()=>{URL.revokeObjectURL(u);const k=Math.min(1,256/Math.max(im.naturalWidth,im.naturalHeight,1)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*k));cv.height=Math.max(1,Math.round(im.naturalHeight*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);const d=cv.toDataURL('image/webp',.9),l=list();if(l.indexOf(d)>=0)return toast('Такой стикер уже есть');l.unshift(d);store.set('stks',l.slice(0,24));toast(store.get('stks',[])[0]===d?'Стикер добавлен':'Не хватило места для стикера');redraw()};im.src=u}
+function sendSticker(i){const d=list()[i],c=chatById(S.active);closeMenus();if(!d||!c)return;const x={f:'me',out:true,x:'',photo:d,stk:1,st:'sent'};Snd.play('send');addMsg(c,x);if(c.p2p)ORB.send(c,x)}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-et],[data-o10add],[data-o10s]');if(!t)return;if(t.hasAttribute('data-et')){setTimeout(decorate,0);return}e.stopPropagation();e.preventDefault();
+if(t.hasAttribute('data-o10s'))return sendSticker(+t.dataset.o10s);const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files&&i.files[0];if(f)addSticker(f)};i.click()},true);
+document.addEventListener('contextmenu',e=>{const t=e.target.closest&&e.target.closest('[data-o10s]');if(!t)return;e.preventDefault();e.stopPropagation();const l=list();l.splice(+t.dataset.o10s,1);store.set('stks',l);redraw();toast('Стикер удалён')},true);
+/* резервная копия по расписанию */
+const DAY=864e5,bk=()=>{let b=store.get('bkp',null);if(!b){b={last:Date.now(),every:7};store.set('bkp',b)}return b};
+function remind(){const b=bk();if(!b.every||document.getElementById('o10bk')||document.getElementById('onb')||Date.now()-b.last<b.every*DAY||!Object.keys(PEOPLE).some(k=>PEOPLE[k].net))return;const d=document.createElement('div');d.id='o10bk';d.innerHTML="<span>Давно не было резервной копии аккаунта.</span><button data-o10b='go'>Сделать копию</button><button data-o10b='later'>Завтра</button>";document.body.appendChild(d)}
+bk();setTimeout(remind,4000);setInterval(remind,36e5);ORB.remind=remind;
+SEC.push(()=>{const b=bk();return`<label class='nrow'><span>Напоминать о копии</span><select id='o10bke'>${[[7,'раз в неделю'],[30,'раз в месяц'],[0,'никогда']].map(o=>`<option value='${o[0]}' ${b.every===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>`});
+document.addEventListener('change',e=>{if(e.target.id!=='o10bke')return;const b=bk();b.every=+e.target.value;store.set('bkp',b)});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-exp],[data-o10b]');if(!t)return;const b=bk();if(t.hasAttribute('data-exp'))b.last=Date.now();else{const d=document.getElementById('o10bk');if(d)d.remove();if(t.dataset.o10b==='go')N.openNet('a');else b.last=Date.now()-b.every*DAY+DAY}store.set('bkp',b)},true);
+/* вход по биометрии: дополняет код-пароль, не заменяет его */
+const canBio=()=>!!window.PublicKeyCredential&&window.isSecureContext&&location.protocol!=='file:';
+SEC.push(()=>canBio()?`<button class='nbtn gh' data-o10bio>${store.get('bio','')?'Отключить вход по биометрии':'Вход по отпечатку / Face ID'}</button>`:'');
+async function bio(){if(store.get('bio','')){store.set('bio','');toast('Биометрия отключена');return N.netRender()}if(!S.lockPin){toast('Сначала задайте код-пароль: Настройки → Конфиденциальность');return}
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));try{const c=await navigator.credentials.create({publicKey:{challenge:rnd(32),rp:{name:'Орбита'},user:{id:rnd(16),name:ME.user||'orbit',displayName:ME.name||'orbit'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});store.set('bio',N.b64(c.rawId));toast('Биометрия включена')}catch(e){toast('Не удалось включить биометрию на этом устройстве')}N.netRender()}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-o10bio]'))bio()});
+}}

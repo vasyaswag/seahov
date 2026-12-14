@@ -169,9 +169,14 @@ function lockNow(){
   const el=document.createElement('div');el.className='lockscr';let v='';const n=()=>4;
   el.innerHTML=`<div class="lk-in">${meAv(84)}<h2>Орбита заблокирована</h2><p>Введите код-пароль</p><div class="lk-dots">${'<i></i>'.repeat(6)}</div><div class="lk-pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div></div>`;
   document.body.appendChild(el);if(S.anim&&!reduce)el.animate([{opacity:0},{opacity:1}],{duration:D(300)});
+  if(S.hidOpen){S.hidOpen=false;renderList()}
+  const unlock=()=>{LOCKED=false;LAST=Date.now();el.classList.add('out');Snd.play('open');setTimeout(()=>el.remove(),D(320));document.removeEventListener('keydown',kd,true)};
+  const bid=store.get('bio','');
+  if(bid&&window.PublicKeyCredential){const b=document.createElement('button');b.className='lk-bio';b.textContent='Отпечаток / Face ID';b.style.cssText='margin-top:14px;padding:10px 18px;border:0;border-radius:12px;background:rgba(128,128,128,.25);color:inherit;font:inherit;cursor:pointer';el.querySelector('.lk-in').appendChild(b);
+    b.onclick=async()=>{try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:Uint8Array.from(atob(bid),c=>c.charCodeAt(0))}],userVerification:'required',timeout:60000}});unlock()}catch(e){toast('Биометрия не подтверждена: введите код')}}}
   const draw=()=>$$('.lk-dots i',el).forEach((d,i)=>d.classList.toggle('on',i<v.length));
   const push=k=>{if(k==='⌫')v=v.slice(0,-1);else if(v.length<6)v+=k;draw();Snd.play('tap');
-    if(v.length>=(S.lockLen||4)){if(pinHash(v)===S.lockPin){LOCKED=false;LAST=Date.now();el.classList.add('out');Snd.play('open');setTimeout(()=>el.remove(),D(320));document.removeEventListener('keydown',kd,true)}else shake()}};
+    if(v.length>=(S.lockLen||4)){if(pinHash(v)===S.lockPin)unlock();else shake()}};
   const shake=()=>{v='';draw();el.querySelector('.lk-in').animate([{transform:'translateX(0)'},{transform:'translateX(-12px)'},{transform:'translateX(12px)'},{transform:'translateX(-8px)'},{transform:'none'}],{duration:380});Snd.play('del')};
   el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');b&&push(b.dataset.k)});
   const kd=e=>{if(/^\d$/.test(e.key)||e.key==='Backspace'){e.preventDefault();e.stopPropagation();push(e.key==='Backspace'?'⌫':e.key)}};
