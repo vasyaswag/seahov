@@ -178,17 +178,17 @@
     {
       "id": "T10-19",
       "title": "Больше программ в таблице распознавания",
-      "state": "todo"
+      "state": "review"
     },
     {
       "id": "T10-20",
       "title": "Музыка из плеера",
-      "state": "doing"
+      "state": "review"
     },
     {
       "id": "T10-21",
       "title": "Приватные режимы активности",
-      "state": "todo"
+      "state": "review"
     },
     {
       "id": "T10-22",
@@ -217,12 +217,15 @@
     }
   ],
   "errors": {},
-  "note": "orbit_agent.py: Windows/macOS/Linux, трек из плеера (music=1), флаг --yes не добавлялся",
-  "next": "feat10d.js: таблица программ, музыка, приватный режим и исключения; хуки в feat9/build.py; tests/smoke_agent.py",
+  "note": "feat10d.js: таблица программ и игр, музыка, приватный режим и список исключений; хуки в feat9 и build.py",
+  "next": "tests/smoke_agent.py, затем T10-24 (старые smoke), фото в группах проверить, README, ZIP",
   "changed": [
-    "orbit_agent.py"
+    "feat10d.js",
+    "feat9.js",
+    "build.py"
   ],
   "receipts": [
+    "8202760739783-d94b5bbc-d4f5-4487-bc87-600a2de0ac0b",
     "8202760766516-a5b5acc6-8629-49b9-a240-87bb593ad880",
     "8202760807641-f02c7b14-3e3d-41ed-89ac-dae197be0f3c",
     "8202760869660-50e3c7cb-bd09-4c77-9625-8023d46efa2c",
@@ -267,6 +270,10 @@
   ],
   "map": [
     {
+      "files": "feat10d.js feat9.js build.py",
+      "purpose": "feat10d.js: таблица программ и игр, музыка, приватный режим и список исключений; хуки в feat9 и build.py"
+    },
+    {
       "files": "orbit_agent.py",
       "purpose": "orbit_agent.py: Windows/macOS/Linux, трек из плеера (music=1), флаг --yes не добавлялся"
     },
@@ -281,10 +288,6 @@
     {
       "files": "feat10c.js feat7.js",
       "purpose": "feat10c (2/2): свои стикеры, напоминание о резервной копии, вход по биометрии (WebAuthn) поверх PIN в feat7"
-    },
-    {
-      "files": "feat10c.js",
-      "purpose": "feat10c (1/2): скрытые чаты с паролем, самоудаление в меню, код безопасности, профиль друга (общие группы, заметка, реал"
     }
   ],
   "decisions": [

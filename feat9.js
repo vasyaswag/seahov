@@ -99,10 +99,10 @@ const AGN={'code.exe':'Visual Studio Code','chrome.exe':'Chrome','msedge.exe':'E
 let agCur=null,agSince=0,agKey='';
 function mkAgAct(j){const e=String(j.exe||'').toLowerCase(),nm=AGN[e]||String(j.exe||'').replace('.exe',''),code=e==='code.exe';return{ty:code?'code':'custom',name:nm,ico:code?'code':'star',g:code?['#0f766e','#22d3ee']:['#2563eb','#06b6d4'],d1:code?'Редактирует код в '+nm:'Использует '+nm,d2:'',el:0}}
 function agentAct(){return agCur?{a:agCur,s:agSince}:null}
-async function agPoll(){const a=store.get('agent',null);if(!a)return false;try{const r=await fetch('http://127.0.0.1:'+(a.port||47831)+'/activity?token='+encodeURIComponent(a.token),{cache:'no-store'});if(!r.ok)throw new Error('http');const j=await r.json(),key=j.exe||'';if(key!==agKey){agKey=key;agSince=Date.now()}agCur=key?mkAgAct(j):null;return true}catch(e){agCur=null;agKey='';return false}}
+async function agPoll(){const a=store.get('agent',null);if(!a)return false;try{const r=await fetch('http://127.0.0.1:'+(a.port||47831)+'/activity?token='+encodeURIComponent(a.token)+(ORB.agQ?ORB.agQ():''),{cache:'no-store'});if(!r.ok)throw new Error('http');const j=await r.json(),key=j.exe||'';if(key!==agKey){agKey=key;agSince=Date.now()}agCur=ORB.agMap?ORB.agMap(j):key?mkAgAct(j):null;return true}catch(e){agCur=null;agKey='';return false}}
 setInterval(agPoll,5000);agPoll();
 let lastAct='';
-function curAct(){if(!S.showAct||S.actWho==='none')return null;const g=agentAct();return g?{n:g.a.d1}:null}
+function curAct(){if(!S.showAct||S.actWho==='none')return null;const g=agentAct();return g?{n:(g.a.d1+(g.a.d2&&g.a.d2[0]==='♪'?' '+g.a.d2:'')).slice(0,60)}:null}
 function pushAct(st){tx(st,{t:'act',a:curAct()})}
 setInterval(()=>{const j=JSON.stringify(curAct());if(j!==lastAct){lastAct=j;for(const k in CONN)pushAct(CONN[k])}},5000);
 /* панель «Друзья / Группа / ПК / Аккаунт» */
