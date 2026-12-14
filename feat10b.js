@@ -28,3 +28,20 @@ else{copy(code);toast('Код ответа скопирован: вставьт�
 setTimeout(hashLink,800);addEventListener('hashchange',hashLink);
 document.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.target.closest('[data-o10inv]');if(!t)return;N.openNet('f');NET.scr='inv';NET.offer='';N.netRender();try{NET.offer=await N.mkOffer()}catch(e){NET.err='Не удалось создать код: '+(e.message||e)}N.netRender()});
 }
+/* feat10b (3a): «Связь» с контактом с expect-ключом (T10-2), окно-диалог и запрос списка друзей друга (T10-4) */
+{const M=ORB.m,N=ORB.n;if(M&&N&&M.h&&M.sendTo){const NET=N.NET,CONN=N.CONN,RLQ={};
+const q=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const okKey=k=>typeof k==='string'&&/^p_[A-Za-z0-9_-]{3,80}$/.test(k);
+const sty=document.createElement('style');sty.textContent='#o10rl button{padding:8px 12px;border:0;border-radius:10px;cursor:pointer;background:rgba(128,128,128,.25);color:inherit;font:inherit}#o10rl .o10r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0}';document.head.appendChild(sty);
+function theme(){const n=NET.el&&NET.el.querySelector('.nbox'),cs=getComputedStyle(n||document.body);let bg=cs.backgroundColor,fb=0;if(!bg||bg==='transparent'||/,\s*0\)$/.test(bg)){bg='#1f2430';fb=1}return{bg,fg:fb?'#fff':cs.color}}
+function closeBox(){const o=document.getElementById('o10rl');if(o)o.remove()}
+function box(html){let o=document.getElementById('o10rl');if(!o){o=document.createElement('div');o.id='o10rl';o.style.cssText='position:fixed;inset:0;z-index:9200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px';o.addEventListener('click',ev=>{if(ev.target===o)o.remove()});document.body.appendChild(o)}const t=theme();o.innerHTML=`<div style="background:${t.bg};color:${t.fg};border-radius:16px;padding:16px;max-width:360px;width:100%;max-height:80vh;overflow:auto;font-size:14px;line-height:1.4">${html}<button data-o10x style="margin-top:10px;width:100%">Закрыть</button></div>`}
+ORB.o10={q,okKey,box,closeBox};
+/* T10-2: «Связь» в строке контакта создаёт код, принимаемый только от этого контакта */
+document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.target.closest('.nrow [data-inv]');if(!b||!NET.el)return;const o=b.parentElement.querySelector('[data-open]'),k=o&&o.dataset.open;if(!k)return;ev.stopPropagation();ev.preventDefault();NET.err='';NET.msg='';NET.scr='inv';NET.offer='';N.netRender();try{NET.offer=await N.mkOffer(0,k)}catch(e){NET.err='Не удалось создать код: '+(e.message||e)}N.netRender()},true);
+/* T10-4: кнопка «Друзья» у контактов в сети */
+setInterval(()=>{if(!NET.el)return;NET.el.querySelectorAll('.nrow [data-open]').forEach(b=>{const k=b.dataset.open;if(!CONN[k]||b.parentElement.querySelector('[data-o10rl]'))return;const x=document.createElement('button');x.dataset.o10rl=k;x.textContent='Друзья';b.parentElement.insertBefore(x,b.nextSibling)})},800);
+document.addEventListener('click',async ev=>{const t=ev.target.closest&&ev.target.closest('[data-o10rl],[data-o10x]');if(!t)return;if(t.hasAttribute('data-o10x'))return closeBox();const k=t.dataset.o10rl;RLQ[k]=Date.now();box('<p>Запрашиваю список…</p>');let ok=false;try{ok=await M.sendTo(k,{t:'fq'})}catch(e){}if(!ok){delete RLQ[k];box('<p>Друг сейчас не отвечает.</p>')}});
+M.h.fq=async(ctx,from)=>{if(!PEOPLE[from]||!CONN[from])return;const l=Object.keys(CONN).filter(k=>k!==from&&PEOPLE[k]&&CONN[k]&&CONN[k].dc&&CONN[k].dc.readyState==='open').slice(0,30).map(k=>({k,n:String(PEOPLE[k].n).slice(0,40)}));M.sendTo(from,{t:'fl',l})};
+M.h.fl=(ctx,from,o)=>{if(!RLQ[from]||Date.now()-RLQ[from]>60000||!Array.isArray(o.l))return;delete RLQ[from];const l=o.l.filter(z=>z&&okKey(z.k)&&z.k!==N.key&&!CONN[z.k]).slice(0,30);box(l.length?`<b>Друзья «${q(PEOPLE[from]?PEOPLE[from].n:'')}» в сети</b>`+l.map(z=>`<div class="o10r"><span>${q(String(z.n||'').slice(0,40))}</span><button data-o10go="${q(z.k)}" data-via="${q(from)}">Соединить</button></div>`).join(''):'<p>Нет доступных друзей: все уже подключены или не в сети.</p>')};
+}}
