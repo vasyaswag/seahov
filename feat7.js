@@ -74,7 +74,7 @@ function actPage(){
 }
 function privPage(){
   return`<h4>Конфиденциальность</h4>${seg('lastSeen','Время захода',[['all','Все'],['contacts','Контакты'],['none','Никто']])}${seg('callsWho','Кто может мне звонить',[['all','Все'],['contacts','Контакты'],['none','Никто']])}${seg('photoWho','Фото профиля видят',[['all','Все'],['contacts','Контакты'],['none','Никто']])}
-  ${tgl('rcpt','Отчёты о прочтении','Если выключить, галочки «прочитано» не появятся и у вас')}${tgl('flameOn','Огоньки (серии общения)','Серии, наряды и задания')}
+  ${tgl('rcpt','Отчёты о прочтении','Если выключить, галочки «прочитано» не появятся и у вас')}${tgl('flameOn','Ручейки (серии общения)','Серии, наряды и задания')}
   <h4>Безопасность</h4>${opr('pin','Код-пароль',S.lockPin?'Приложение просит код при запуске':'Защитите приложение кодом',S.lockPin?'Включён':'Выключен')}${S.lockPin?seg('lockT','Автоблокировка',[[0,'Нет'],[1,'1 мин'],[5,'5 мин'],[15,'15 мин']])+opr('lockNow','Заблокировать сейчас','Или нажмите Ctrl+L'):''}
   ${opr('blocked','Чёрный список','Заблокированные не звонят и не пишут',(S.blocked||[]).length||'Пусто')}${opr('sessions','Активные сеансы','Устройства, где открыта «Орбита»',SESS.length)}`;
 }
@@ -91,7 +91,7 @@ function dataPage(){
   return`<h4>Данные</h4>${tgl('vauto','Автовоспроизведение видеосообщений','Беззвучно, пока не нажмёте на квадратик')}
   <div class="opt"><span>Занято настройками<small>Хранится только в вашем браузере</small></span><i class="val">${(kb/1024).toFixed(1)} КБ</i></div>
   <div class="btnrow"><button class="btn g" data-dd="export">Экспорт настроек</button><button class="btn g" data-dd="import">Импорт</button><input type="file" id="dimp" accept="application/json" hidden></div>
-  <div class="btnrow"><button class="btn g" data-dd="looks">Сбросить темы чатов</button><button class="btn g" data-dd="flame">Сбросить огоньки</button><button class="btn g" data-dd="all" style="color:#e5484d">Сбросить всё</button></div>`;
+  <div class="btnrow"><button class="btn g" data-dd="looks">Сбросить темы чатов</button><button class="btn g" data-dd="flame">Сбросить ручейки</button><button class="btn g" data-dd="all" style="color:#e5484d">Сбросить всё</button></div>`;
 }
 function keysPage(){
   const r=[['Ctrl + K','Поиск и команды'],['Ctrl + L','Заблокировать приложение'],['Alt + ↑ / ↓','Предыдущий / следующий чат'],['↑ в пустом поле','Изменить своё последнее сообщение'],['Enter','Отправить'],['Shift + Enter','Новая строка'],['Esc','Закрыть окно или отменить запись'],['Удерживать кнопку записи','Записать голосовое или видео'],['← при записи','Отменить запись'],['↑ при записи','Закрепить запись'],['C при записи видео','Сменить камеру']];
@@ -127,7 +127,7 @@ function dataAct(a,m,draw){
   if(a==='export'){const o={};for(const k in localStorage)if(k.startsWith('orbit.'))o[k]=localStorage[k];const b=new Blob([JSON.stringify(o,null,1)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='orbit-settings.json';l.click();toast('Настройки сохранены в файл')}
   else if(a==='import'){const f=$('#dimp',m);f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);Object.keys(o).forEach(k=>k.startsWith('orbit.')&&localStorage.setItem(k,o[k]));toast('Настройки импортированы. Перезагружаю…');setTimeout(()=>location.reload(),900)}catch(e){toast('Файл не подходит')}};f.files[0]&&r.readAsText(f.files[0])};f.click()}
   else if(a==='looks'){Object.keys(LOOKS).forEach(k=>delete LOOKS[k]);store.set('looks',LOOKS);const c=chatById(S.active);c&&applyChatLook(c);toast('Темы чатов сброшены')}
-  else if(a==='flame'){FL.sparks=25;FL.own=['party'];FL.eq={};FL.q={day:0,c:{},cl:{}};saveFl();seedStreaks();renderList();toast('Огоньки сброшены')}
+  else if(a==='flame'){FL.sparks=25;FL.own=['party'];FL.eq={};FL.q={day:0,c:{},cl:{}};saveFl();seedStreaks();renderList();toast('Ручейки сброшены')}
   else if(a==='all'){if(!confirm2){toast('Нажмите ещё раз, чтобы сбросить всё');confirm2=1;setTimeout(()=>confirm2=0,3500);return}try{Object.keys(localStorage).filter(k=>k.startsWith('orbit.')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}
   Snd.play('pop');
 }

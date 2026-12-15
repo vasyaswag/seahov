@@ -120,10 +120,11 @@
       "title": "Вместо огонька (серия) — ручеёк",
       "files": [
         "feat6.js",
-        "emoji.css"
+        "feat7.js",
+        "app3.js"
       ],
       "accept": "Иконка и оформление серии — ручеёк",
-      "remaining": "Тексты Огонёк→Ручеёк в feat6/feat7/app3",
+      "remaining": "Проверить feat8+ на «огонёк»",
       "state": "review",
       "evidence": "Статически: flameSVG переписан, сборка не запускалась",
       "lastPatch": "Огонёк заменён на ручеёк: капля с волнами, струйками, пузырями; 7 уровней (Капля→Океан) с нарастающими эффектами (рябь, искры, орбиты, аврора, звёзды). Анимации через CSS, учитывают S.anim."
@@ -132,13 +133,16 @@
       "id": "T12",
       "title": "Ручеёк заметнее и анимирован (шапка, список, окно)",
       "files": [
+        "app3.js",
+        "feat7.js",
         "emoji.css",
         "feat6.js"
       ],
       "accept": "Крупнее, пульс, поток, пузыри; учитывает тему через --accent",
-      "remaining": "Стили уровней на кнопке шапки",
-      "state": "todo",
-      "evidence": ""
+      "remaining": "Визуальная проверка 390/1440 px; остаток упоминаний в feat8+",
+      "state": "review",
+      "evidence": "Статически: шапка (размер 30px, пульс, фон, класс уровня), список, окно; в браузере не запускалось",
+      "lastPatch": "Переименование в меню, настройках и сбросе: Огоньки → Ручейки."
     },
     {
       "id": "T13",
@@ -198,12 +202,14 @@
     }
   ],
   "errors": {},
-  "note": "Фоны окна серии по 6 уровням: пузыри, градиент потока, бегущая волна, водопадные струи с авророй, космос со звёздами; вспышка при повышении уровня; стили панели теста; цвет подстраивается под тему через --accent.",
-  "next": "T12: переименовать оставшиеся «Огоньки» в feat7.js (настройки, сброс) и app3.js (меню), затем проверить сборку",
+  "note": "Переименование в меню, настройках и сбросе: Огоньки → Ручейки.",
+  "next": "Проверить остальные упоминания «огонёк/🔥» в feat*.js, затем сборка python build.py и tests/smoke_stage9.py",
   "changed": [
-    "emoji.css"
+    "app3.js",
+    "feat7.js"
   ],
   "receipts": [
+    "8202627432901-324c28dd-0571-44d4-8ab7-f119bc3ae156",
     "8202627448159-4896abf7-dfc7-453a-a4d4-39ae4a2c02a4",
     "8202627469041-0ae09ab6-703f-4251-8e6a-74c838b03b6a",
     "8202627513072-c90bf7be-20d6-4725-801f-5d89c5ada15f",
@@ -277,6 +283,10 @@
   ],
   "map": [
     {
+      "files": "app3.js feat7.js",
+      "purpose": "Переименование в меню, настройках и сбросе: Огоньки → Ручейки."
+    },
+    {
       "files": "emoji.css",
       "purpose": "Фоны окна серии по 6 уровням: пузыри, градиент потока, бегущая волна, водопадные струи с авророй, космос со звёздами; вс"
     },
@@ -291,10 +301,6 @@
     {
       "files": "feat5.js style.css",
       "purpose": "T16: setPointerCapture сразу при pointerdown; #snd получил touch-action:none, user-select:none, без callout; contextmenu"
-    },
-    {
-      "files": "feat5.js",
-      "purpose": "T9: превью кружка до записи (.vrec.pre): живая камера, выбор/смена камеры (запоминается в S.cam), «Записать»/«Закрыть»; "
     }
   ],
   "decisions": [
@@ -305,7 +311,7 @@
   "style": "Сохранять существующие 15 тем, CSS-переменные, кнопки, переходы и раскладку. База style.css, дополнения extra.css и emoji.css, финальные скругления и акценты ui11.css. Использовать текущие компоненты app3.js. Проверять 390 и 1440 px. Не редактировать index.html вручную.",
   "index": {
     "app3.js": {
-      "sha": "c974c40d507b094d60da0f63292fde130c3a9fd0",
+      "sha": "9a9aafbc738936dc047e334b7ea90d4ce0b7f7ca",
       "summary": "app3.js",
       "symbols": "$:2 esc:3 rnd:5 I:31 SK:34 SK:37 SK:38 SK:39 SK:40 SK:41 SK:42 SK:43 SK:44 SK:45 SK:46 SK:47 SK:48 SK:49 SK:50 savePrefs:60 D:61 isDarkNow:62 applySkin:63 sk:64 setSkin:71 sk0:72 go:73 svgURI:80 applyLook:91 applyLookNow:92 Snd:106 ensure:108 play:117 hash:133 isBig:135 chatById:146 nameOfChat:147 first:148 nameOf:149 initials:150 avImg:151 avKey:152 meAv:153 av:154 avP:163 phIn:164 emH:165 rich:166 pad:167 fmtT:168 sameDay:169 fmtList:171 dayLabel:173 short:175 spaced:176 previewOf:177 ceU:187 last:189 toast:190 setTimeout:192 ripple:193 burst:195 syncFilters:208 match:209 sorted:210 buildTabs:211 updateTabs:212 moveInk:215 moveInk:217 slotNm:219 slotTm:220 slotR2:221 mkChat:230 patchChat:233 renderList:240 items:242 keep:244 patchChat:249 need:251 updateTabs:254 hl:259 codeHTML:260 wave:261 mmss:262 pollHTML:263 rxBtn:265 rxHTML:266 tickH:267 msgHTML:268 postHTML:293 flags:300 near:301 updFlags:303 buildMsgs:304 status:315 on:323 setStat:325 renderHead:328 renderPin:333 composer:342 openChat:349 closeCS:353 order:355 renderHead:362 renderList:371 setTimeout:372 onScroll:374 atBottom:375 scrollBottom:376 fit:377 syncSnd:378 showTyping:381 hideTyping:387 typing:388 renderList:390 addMsg:394 hideTyping:398 updFlags:400 setTimeout:412 renderList:413 updTick:415 send:416 setTimeout:425 respond:426 pickReply:428 botReply:440 respond:458 setTimeout:463 setTimeout:464 react:467 updatePoll:480 p:481 $$:482 countTo:485 renderReply:486 setReply:488 clearReply:489 goTo:490 delMsg:491 el:493 updFlags:495 togglePlay:502 c:503 stopPlay:505 upd:507 stopPlay:510 startRec:512 endRec:513 closeMenus:516 showMenu:517 closeMenus:518 msgMenu:526 it:528 showMenu:534 copy:536 fallbackCopy:537 mediaOf:540 renderInfo:541 row:544 $:554 renderItab:556 renderItab:558 toggleInfo:567 scrim:570 closeLayer:571 openDrawer:572 close:577 close:583 FMT:585 tgl:586 rg:587 seg:588 settingsPage:589 openSettings:615 $$:616 draw:621 draw:622 after:623 closeSettings:649 openPalette:650 close:654 draw:655 sorted:658 acts:659 $:664 run:665 draw:671 lightbox:673 $:683 $:684 $:685 showMenu:686 $:687 $:688 $:689 pickPop:690 $:691 $:727 $:728 $:730 $:731 $:732 send:745 doSend:747 send:756 $:758 removeChat:768 backStep:769 t:774 addEventListener:785 addEventListener:788 moveChat:789 addEventListener:795 livePost:816 setTimeout:818 ambient:819 setTimeout:822 setTimeout:823 setTimeout:824 $$:828 buildTabs:829 setTimeout:830 requestAnimationFrame:832"
     },
@@ -400,9 +406,9 @@
       "symbols": "dayNo:4 saveFl:6 tierOf:8 HOW:23 flameSVG:24 outfit:27 effN:46 skRisk:47 seedStreaks:48 seedStreaks:52 streakMini:53 flameBtn:54 streakTouch:55 streakUp:60 setTimeout:62 qDay:68 questEvt:69 onMsg:70 streakTouch:71 claim:75 q:76 pool:77 saveFl:79 qHTML:81 flameHero:86 wardHTML:91 boostHTML:95 boost:96 renderList:100 openFlame:101 body:102 sheet:103 redraw:104 openFlameHub:114 list:115 body:116 sheet:117"
     },
     "feat7.js": {
-      "sha": "ae74e86aabb3b989faca7acb960d9e89dd860f12",
+      "sha": "6b86e5ef27acf4817dd5c94c8b89ec96d0624759",
       "summary": "---------- Этап 7: активность (как в Discord), конфиденциальность, устройства, данные, код-пароль ---------- ",
-      "symbols": "myAct:30 actOf:33 actArt:34 actText:35 actLine:36 hms:37 actCard:38 actCardWrap:46 myActLine:47 actRotate:48 ons:50 openActHub:56 body:57 opr:65 actPage:67 chips:68 privPage:75 devPage:81 dataPage:89 keysPage:96 setx:100 actPrev:108 drawerRefresh:109 devStop:111 devFill:112 devAct:118 loop:124 dataAct:126 settingsHook:135 pg:136 t:141 pinHash:144 pinSheet:145 chk:148 blockedSheet:152 keys:153 sessSheet:157 body:158 lockNow:166 unlock:173 draw:177 push:178 shake:180 kd:182"
+      "symbols": "myAct:30 actOf:33 actArt:34 actText:35 actLine:36 hms:37 actCard:38 setInterval:45 actCardWrap:46 myActLine:47 actRotate:48 setTimeout:49 ons:50 actRotate:53 actRotate:55 openActHub:56 body:57 sheet:59 opr:65 actPage:67 chips:68 privPage:75 devPage:81 dataPage:89 keysPage:96 setx:100 actPrev:108 drawerRefresh:109 devStop:111 devFill:112 devAct:118 devStop:121 loop:124 dataAct:126 settingsHook:135 pg:136 MutationObserver:137 t:141 pinHash:144 pinSheet:145 sheet:147 chk:148 blockedSheet:152 keys:153 sheet:154 sessSheet:157 body:158 sheet:159 setInterval:164 lockNow:166 unlock:173 draw:177 push:178 shake:180 kd:182"
     },
     "feat8.js": {
       "sha": "588be40339a3b774eba20c6ae35a2e25f70e8a19",
