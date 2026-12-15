@@ -21,7 +21,7 @@ async function getMedia(kind){
 function toggleRecMode(){
   S.recMode=S.recMode==='video'?'voice':'video';store.set('rmode',S.recMode);Snd.play('tap');
   const m=$('#snd .mic');if(m){m.innerHTML=I(S.recMode==='video'?'video':'mic');if(S.anim&&!reduce)m.animate([{transform:'rotateY(90deg) scale(.6)'},{transform:'none'}],{duration:D(380),easing:EASE})}
-  toast(S.recMode==='video'?'Видеосообщение: удерживайте кнопку для записи':'Голосовое: удерживайте кнопку для записи');
+  toast(S.recMode==='video'?'Видеосообщение: выберите камеру и нажмите «Записать» или удерживайте кнопку':'Голосовое: удерживайте кнопку для записи');if(S.recMode==='video')preOpen();else preHide(true);
 }
 function recBegin(kind,o){
   if(S.rec||!$('.box'))return;kind=kind||S.recMode;o=o||{};
@@ -35,7 +35,7 @@ function recBegin(kind,o){
   recMedia(r);
 }
 async function recMedia(r){
-  try{if(!MEDIA_OK)throw new Error('nomedia');r.stream=await getMedia(r.kind)}
+  try{if(!MEDIA_OK)throw new Error('nomedia');if(r.kind==='video'&&PRE&&PRE.stream){r.stream=PRE.stream;PRE=null;try{const as=await navigator.mediaDevices.getUserMedia({audio:audC()});as.getAudioTracks().forEach(t=>r.stream.addTrack(t))}catch(e){}}else r.stream=await getMedia(r.kind)}
   catch(e){r.demo=true;if(!recWarned){recWarned=true;toast(e&&e.name==='NotAllowedError'?'Нет доступа к '+(r.kind==='video'?'камере и микрофону':'микрофону')+'. Работает демо-режим.':(window.isSecureContext===false?'Запись работает только при открытии по HTTPS или localhost. Работает демо-режим.':'Камера или микрофон недоступны. Работает демо-режим.'))}}
   if(S.rec!==r){recCleanup(r);return}
   const rw=$$('.recbar .rw i');
@@ -182,4 +182,26 @@ function vidPlay(el){
 /* входящие видеосообщения от контактов (демо-запись: аватар с движением) */
 const mkAmb=(who,text)=>text==='@@vid'?{f:who,out:false,x:'',st:'read',vid:{d:6+Math.floor(Math.random()*20),k:AVA[who]}}:{f:who,out:false,x:text,st:'read'};
 ['alina','mama','yar'].forEach(id=>{AMBIENT[id]&&AMBIENT[id].push([id==='mama'||id==='alina'||id==='yar'?id:'alina','@@vid'])});
+/* --- предпросмотр кружка до записи --- */
+let PRE=null;
+const preDev=async()=>{try{return(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput')}catch(e){return[]}};
+const preName=(d,i)=>String((d&&d.label)||'Камера '+(i+1)).split('(')[0].trim().slice(0,26);
+function preHide(stop){const el=$('.cmp .vrec.pre');if(el){if(S.anim&&!reduce&&!stop){el.classList.add('out');setTimeout(()=>el.remove(),D(220))}else el.remove()}if(stop&&PRE){try{PRE.stream&&PRE.stream.getTracks().forEach(t=>t.stop())}catch(e){}PRE=null}}
+async function preLabel(){const b=$('.vrec.pre .vcam span');if(!b||!PRE||!PRE.stream)return;const ds=await preDev(),t=PRE.stream.getVideoTracks()[0],id=t&&t.getSettings().deviceId,i=Math.max(0,ds.findIndex(d=>d.deviceId===id));b.textContent=(ds.length>1?(i+1)+'/'+ds.length+' · ':'')+preName(ds[i],i)}
+async function preOpen(){
+  if(!MEDIA_OK||S.rec||PRE||S.recMode!=='video'||!$('.cmp'))return;
+  const p=PRE={stream:null},el=document.createElement('div');el.className='vrec pre';
+  el.innerHTML=`<div class="vq"><video muted playsinline></video><button class="vfl" data-pflip aria-label="Сменить камеру">${I('flip')}</button><div class="vsh"></div></div><button class="vcam" data-pdev><span>Камера…</span></button><div class="vhint">Выберите камеру, затем нажмите «Записать» или удерживайте кнопку</div><div style="display:flex;gap:10px;justify-content:center;margin-top:8px"><button class="btn" data-pgo>Записать</button><button class="btn" style="background:rgba(128,128,128,.25);color:inherit" data-pclose>Закрыть</button></div>`;
+  $('.cmp').appendChild(el);if(S.anim&&!reduce)el.animate([{opacity:0,transform:'translateY(16px) scale(.9)'},{opacity:1,transform:'none'}],{duration:D(320),easing:'cubic-bezier(.2,1.3,.4,1)'});
+  try{let s;try{s=await navigator.mediaDevices.getUserMedia({video:vidC(),audio:false})}catch(e){if(e&&e.name==='NotAllowedError')throw e;s=await navigator.mediaDevices.getUserMedia({video:true,audio:false})}
+    if(PRE!==p){s.getTracks().forEach(t=>t.stop());return}p.stream=s;const v=$('video',el);v.srcObject=s;const tr=s.getVideoTracks()[0];v.style.transform=S.mirror&&!/back|rear|environment|задн/i.test(tr&&tr.label||'')?'scaleX(-1)':'none';v.play().catch(()=>{});preLabel()}
+  catch(e){preHide(true);toast(e&&e.name==='NotAllowedError'?'Нет доступа к камере':'Камера недоступна')}
+}
+async function preSwitch(c){const p=PRE;if(!p||!p.stream)return;try{const ns=await navigator.mediaDevices.getUserMedia({video:c,audio:false});if(PRE!==p){ns.getTracks().forEach(t=>t.stop());return}p.stream.getTracks().forEach(t=>t.stop());p.stream=ns;const t=ns.getVideoTracks()[0],v=$('.vrec.pre video');if(v){v.srcObject=ns;v.style.transform=S.mirror&&!/back|rear|environment|задн/i.test(t.label||'')?'scaleX(-1)':'none';v.play().catch(()=>{})}const id=t.getSettings().deviceId;if(id){S.cam=id;savePrefs()}Snd.play('pop');const q=$('.vrec.pre .vq');if(q&&S.anim&&!reduce)q.animate([{transform:'rotateY(90deg)'},{transform:'none'}],{duration:D(380),easing:EASE});preLabel()}catch(e){toast('Не удалось переключить камеру')}}
+async function preCams(t){const ds=await preDev();
+  if(t.hasAttribute('data-pflip')){if(ds.length>1){const cur=PRE&&PRE.stream&&PRE.stream.getVideoTracks()[0],id=cur&&cur.getSettings().deviceId,i=ds.findIndex(d=>d.deviceId===id);preSwitch({deviceId:{exact:ds[(i+1)%ds.length].deviceId}})}else{const cur=PRE&&PRE.stream&&PRE.stream.getVideoTracks()[0],f=cur&&cur.getSettings().facingMode;preSwitch({facingMode:f==='environment'?'user':'environment'})}return}
+  if(!ds.length)return;const b=t.getBoundingClientRect();showMenu(ds.map((d,i)=>({i:'sq',t:preName(d,i),run:()=>preSwitch({deviceId:{exact:d.deviceId}})})),b.left,b.top-ds.length*44-14)}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-pflip],[data-pdev],[data-pgo],[data-pclose]');if(!t)return;e.stopPropagation();
+  if(t.hasAttribute('data-pclose'))preHide(true);else if(t.hasAttribute('data-pgo')){if(PRE&&PRE.stream)recBegin('video',{hold:false});else toast('Камера ещё запускается')}else preCams(t)},true);
+setInterval(()=>{if(PRE&&!$('.cmp .vrec.pre'))preHide(true)},1000);
 Object.assign(window.__ORBIT||{},{recBegin,recEnd,toggleRecMode,mkAmb});

@@ -100,8 +100,9 @@
         "feat5.js"
       ],
       "accept": "При входе в режим кружка виден превью, камеру можно выбрать до старта записи",
-      "remaining": "Превью до записи, переключатель камеры",
-      "state": "todo"
+      "remaining": "Проверка на устройстве; визуальная доводка .vrec.pre",
+      "state": "review",
+      "lastPatch": "T9: превью кружка до записи (.vrec.pre): живая камера, выбор/смена камеры (запоминается в S.cam), «Записать»/«Закрыть»; recMedia берёт уже открытый поток — без задержки. Камера гаснет при закрытии и смене чата. Без превью (режим video из настроек) старая задержка остаётся. Не проверено на устройстве."
     },
     {
       "id": "T10",
@@ -187,12 +188,13 @@
     }
   ],
   "errors": {},
-  "note": "T8 (+починка T12): в архив контактов теперь пишутся vk (проверенный ключ) и ls (время последнего онлайна) — без vk автопереподключение при старте не находило контактов; «был(а) в сети» считается от реального момента обрыва, сохраняется между запусками и форматируется сегодня/вчера/дата; «печатает» отправляется только пока в поле реально есть текст (раньше слалось и при стирании). Демо-чаты (alina/mama…) со своим ambient-«печатает» не трогал — по решению пользователя демо остаётся.",
-  "next": "T9/T16: запись кружка — превью камеры сразу и выбор камеры до записи; стабильное удержание кнопки (feat5.js)",
+  "note": "T9: превью кружка до записи (.vrec.pre): живая камера, выбор/смена камеры (запоминается в S.cam), «Записать»/«Закрыть»; recMedia берёт уже открытый поток — без задержки. Камера гаснет при закрытии и смене чата. Без превью (режим video из настроек) старая задержка остаётся. Не проверено на устройстве.",
+  "next": "T16: стабильное удержание кнопки записи (feat5.js)",
   "changed": [
-    "feat9.js"
+    "feat5.js"
   ],
   "receipts": [
+    "8202628050474-659ccfa7-1a3f-4568-8f5a-9d076b291be5",
     "8202628145687-b65a3ad5-b0fd-4020-adb5-ed6dbc8a0345",
     "8202628185414-e67a3112-e99e-4f89-8b0e-a7b57db035aa",
     "8202628215599-1bc101a2-5e50-4f84-88d6-956b6918d653",
@@ -261,6 +263,10 @@
   ],
   "map": [
     {
+      "files": "feat5.js",
+      "purpose": "T9: превью кружка до записи (.vrec.pre): живая камера, выбор/смена камеры (запоминается в S.cam), «Записать»/«Закрыть»; "
+    },
+    {
       "files": "feat9.js",
       "purpose": "T8 (+починка T12): в архив контактов теперь пишутся vk (проверенный ключ) и ls (время последнего онлайна) — без vk автоп"
     },
@@ -275,10 +281,6 @@
     {
       "files": "style.css app3.js",
       "purpose": "T7: (1) рамка focus-visible теперь только в режиме клавиатуры (класс kbd на body включается по Tab, снимается по pointer"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "T1 блок 3: автопереподключение — gone() запускает rcStart(k) для контактов с проверенным ключом (vk): сторона с меньшим "
     }
   ],
   "decisions": [
@@ -374,9 +376,9 @@
       "symbols": "toggleArch:8 applyChatLook:17 openChatLook:25 get:26 html:27 callable:45 callBtn:46 chatMenuExtra:47 extraRows:51 r:52 infoAct6:57 fmtDur:65 peerKey:66 callLog:67 startCall:72 incomingCall:80 ringStart:85 connectCall:86 endCall:93 drawCall:105 updCall:114 b:120 incLoop:138"
     },
     "feat5.js": {
-      "sha": "8e7ae1fa0465bddeb2b7c8b978987d18236a13ae",
+      "sha": "57043f6f91a45a1c472c947224dbdb33e16854a7",
       "summary": "---------- Этап 7: настоящий голос, видеосообщения-квадратики ---------- ",
-      "symbols": "audPlay:9 audSeek:10 audStop:11 clean:12 audC:13 vidC:14 pickMime:15 getMedia:16 toggleRecMode:21 toast:24 recBegin:26 recMedia:35 recMedia:37 audioRec:52 vrecShow:59 hideVrec:67 camLabel:68 camStart:73 mirrored:78 camLabel:89 camSwitch:91 camFlip:102 ds:105 camMenu:111 showMenu:114 recCleanup:116 clearInterval:117 recEnd:120 done:123 send:129 $:135 $:139 upH:145 $:152 $:155 vidHTML:162 vidStop:167 c:169 vidPlay:173 c:174 mkAmb:183"
+      "symbols": "audPlay:9 audSeek:10 audStop:11 clean:12 audC:13 vidC:14 pickMime:15 getMedia:16 toggleRecMode:21 toast:24 recBegin:26 recMedia:35 recMedia:37 audioRec:52 vrecShow:59 hideVrec:67 camLabel:68 camStart:73 mirrored:78 camLabel:89 camSwitch:91 camFlip:102 ds:105 camMenu:111 showMenu:114 recCleanup:116 clearInterval:117 recEnd:120 done:123 send:129 $:135 $:139 upH:145 $:152 $:155 vidHTML:162 vidStop:167 c:169 vidPlay:173 c:174 mkAmb:183 preDev:187 preName:188 preHide:189 preLabel:190 preOpen:191 $:195 preSwitch:200 preCams:201 setInterval:206"
     },
     "feat6.js": {
       "sha": "471a6c6b0c24327b6b97ca4f229bdfd9618ad34c",
@@ -499,5 +501,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T9"
+  "active": "T16"
 }
