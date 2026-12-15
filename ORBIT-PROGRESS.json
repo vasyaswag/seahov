@@ -50,13 +50,13 @@
       "id": "T5",
       "title": "Темы и анимации: убрать лаги",
       "files": [
-        "style.css",
-        "app3.js"
+        "app3.js",
+        "style.css"
       ],
       "accept": "Плавное переключение тем, без layout-thrash; 15 тем сохранены",
-      "remaining": "applyLook и выбор анимаций в настройках; замер в браузере",
-      "state": "doing",
-      "lastPatch": "T5: три transition:all заменены на конкретные свойства (transform/opacity/цвета) — без анимации layout; .chip получил will-change только на hover. Вид и тайминги сохранены."
+      "remaining": "Замер в браузере на 390/1440px",
+      "state": "review",
+      "lastPatch": "T5: applyLook (меняет --fs/--br/--cw/--spd и классы — полный пересчёт layout) теперь не чаще раза за кадр: первый вызов синхронный, повторные в том же кадре схлопываются в один. Поведение и вид те же. (Уточнение к прошлой заметке: will-change не добавлялся.) Замер в браузере не выполнен."
     },
     {
       "id": "T6",
@@ -72,12 +72,13 @@
     }
   ],
   "errors": {},
-  "note": "T5: три transition:all заменены на конкретные свойства (transform/opacity/цвета) — без анимации layout; .chip получил will-change только на hover. Вид и тайминги сохранены.",
-  "next": "T5: разобрать applyLook и выбор анимаций в настройках; затем T1 автопереподключение",
+  "note": "T5: applyLook (меняет --fs/--br/--cw/--spd и классы — полный пересчёт layout) теперь не чаще раза за кадр: первый вызов синхронный, повторные в том же кадре схлопываются в один. Поведение и вид те же. (Уточнение к прошлой заметке: will-change не добавлялся.) Замер в браузере не выполнен.",
+  "next": "T1: автопереподключение после обрыва",
   "changed": [
-    "style.css"
+    "app3.js"
   ],
   "receipts": [
+    "8202629388018-aeb9fac7-e32e-4e11-9949-1018c7542872",
     "8202629405484-d3f7b723-0b4c-4008-9deb-2d39018ca75d",
     "8202629538025-7bcc5fd3-dfe8-4872-8ed1-6ed8e888cb9a",
     "8202629567155-9ed97346-873f-4477-a2a4-22df82a22c09",
@@ -139,6 +140,10 @@
   ],
   "map": [
     {
+      "files": "app3.js",
+      "purpose": "T5: applyLook (меняет --fs/--br/--cw/--spd и классы — полный пересчёт layout) теперь не чаще раза за кадр: первый вызов "
+    },
+    {
       "files": "style.css",
       "purpose": "T5: три transition:all заменены на конкретные свойства (transform/opacity/цвета) — без анимации layout; .chip получил wi"
     },
@@ -153,10 +158,6 @@
     {
       "files": "feat.js",
       "purpose": "T6 блок 2: при открытом поиске появляется видимая круглая кнопка «×» (aria-label «Закрыть поиск») справа в шапке — вызыв"
-    },
-    {
-      "files": "app3.js",
-      "purpose": "T6 блок 1: логика Escape вынесена в backStep() (поиск без требования фокуса, оверлей сети #orbnet, in-chat на мобильных)"
     }
   ],
   "decisions": [
@@ -167,9 +168,9 @@
   "style": "Сохранять существующие 15 тем, CSS-переменные, кнопки, переходы и раскладку. База style.css, дополнения extra.css и emoji.css, финальные скругления и акценты ui11.css. Использовать текущие компоненты app3.js. Проверять 390 и 1440 px. Не редактировать index.html вручную.",
   "index": {
     "app3.js": {
-      "sha": "f47232c297a9061e9c001c6ce546869550b73205",
+      "sha": "f9c1563e70a362eb8134cc9cc34c6c79b462516f",
       "summary": "app3.js",
-      "symbols": "$:2 esc:3 rnd:5 I:31 SK:34 SK:37 SK:38 SK:39 SK:40 SK:41 SK:42 SK:43 SK:44 SK:45 SK:46 SK:47 SK:48 SK:49 SK:50 savePrefs:60 D:61 isDarkNow:62 applySkin:63 sk:64 setSkin:71 sk0:72 go:73 svgURI:80 applyLook:90 Snd:104 ensure:106 play:115 hash:131 isBig:133 chatById:144 nameOfChat:145 first:146 nameOf:147 initials:148 avImg:149 avKey:150 meAv:151 av:152 avP:161 phIn:162 emH:163 rich:164 pad:165 fmtT:166 sameDay:167 fmtList:169 dayLabel:171 short:173 spaced:174 previewOf:175 ceU:185 last:187 toast:188 setTimeout:190 ripple:191 burst:193 syncFilters:206 match:207 sorted:208 buildTabs:209 updateTabs:210 moveInk:213 moveInk:215 slotNm:217 slotTm:218 slotR2:219 mkChat:228 patchChat:231 renderList:238 items:240 keep:242 patchChat:247 need:249 updateTabs:252 hl:257 codeHTML:258 wave:259 mmss:260 pollHTML:261 rxBtn:263 rxHTML:264 tickH:265 msgHTML:266 postHTML:291 flags:298 near:299 updFlags:301 buildMsgs:302 status:313 on:321 setStat:323 renderHead:326 renderPin:331 composer:340 openChat:347 closeCS:351 order:353 renderHead:360 renderList:369 setTimeout:370 onScroll:372 atBottom:373 scrollBottom:374 fit:375 syncSnd:376 showTyping:379 hideTyping:385 typing:386 renderList:388 addMsg:392 hideTyping:396 updFlags:398 setTimeout:410 renderList:411 updTick:413 send:414 setTimeout:423 respond:424 pickReply:426 botReply:438 respond:456 setTimeout:461 setTimeout:462 react:465 updatePoll:478 p:479 $$:480 countTo:483 renderReply:484 setReply:486 clearReply:487 goTo:488 delMsg:489 el:491 updFlags:493 togglePlay:500 c:501 stopPlay:503 upd:505 stopPlay:508 startRec:510 endRec:511 closeMenus:514 showMenu:515 closeMenus:516 msgMenu:524 it:526 showMenu:532 copy:534 fallbackCopy:535 mediaOf:538 renderInfo:539 row:542 $:552 renderItab:554 renderItab:556 toggleInfo:565 scrim:568 closeLayer:569 openDrawer:570 close:575 close:581 FMT:583 tgl:584 rg:585 seg:586 settingsPage:587 openSettings:613 $$:614 draw:619 draw:620 after:621 closeSettings:647 openPalette:648 close:652 draw:653 sorted:656 acts:657 $:662 run:663 draw:669 lightbox:671 $:681 $:682 $:683 showMenu:684 $:685 $:686 $:687 pickPop:688 $:689 $:725 $:726 $:728 $:729 $:730 send:743 doSend:745 send:754 $:756 removeChat:766 backStep:767 t:772 addEventListener:783 moveChat:786 addEventListener:792 livePost:813 setTimeout:815 ambient:816 setTimeout:819 setTimeout:820 setTimeout:821 $$:825 buildTabs:826 setTimeout:827 requestAnimationFrame:829"
+      "symbols": "$:2 esc:3 rnd:5 I:31 SK:34 SK:37 SK:38 SK:39 SK:40 SK:41 SK:42 SK:43 SK:44 SK:45 SK:46 SK:47 SK:48 SK:49 SK:50 savePrefs:60 D:61 isDarkNow:62 applySkin:63 sk:64 setSkin:71 sk0:72 go:73 svgURI:80 applyLook:91 applyLookNow:92 Snd:106 ensure:108 play:117 hash:133 isBig:135 chatById:146 nameOfChat:147 first:148 nameOf:149 initials:150 avImg:151 avKey:152 meAv:153 av:154 avP:163 phIn:164 emH:165 rich:166 pad:167 fmtT:168 sameDay:169 fmtList:171 dayLabel:173 short:175 spaced:176 previewOf:177 ceU:187 last:189 toast:190 setTimeout:192 ripple:193 burst:195 syncFilters:208 match:209 sorted:210 buildTabs:211 updateTabs:212 moveInk:215 moveInk:217 slotNm:219 slotTm:220 slotR2:221 mkChat:230 patchChat:233 renderList:240 items:242 keep:244 patchChat:249 need:251 updateTabs:254 hl:259 codeHTML:260 wave:261 mmss:262 pollHTML:263 rxBtn:265 rxHTML:266 tickH:267 msgHTML:268 postHTML:293 flags:300 near:301 updFlags:303 buildMsgs:304 status:315 on:323 setStat:325 renderHead:328 renderPin:333 composer:342 openChat:349 closeCS:353 order:355 renderHead:362 renderList:371 setTimeout:372 onScroll:374 atBottom:375 scrollBottom:376 fit:377 syncSnd:378 showTyping:381 hideTyping:387 typing:388 renderList:390 addMsg:394 hideTyping:398 updFlags:400 setTimeout:412 renderList:413 updTick:415 send:416 setTimeout:425 respond:426 pickReply:428 botReply:440 respond:458 setTimeout:463 setTimeout:464 react:467 updatePoll:480 p:481 $$:482 countTo:485 renderReply:486 setReply:488 clearReply:489 goTo:490 delMsg:491 el:493 updFlags:495 togglePlay:502 c:503 stopPlay:505 upd:507 stopPlay:510 startRec:512 endRec:513 closeMenus:516 showMenu:517 closeMenus:518 msgMenu:526 it:528 showMenu:534 copy:536 fallbackCopy:537 mediaOf:540 renderInfo:541 row:544 $:554 renderItab:556 renderItab:558 toggleInfo:567 scrim:570 closeLayer:571 openDrawer:572 close:577 close:583 FMT:585 tgl:586 rg:587 seg:588 settingsPage:589 openSettings:615 $$:616 draw:621 draw:622 after:623 closeSettings:649 openPalette:650 close:654 draw:655 sorted:658 acts:659 $:664 run:665 draw:671 lightbox:673 $:683 $:684 $:685 showMenu:686 $:687 $:688 $:689 pickPop:690 $:691 $:727 $:728 $:730 $:731 $:732 send:745 doSend:747 send:756 $:758 removeChat:768 backStep:769 t:774 addEventListener:785 moveChat:788 addEventListener:794 livePost:815 setTimeout:817 ambient:818 setTimeout:821 setTimeout:822 setTimeout:823 $$:827 buildTabs:828 setTimeout:829 requestAnimationFrame:831"
     },
     "build.py": {
       "sha": "baeae972615081b15b6f702b9b73baa363e03db4",
@@ -377,5 +378,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T5"
+  "active": "T1"
 }

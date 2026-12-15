@@ -87,7 +87,9 @@ const WALLS={
  stars:['Звёзды',svgURI(`<g fill='#000'><path d='M20 12l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/><path d='M80 62l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/><circle cx='100' cy='20' r='2.5'/><circle cx='40' cy='92' r='2.5'/></g>`)],
 };
 const layer=$('#layer'),app=$('#app');
-function applyLook(){
+let _al=0,_alp=0;
+function applyLook(){if(_al){_alp=1;return}_al=1;applyLookNow();requestAnimationFrame(()=>{_al=0;if(_alp){_alp=0;applyLook()}})}
+function applyLookNow(){
   const r=document.documentElement.style;
   r.setProperty('--fs',S.fs+'px');r.setProperty('--br',S.br+'px');r.setProperty('--cw',S.cw+'px');
   r.setProperty('--spd',(1/S.spd).toFixed(3));
