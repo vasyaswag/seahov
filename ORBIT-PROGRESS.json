@@ -7,9 +7,9 @@
         "feat9.js"
       ],
       "accept": "Два клиента в разных сетях соединяются за 2 клика; переподключение при обрыве; tests/smoke_p2p.py проходит",
-      "remaining": "Короткий код через сигнальный сервер (ntfy.sh), автопереподключение/ICE restart, проверка tests/smoke_p2p.py",
-      "state": "doing",
-      "lastPatch": "T1 блок 1: ICE — доп. STUN + публичные TURN (UDP/TCP/TLS) по умолчанию для разных сетей/симметричного NAT; gathered() выходит через 900мс после первого srflx/relay кандидата (макс 7с) вместо ожидания 3.5с. Не проверено в сети (нет доступа в песочнице)."
+      "remaining": "Живой тест двух клиентов в разных сетях; автопереподключение после обрыва; прогнать build.py и tests/smoke_stage9.py",
+      "state": "review",
+      "lastPatch": "T1 блок 2: быстрое подключение в 2 клика — «Пригласить друга» показывает код XXXX-XXXX и публикует offer в ntfy.sh (SSE ждёт answer, doConn автоматически); «Ввести код друга» → поле короткого кода + «Подключиться»: берёт offer, создаёт answer, публикует. QR и ручные коды сохранены как запасной вариант. Не проверено в живой сети."
     },
     {
       "id": "T2",
@@ -68,12 +68,13 @@
     }
   ],
   "errors": {},
-  "note": "T1 блок 1: ICE — доп. STUN + публичные TURN (UDP/TCP/TLS) по умолчанию для разных сетей/симметричного NAT; gathered() выходит через 900мс после первого srflx/relay кандидата (макс 7с) вместо ожидания 3.5с. Не проверено в сети (нет доступа в песочнице).",
-  "next": "T1 блок 2: короткий код приглашения через сигнальный канал (ntfy.sh) — 2 клика; затем автопереподключение",
+  "note": "T1 блок 2: быстрое подключение в 2 клика — «Пригласить друга» показывает код XXXX-XXXX и публикует offer в ntfy.sh (SSE ждёт answer, doConn автоматически); «Ввести код друга» → поле короткого кода + «Подключиться»: берёт offer, создаёт answer, публикует. QR и ручные коды сохранены как запасной вариант. Не проверено в живой сети.",
+  "next": "T4: камера QR (re-render убивает video, нет защиты от двойного старта); затем проверка сборки python build.py и tests",
   "changed": [
     "feat9.js"
   ],
   "receipts": [
+    "8202629726416-b1bb0c9f-4f73-46ca-a191-8ede87644a96",
     "8202629781023-ea3e19c5-ab47-4933-ae5d-98a26de0cc1d",
     "8202637372799-67671926-5d90-457a-8f00-50695c384231",
     "8202750434416-e198b08f-3cd1-45a4-b349-37f44db39ed5",
@@ -127,6 +128,10 @@
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "feat9.js",
+      "purpose": "T1 блок 2: быстрое подключение в 2 клика — «Пригласить друга» показывает код XXXX-XXXX и публикует offer в ntfy.sh (SSE "
+    },
     {
       "files": "feat9.js",
       "purpose": "T1 блок 1: ICE — доп. STUN + публичные TURN (UDP/TCP/TLS) по умолчанию для разных сетей/симметричного NAT; gathered() вы"
@@ -245,9 +250,9 @@
       "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 onboard:51 dots:56 hint:57 view:58 fin:71 next:72"
     },
     "feat9.js": {
-      "sha": "ac28a2c2a53bf618a410515fdcb7dd16b298778d",
+      "sha": "8f25962f419957a48e9df816a74192f76acfc3bc",
       "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
-      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 gone:50 sendImg:52 setAct:53 onNet:54 pushAct:62 x:74 c:76 p2pSend:81 gsend:83 p2pEdit:84 p2pDel:85 imgJpeg:87 sendPhoto:88 pickFile:90 rmContact:94 mkGroup:95 mem:96 mkAgAct:100 agentAct:101 agPoll:102 setInterval:103 curAct:105 pushAct:106 setInterval:107 openNet:122 closeNet:124 rowsHTML:126 netRender:127 tabs:128 startScan:142 stopScan:144 doConn:145 doGen:146 exportAcc:147 importAcc:148 wipeAcc:149 netClick:150 setInterval:168 setInterval:170 setInterval:171 setTimeout:172"
+      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 gone:50 sendImg:52 setAct:53 onNet:54 pushAct:62 x:74 c:76 p2pSend:81 gsend:83 p2pEdit:84 p2pDel:85 imgJpeg:87 sendPhoto:88 pickFile:90 rmContact:94 mkGroup:95 mem:96 mkAgAct:100 agentAct:101 agPoll:102 setInterval:103 curAct:105 pushAct:106 setInterval:107 openNet:122 closeNet:124 rowsHTML:126 netRender:127 tabs:128 startScan:142 stopScan:144 rvNew:146 rvNorm:147 rvPut:148 rvGet:149 rvStop:150 rvWatch:151 doConn:152 doGen:153 exportAcc:154 importAcc:155 wipeAcc:156 netClick:157 setInterval:176 setInterval:178 setInterval:179 setTimeout:180"
     },
     "main.js": {
       "sha": "f3a9fbe8563b2e188d47cc9cfa9ec887c6c703de",
@@ -350,5 +355,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T1"
+  "active": "T4"
 }
