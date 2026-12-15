@@ -23,12 +23,13 @@ async function helloMsg(){await keyReady;const s=await signStr(MYID+'|'+ME.name)
 /* сохранение контактов и чатов */
 let lastSig='';
 const saveNet=()=>{lastSig=''};
-function saveNow(){const cs={},ch=[];Object.keys(PEOPLE).forEach(k=>{const p=PEOPLE[k];if(p.net||p.grp)cs[k]={n:p.n,u:p.u,bio:p.bio,av:AVA[k],net:p.net?1:0,grp:p.grp?1:0}});
+function saveNow(){const cs={},ch=[];Object.keys(PEOPLE).forEach(k=>{const p=PEOPLE[k];if(p.net||p.grp)cs[k]={n:p.n,u:p.u,bio:p.bio,av:AVA[k],net:p.net?1:0,grp:p.grp?1:0,vk:p.vk?1:0,ls:p.ls||0}});
 CHATS.filter(c=>c.p2p).forEach(c=>ch.push({id:c.id,t:c.t,p:c.p,n:c.n,gid:c.gid,own:c.own,mem:c.mem,unread:c.unread,hid:c.hid,ttl:c.ttl,msgs:c.msgs.slice(-150).map(m=>{const big=m.photo&&m.photo.length>120000;return{f:m.f,out:m.out,x:big?'Фото (не сохранено в архиве)':m.x,t:+m.t,photo:big?undefined:m.photo,rid:m.rid,ed:m.ed,st:m.st==='read'?'read':'sent',pend:m.pend,pm:m.pm,voice:m.voice,wave:m.wave,aud:m.aud,file:m.file,fwd:m.fwd,rr:m.rr,exp:m.exp,rx:m.rx,pn:m.pn,stk:m.stk}})}));store.set('net',{cs,ch})}
 const sigNow=()=>CHATS.filter(c=>c.p2p).map(c=>c.id+':'+c.msgs.length+':'+(c.msgs[c.msgs.length-1]||{}).uid+':'+c.msgs.filter(m=>m.ed||m.pn).length+':'+c.msgs.reduce((a,m)=>a+Object.keys(m.rx||{}).length,0)).join('|')+'#'+Object.keys(PEOPLE).filter(k=>PEOPLE[k].net||PEOPLE[k].grp).join(',');
 setInterval(()=>{const s=sigNow();if(s!==lastSig){lastSig=s;saveNow()}},3000);
 addEventListener('pagehide',saveNow);
-(()=>{const d=store.get('net',null);if(!d)return;for(const k in d.cs){const p=d.cs[k];PEOPLE[k]={n:p.n,s:'не в сети',on:0,u:p.u||'',bio:p.bio||'',net:p.net?1:0,grp:p.grp?1:0};AVA[k]=p.av||''}
+const lsText=ts=>{if(!ts)return'не в сети';const d=new Date(ts),n=new Date(),t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),dd=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return dd<=0?'был(а) в сети в '+t:dd===1?'был(а) в сети вчера в '+t:'был(а) в сети '+d.toLocaleDateString([],{day:'numeric',month:'long'})};
+(()=>{const d=store.get('net',null);if(!d)return;for(const k in d.cs){const p=d.cs[k];PEOPLE[k]={n:p.n,s:lsText(p.ls),ls:p.ls||0,vk:p.vk?1:0,on:0,u:p.u||'',bio:p.bio||'',net:p.net?1:0,grp:p.grp?1:0};AVA[k]=p.av||''}
 (d.ch||[]).forEach(o=>{if(!o.msgs||!o.msgs.length)return;CHATS.push({hid:o.hid,ttl:o.ttl,id:o.id,t:o.t,p:o.p,n:o.n,gid:o.gid,own:o.own,mem:o.mem,desc:o.t==='group'?'Группа':undefined,p2p:1,unread:o.unread||0,draft:'',byKey:{},muted:false,msgs:o.msgs.map(m=>({uid:++UID,f:m.f,out:m.out,x:m.x||'',t:new Date(m.t),rx:m.rx||{},st:m.st||'sent',photo:m.photo,rid:m.rid,ed:m.ed,pend:m.pend,pm:m.pm,voice:m.voice,wave:m.wave,aud:m.aud,audio:m.aud,file:m.file,fwd:m.fwd,rr:m.rr,exp:m.exp,pn:m.pn,stk:m.stk}))})})})();
 function p2pChat(k){let c=CHATS.find(x=>x.p2p&&x.t==='user'&&x.p===k);if(!c){c={id:'n_'+k,t:'user',p:k,unread:0,draft:'',byKey:{},muted:false,p2p:1,msgs:[{uid:++UID,f:k,out:false,x:'Соединение установлено 🔗',t:new Date(),rx:{},st:'read'}]};CHATS.push(c)}c.gone=0;return c}
 /* WebRTC: компактный код вместо полного SDP */
@@ -56,7 +57,7 @@ if(mine){if(!cur||Date.now()-t0>15000){if(cur&&!cur.k){try{cur.pc.close()}catch(
 if(cur){const a=await rvGet('rc'+tp+'a','20s');if(a&&a!==lastA){lastA=a;try{await acceptAnswer(a,cur)}catch(e){}}}}
 else{const o=await rvGet('rc'+tp+'o','20s');if(o&&o!==lastO){lastO=o;try{const r=await mkAnswer(o,k);r.st.rc=1;cur=r.st;await rvPut('rc'+tp+'a',r.code)}catch(e){}}}}}
 finally{delete RCR[k];if(cur&&!cur.k&&!CONN[k]){try{cur.pc.close()}catch(e){}}}})()}
-function gone(st){if(ORB.gone)ORB.gone(st);if(st.k&&CONN[st.k]===st){delete CONN[st.k];const p=PEOPLE[st.k];if(p){p.on=0;p.s='был(а) в сети в '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}delete ACTP[st.k];renderList();if(NET.el)netRender(true);const kx=st.k;setTimeout(()=>rcStart(kx),0)}}
+function gone(st){if(ORB.gone)ORB.gone(st);if(st.k&&CONN[st.k]===st){delete CONN[st.k];const p=PEOPLE[st.k];if(p){p.on=0;p.ls=Date.now();p.s=lsText(p.ls);saveNet()}delete ACTP[st.k];renderList();if(NET.el)netRender(true);const kx=st.k;setTimeout(()=>rcStart(kx),0)}}
 const CH=12000;
 function sendImg(st,x){const d=x.photo,n=Math.ceil(d.length/CH);if(!tx(st,{t:'img',id:x.uid,n}))return false;for(let i=0;i<n;i++)tx(st,{t:'ic',id:x.uid,i,d:d.slice(i*CH,(i+1)*CH)});return true}
 function setAct(k,a){if(a&&typeof a.n==='string'){ACTS['r_'+k]={ty:'custom',name:'Активность',ico:'star',g:['#2563eb','#06b6d4'],d1:a.n.slice(0,60),d2:'',el:0};ACTP[k]={k:'r_'+k,s:Date.now()}}else delete ACTP[k]}
@@ -99,7 +100,7 @@ const x={f:'me',out:true,x:'',photo:d,st:'sent'};Snd.play('send');addMsg(c,x);if
 function pickFile(c){if(ORB.attach)return ORB.attach(c);const i=document.createElement('input');i.type='file';i.accept='image/*,.heic,.heif,.avif,.bmp,.gif,.webp,.jpg,.jpeg,.png,.tif,.tiff';i.onchange=()=>{const f=i.files[0];if(f)sendPhoto(c,f)};i.click()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#attBtn');if(b){const c=chatById(S.active);if(c){e.stopPropagation();e.preventDefault();pickFile(c)}return}
 if(e.target.closest&&e.target.closest('#fab')){e.stopPropagation();e.preventDefault();openNet('f')}},true);
-let lastTyp=0;document.addEventListener('input',e=>{if(e.target.id!=='inp')return;const c=chatById(S.active);if(!c||!c.p2p||c.t!=='user')return;const n=Date.now();if(n-lastTyp>2500){lastTyp=n;tx(CONN[c.p],{t:'typ'})}});
+let lastTyp=0;document.addEventListener('input',e=>{if(e.target.id!=='inp')return;const c=chatById(S.active);if(!c||!c.p2p||c.t!=='user')return;const n=Date.now();if(e.target.value.trim()&&n-lastTyp>2500){lastTyp=n;tx(CONN[c.p],{t:'typ'})}});
 function rmContact(k){const i=CHATS.findIndex(x=>x.p2p&&x.t==='user'&&x.p===k);if(i>=0){if(S.active===CHATS[i].id)S.active=null;CHATS.splice(i,1)}const st=CONN[k];delete CONN[k];if(st){try{st.pc.close()}catch(e){}}delete PEOPLE[k];delete ACTP[k];renderList();saveNet()}
 function mkGroup(name,keys){const gid=Math.random().toString(36).slice(2,10),c={id:'g_'+gid,t:'group',n:name,gid,own:'me',mem:keys.slice(),desc:'Группа',unread:0,draft:'',byKey:{},muted:false,p2p:1,msgs:[{uid:++UID,f:'me',out:true,x:'Группа «'+name+'» создана',t:new Date(),rx:{},st:'read'}]};CHATS.push(c);
 const mem=[{k:MYK,n:ME.name,u:ME.user,av:ME.av}].concat(keys.map(k=>({k,n:PEOPLE[k].n,u:PEOPLE[k].u,av:AVA[k]})));keys.forEach(k=>tx(CONN[k],{t:'ginfo',gid,n:name,own:MYK,mem}));renderList();saveNet();return c}

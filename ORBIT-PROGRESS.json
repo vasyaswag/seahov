@@ -86,12 +86,12 @@
       "id": "T8",
       "title": "Реальные «печатает…» и «был(а) в сети в …» через P2P",
       "files": [
-        "feat9.js",
-        "feat10m.js"
+        "feat9.js"
       ],
       "accept": "Собеседник видит «печатает» только когда я реально печатаю; время последнего онлайна реальное и сохраняется",
-      "remaining": "Событие typing по dc, таймаут, сохранение lastSeen",
-      "state": "todo"
+      "remaining": "Живая проверка; «печатает» в группах не реализовано; настройка приватности lastSeen не подключена",
+      "state": "review",
+      "lastPatch": "T8 (+починка T12): в архив контактов теперь пишутся vk (проверенный ключ) и ls (время последнего онлайна) — без vk автопереподключение при старте не находило контактов; «был(а) в сети» считается от реального момента обрыва, сохраняется между запусками и форматируется сегодня/вчера/дата; «печатает» отправляется только пока в поле реально есть текст (раньше слалось и при стирании). Демо-чаты (alina/mama…) со своим ambient-«печатает» не трогал — по решению пользователя демо остаётся."
     },
     {
       "id": "T9",
@@ -131,7 +131,7 @@
         "feat9.js"
       ],
       "accept": "После перезапуска связь с сохранёнными контактами восстанавливается сама",
-      "remaining": "Живая проверка после перезапуска обеих сторон; контакты без проверенного ключа не восстанавливаются автоматически (осознанно)",
+      "remaining": "Живая проверка после перезапуска обеих сторон",
       "state": "review"
     },
     {
@@ -187,12 +187,13 @@
     }
   ],
   "errors": {},
-  "note": "T10+T12: тост «прямое соединение недоступно» только если соединение с контактом ни разу не устанавливалось (!st.k); таймаут пульса 30с→45с (180с в фоновой вкладке, где таймеры замедлены) — пропали ложные обрывы; rcStart теперь живёт ~час (первая минута каждые 3с, дальше раз в 10с); при старте приложения (2.5с) и при событии online запускается восстановление связи со всеми сохранёнными проверенными контактами. Не проверено в живой сети.",
-  "next": "T8: реальные «печатает» и «был в сети» (проверить источник typ и демо-статусов)",
+  "note": "T8 (+починка T12): в архив контактов теперь пишутся vk (проверенный ключ) и ls (время последнего онлайна) — без vk автопереподключение при старте не находило контактов; «был(а) в сети» считается от реального момента обрыва, сохраняется между запусками и форматируется сегодня/вчера/дата; «печатает» отправляется только пока в поле реально есть текст (раньше слалось и при стирании). Демо-чаты (alina/mama…) со своим ambient-«печатает» не трогал — по решению пользователя демо остаётся.",
+  "next": "T9/T16: запись кружка — превью камеры сразу и выбор камеры до записи; стабильное удержание кнопки (feat5.js)",
   "changed": [
     "feat9.js"
   ],
   "receipts": [
+    "8202628145687-b65a3ad5-b0fd-4020-adb5-ed6dbc8a0345",
     "8202628185414-e67a3112-e99e-4f89-8b0e-a7b57db035aa",
     "8202628215599-1bc101a2-5e50-4f84-88d6-956b6918d653",
     "8202628232621-87037230-3806-40a8-8e2d-488190f25c03",
@@ -261,6 +262,10 @@
   "map": [
     {
       "files": "feat9.js",
+      "purpose": "T8 (+починка T12): в архив контактов теперь пишутся vk (проверенный ключ) и ls (время последнего онлайна) — без vk автоп"
+    },
+    {
+      "files": "feat9.js",
       "purpose": "T10+T12: тост «прямое соединение недоступно» только если соединение с контактом ни разу не устанавливалось (!st.k); тайм"
     },
     {
@@ -274,10 +279,6 @@
     {
       "files": "feat9.js",
       "purpose": "T1 блок 3: автопереподключение — gone() запускает rcStart(k) для контактов с проверенным ключом (vk): сторона с меньшим "
-    },
-    {
-      "files": "app3.js",
-      "purpose": "T5: applyLook (меняет --fs/--br/--cw/--spd и классы — полный пересчёт layout) теперь не чаще раза за кадр: первый вызов "
     }
   ],
   "decisions": [
@@ -393,9 +394,9 @@
       "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 onboard:51 dots:56 hint:57 view:58 fin:71 next:72"
     },
     "feat9.js": {
-      "sha": "71cc8acdd61e1fce02d2c71a4753240ffd89a65d",
+      "sha": "4b180fa16e0f231c0a6859723560809902c2990a",
       "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
-      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 rcStart:51 pid:52 gone:59 sendImg:61 setAct:62 onNet:63 pushAct:71 x:83 c:85 p2pSend:90 gsend:92 p2pEdit:93 p2pDel:94 imgJpeg:96 sendPhoto:97 pickFile:99 rmContact:103 mkGroup:104 mem:105 mkAgAct:109 agentAct:110 agPoll:111 setInterval:112 curAct:114 pushAct:115 setInterval:116 openNet:131 closeNet:133 rowsHTML:135 netRender:136 tabs:137 startScan:152 loop:161 stopScan:163 rvNew:165 rvNorm:166 rvPut:167 rvGet:168 rvStop:169 rvWatch:170 doConn:171 doGen:172 exportAcc:173 importAcc:174 wipeAcc:175 netClick:176 setTimeout:195 setInterval:196 setInterval:198 setInterval:199 setTimeout:200"
+      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 lsText:31 p2pChat:34 iceList:37 pick:38 gathered:40 pack:41 unpack:42 cands:43 tx:45 mkOffer:46 acceptAnswer:47 mkAnswer:48 cancelPending:49 wire:50 rcStart:52 pid:53 gone:60 sendImg:62 setAct:63 onNet:64 pushAct:72 x:84 c:86 p2pSend:91 gsend:93 p2pEdit:94 p2pDel:95 imgJpeg:97 sendPhoto:98 pickFile:100 rmContact:104 mkGroup:105 mem:106 mkAgAct:110 agentAct:111 agPoll:112 setInterval:113 curAct:115 pushAct:116 setInterval:117 openNet:132 closeNet:134 rowsHTML:136 netRender:137 tabs:138 startScan:153 loop:162 stopScan:164 rvNew:166 rvNorm:167 rvPut:168 rvGet:169 rvStop:170 rvWatch:171 doConn:172 doGen:173 exportAcc:174 importAcc:175 wipeAcc:176 netClick:177 setTimeout:196 setInterval:197 setInterval:199 setInterval:200 setTimeout:201"
     },
     "main.js": {
       "sha": "f3a9fbe8563b2e188d47cc9cfa9ec887c6c703de",
@@ -498,5 +499,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T8"
+  "active": "T9"
 }
