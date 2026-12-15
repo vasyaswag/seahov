@@ -47,7 +47,16 @@ async function acceptAnswer(code,st0){const s=st0||PENDING;if(!s)throw new Error
 async function mkAnswer(code,exp){const pc=new RTCPeerConnection({iceServers:iceList()}),st={pc,rx:{}};if(exp){st.expect=exp;st.auto=1}pc.ondatachannel=e=>{st.dc=e.channel;wire(st)};await pc.setRemoteDescription({type:'offer',sdp:unpack(code)});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);const a=pack('answer',pc.localDescription.sdp);return exp?{code:a,st}:a}
 function cancelPending(){if(PENDING){try{PENDING.pc.close()}catch(e){}PENDING=null}}
 function wire(st){const dc=st.dc;dc.onopen=async()=>{if(PENDING===st)PENDING=null;tx(st,await helloMsg())};dc.onmessage=e=>{if(typeof e.data==='string')onNet(st,JSON.parse(e.data)).catch(()=>{})};dc.onclose=()=>gone(st);st.pc.onconnectionstatechange=()=>{if(st.pc.connectionState==='failed'){if(!st.auto)toast('Не удалось соединиться: сеть блокирует прямое соединение. Можно указать свой TURN в «Аккаунт»');gone(st)}}}
-function gone(st){if(ORB.gone)ORB.gone(st);if(st.k&&CONN[st.k]===st){delete CONN[st.k];const p=PEOPLE[st.k];if(p){p.on=0;p.s='был(а) в сети в '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}delete ACTP[st.k];renderList();if(NET.el)netRender(true)}}
+const RCR={};
+function rcStart(k){const p=PEOPLE[k];if(!p||!p.vk||RCR[k]||CONN[k])return;RCR[k]=1;
+const pid=String(k).slice(2),mine=MYID<pid,tp=[MYID,pid].sort().join('-').split('').filter(ch=>/[A-Za-z0-9_-]/.test(ch)).join('');
+(async()=>{let cur=null,t0=0,lastA='',lastO='';
+try{for(let i=0;i<24&&!CONN[k]&&PEOPLE[k];i++){await new Promise(r=>setTimeout(r,3000));if(CONN[k])break;
+if(mine){if(!cur||Date.now()-t0>15000){if(cur&&!cur.k){try{cur.pc.close()}catch(e){}}cur=null;try{const r=await mkOffer(true,k);r.st.rc=1;cur=r.st;t0=Date.now();if(!(await rvPut('rc'+tp+'o',r.code))){try{cur.pc.close()}catch(e){}cur=null}}catch(e){cur=null}}
+if(cur){const a=await rvGet('rc'+tp+'a','20s');if(a&&a!==lastA){lastA=a;try{await acceptAnswer(a,cur)}catch(e){}}}}
+else{const o=await rvGet('rc'+tp+'o','20s');if(o&&o!==lastO){lastO=o;try{const r=await mkAnswer(o,k);r.st.rc=1;cur=r.st;await rvPut('rc'+tp+'a',r.code)}catch(e){}}}}}
+finally{delete RCR[k];if(cur&&!cur.k&&!CONN[k]){try{cur.pc.close()}catch(e){}}}})()}
+function gone(st){if(ORB.gone)ORB.gone(st);if(st.k&&CONN[st.k]===st){delete CONN[st.k];const p=PEOPLE[st.k];if(p){p.on=0;p.s='был(а) в сети в '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}delete ACTP[st.k];renderList();if(NET.el)netRender(true);const kx=st.k;setTimeout(()=>rcStart(kx),0)}}
 const CH=12000;
 function sendImg(st,x){const d=x.photo,n=Math.ceil(d.length/CH);if(!tx(st,{t:'img',id:x.uid,n}))return false;for(let i=0;i<n;i++)tx(st,{t:'ic',id:x.uid,i,d:d.slice(i*CH,(i+1)*CH)});return true}
 function setAct(k,a){if(a&&typeof a.n==='string'){ACTS['r_'+k]={ty:'custom',name:'Активность',ico:'star',g:['#2563eb','#06b6d4'],d1:a.n.slice(0,60),d2:'',el:0};ACTP[k]={k:'r_'+k,s:Date.now()}}else delete ACTP[k]}
@@ -55,7 +64,7 @@ async function onNet(st,m){const now=Date.now();st.w=(st.w||[]).filter(t=>now-t<
 if(m.t==='hello'){if(typeof m.id!=='string'||m.id.length<4||m.id.length>24||m.id===MYID)return;
 const k='p_'+m.id;let ok=false;if(m.pub&&m.sig)ok=await verStr(m.pub,m.sig,m.id+'|'+m.n);
 const kk=store.get('pk',{});if(ok){const old=kk[m.id];if(old&&(old.x!==m.pub.x||old.y!==m.pub.y)){toast('Внимание: ключ контакта '+String(m.n).slice(0,30)+' изменился');ok=false}else if(!old){kk[m.id]={x:m.pub.x,y:m.pub.y};store.set('pk',kk)}}
-if(st.expect&&st.expect!==k){try{st.pc.close()}catch(e){}return}{const o=CONN[k];if(o&&o!==st){o.k=null;try{o.pc.close()}catch(e){}}}st.k=k;st.pong=Date.now();CONN[k]=st;const was=!!PEOPLE[k];
+if(st.expect&&st.expect!==k){try{st.pc.close()}catch(e){}return}if(st.rc&&!ok){try{st.pc.close()}catch(e){}return}{const o=CONN[k];if(o&&o!==st){o.k=null;try{o.pc.close()}catch(e){}}}st.k=k;st.pong=Date.now();CONN[k]=st;const was=!!PEOPLE[k];
 PEOPLE[k]=Object.assign(PEOPLE[k]||{},{n:String(m.n||'Без имени').slice(0,40),s:'в сети',on:1,u:String(m.u||'').slice(0,32),bio:String(m.bio||'').slice(0,200),net:1,vk:ok?1:0});AVA[k]=cleanImg(m.av);
 const c=p2pChat(k);if(!was)toast('Подключён: '+PEOPLE[k].n);
 if(ORB.flush)ORB.flush(st,c);else c.msgs.filter(z=>z.out&&z.pend).forEach(z=>{if(z.photo?sendImg(st,z):tx(st,{t:'msg',id:z.uid,x:z.x}))delete z.pend});
@@ -156,7 +165,7 @@ const RV='https://ntfy.sh/',RA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let RW=null;
 function rvNew(){const a=crypto.getRandomValues(new Uint8Array(8));return Array.from(a,x=>RA[x%32]).join('')}
 const rvNorm=s=>Array.from(String(s||'').toUpperCase()).filter(ch=>RA.indexOf(ch)>=0).join('');
 async function rvPut(t,txt){const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);try{const r=await fetch(RV+'orbit-'+t,{method:'POST',body:txt,signal:c.signal});return r.ok}catch(e){return false}finally{clearTimeout(to)}}
-async function rvGet(t){const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);try{const r=await fetch(RV+'orbit-'+t+'/json?poll=1&since=all',{signal:c.signal});if(!r.ok)return'';const L=(await r.text()).split(NL).filter(Boolean);for(let i=L.length-1;i>=0;i--){try{const o=JSON.parse(L[i]);if(o.event==='message'&&typeof o.message==='string'&&o.message.startsWith('ORB1|'))return o.message}catch(e){}}return''}catch(e){return''}finally{clearTimeout(to)}}
+async function rvGet(t,sn){const c=new AbortController(),to=setTimeout(()=>c.abort(),8000);try{const r=await fetch(RV+'orbit-'+t+'/json?poll=1&since='+(sn||'all'),{signal:c.signal});if(!r.ok)return'';const L=(await r.text()).split(NL).filter(Boolean);for(let i=L.length-1;i>=0;i--){try{const o=JSON.parse(L[i]);if(o.event==='message'&&typeof o.message==='string'&&o.message.startsWith('ORB1|'))return o.message}catch(e){}}return''}catch(e){return''}finally{clearTimeout(to)}}
 function rvStop(){if(RW){try{RW.close()}catch(e){}RW=null}}
 function rvWatch(t,cb){rvStop();try{const es=new EventSource(RV+'orbit-'+t+'/sse?since=all');RW=es;es.onmessage=e=>{try{const o=JSON.parse(e.data);if(o.event==='message'&&String(o.message).startsWith('ORB1|')){rvStop();cb(o.message)}}catch(x){}}}catch(e){}}
 async function doConn(code){try{await acceptAnswer(code);NET.msg='Подключаемся…'}catch(e){NET.err='Код не подошёл: проверьте, что он введён целиком'}netRender()}
