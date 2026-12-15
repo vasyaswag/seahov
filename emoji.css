@@ -505,3 +505,7 @@
 .qrw{display:inline-block;margin-top:5px;padding:1px 8px;border-radius:9px;font-size:11px;font-weight:700;color:var(--accent);background:rgba(58,142,230,.12);background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .qst.done .qrw{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
 .qst .btn{border-radius:12px;font-weight:700}.qst .btn[disabled]{opacity:.4}
+/* T15: реальные звонки */
+.call .crv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:0}.call .cla{display:none}
+.call[data-rv] .cbg,.call[data-rv] .cav{display:none}
+.call .cself .cam video{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.call .cself .cam.mir video{transform:scaleX(-1)}

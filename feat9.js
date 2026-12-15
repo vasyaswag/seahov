@@ -70,7 +70,7 @@ PEOPLE[k]=Object.assign(PEOPLE[k]||{},{n:String(m.n||'Без имени').slice(
 const c=p2pChat(k);if(!was)toast('Подключён: '+PEOPLE[k].n);
 if(ORB.flush)ORB.flush(st,c);else c.msgs.filter(z=>z.out&&z.pend).forEach(z=>{if(z.photo?sendImg(st,z):tx(st,{t:'msg',id:z.uid,x:z.x}))delete z.pend});
 pushAct(st);if(ORB.hi)ORB.hi(st,c,m,ok);renderList();saveNet();if(NET.el&&(NET.scr==='inv'||NET.scr==='join')){closeNet();openChat(c.id)}return}
-const k=st.k;if(!k)return;const p=PEOPLE[k];if(!p)return;if(ORB.x&&await ORB.x(st,m,k,p))return;
+const k=st.k;if(!k)return;const p=PEOPLE[k];if(!p)return;if(typeof m.t==='string'&&m.t.length===4&&m.t[0]==='c'&&ORB.call&&ORB.call(st,m,k,p))return;if(ORB.x&&await ORB.x(st,m,k,p))return;
 if(m.t==='msg'){const c=p2pChat(k);clearTimeout(st.tt);delete S.typing[c.id];addMsg(c,{f:k,out:false,x:String(m.x||'').slice(0,4000),st:'read',rid:m.id});return}
 if(m.t==='img'){if(!(m.n>0&&m.n<200))return;st.rx[m.id]={n:m.n,p:[],c:0};return}
 if(m.t==='ic'){const r=st.rx[m.id];if(!r||typeof m.d!=='string'||!(m.i>=0&&m.i<r.n)||r.p[m.i]!==undefined)return;r.p[m.i]=m.d;r.c++;if(r.c===r.n){delete st.rx[m.id];const d=cleanImg(r.p.join(''));if(d){const c=p2pChat(k);addMsg(c,{f:k,out:false,x:'',photo:d,st:'read',rid:m.id})}}return}

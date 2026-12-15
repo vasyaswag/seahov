@@ -170,11 +170,16 @@
       "id": "T15",
       "title": "Звонки и видеозвонки по P2P",
       "files": [
-        "feat9.js"
+        "feat10r.js",
+        "build.py",
+        "feat9.js",
+        "emoji.css"
       ],
       "accept": "Звонок другу с аудио/видео",
-      "remaining": "WebRTC media + сигналинг по dc",
-      "state": "todo"
+      "remaining": "Живой тест двух клиентов (HTTPS/localhost): аудио, видео, отклонение; python build.py; звонки в группах не реализованы (остаются демо)",
+      "state": "review",
+      "evidence": "Статически: код сохранён, сборка и живой звонок не проверялись",
+      "lastPatch": "T15: реальные звонки по P2P. Отдельный RTCPeerConnection на звонок, сигналинг (cinv/cacc/cdec/cend/cofr/cans/cice) идёт по существующему dc; демо-звонки в демо-чатах не тронуты. Входящий звонок с принять/отклонить, микрофон/камера, удалённое видео на весь экран, своё превью, завершение с обеих сторон, таймауты, запись в чат. Новый файл feat10r.js подключён в build.py."
     },
     {
       "id": "T16",
@@ -215,13 +220,16 @@
     }
   ],
   "errors": {},
-  "note": "T17: аккуратные плашки заданий (иконка-капля, водная полоса прогресса, чип награды) и понятные тексты: «Нимб откроется при серии в 7 дней», «стоит 60 ✨, у вас 25», с правильным склонением.",
-  "next": "T15: звонки P2P — найти UI звонка (callBtn/openCall в app3.js) и onNet в feat9.js, добавить медиа-треки и сигналинг по dc",
+  "note": "T15: реальные звонки по P2P. Отдельный RTCPeerConnection на звонок, сигналинг (cinv/cacc/cdec/cend/cofr/cans/cice) идёт по существующему dc; демо-звонки в демо-чатах не тронуты. Входящий звонок с принять/отклонить, микрофон/камера, удалённое видео на весь экран, своё превью, завершение с обеих сторон, таймауты, запись в чат. Новый файл feat10r.js подключён в build.py.",
+  "next": "Проверка в браузере: два клиента, аудио и видео звонок, отклонение, завершение; build.py и tests/smoke_stage9.py",
   "changed": [
-    "feat6.js",
+    "feat10r.js",
+    "build.py",
+    "feat9.js",
     "emoji.css"
   ],
   "receipts": [
+    "8202627155054-3ef8f379-bf66-4d80-97c8-715025d53675",
     "8202627290176-f955f1d1-5c92-4756-a9a1-382a5e0b2a0c",
     "8202627432901-324c28dd-0571-44d4-8ab7-f119bc3ae156",
     "8202627448159-4896abf7-dfc7-453a-a4d4-39ae4a2c02a4",
@@ -297,6 +305,10 @@
   ],
   "map": [
     {
+      "files": "feat10r.js build.py feat9.js emoji.css",
+      "purpose": "T15: реальные звонки по P2P. Отдельный RTCPeerConnection на звонок, сигналинг (cinv/cacc/cdec/cend/cofr/cans/cice) идёт "
+    },
+    {
       "files": "feat6.js emoji.css",
       "purpose": "T17: аккуратные плашки заданий (иконка-капля, водная полоса прогресса, чип награды) и понятные тексты: «Нимб откроется п"
     },
@@ -311,10 +323,6 @@
     {
       "files": "feat6.js",
       "purpose": "Панель «Тест серии» (+1/+7/+30/+100/Уровень↑/Сброс) с анимацией появления и вспышкой при новом уровне; уровень на кнопке"
-    },
-    {
-      "files": "feat6.js emoji.css",
-      "purpose": "Огонёк заменён на ручеёк: капля с волнами, струйками, пузырями; 7 уровней (Капля→Океан) с нарастающими эффектами (рябь, "
     }
   ],
   "decisions": [
@@ -330,7 +338,7 @@
       "symbols": "$:2 esc:3 rnd:5 I:31 SK:34 SK:37 SK:38 SK:39 SK:40 SK:41 SK:42 SK:43 SK:44 SK:45 SK:46 SK:47 SK:48 SK:49 SK:50 savePrefs:60 D:61 isDarkNow:62 applySkin:63 sk:64 setSkin:71 sk0:72 go:73 svgURI:80 applyLook:91 applyLookNow:92 Snd:106 ensure:108 play:117 hash:133 isBig:135 chatById:146 nameOfChat:147 first:148 nameOf:149 initials:150 avImg:151 avKey:152 meAv:153 av:154 avP:163 phIn:164 emH:165 rich:166 pad:167 fmtT:168 sameDay:169 fmtList:171 dayLabel:173 short:175 spaced:176 previewOf:177 ceU:187 last:189 toast:190 setTimeout:192 ripple:193 burst:195 syncFilters:208 match:209 sorted:210 buildTabs:211 updateTabs:212 moveInk:215 moveInk:217 slotNm:219 slotTm:220 slotR2:221 mkChat:230 patchChat:233 renderList:240 items:242 keep:244 patchChat:249 need:251 updateTabs:254 hl:259 codeHTML:260 wave:261 mmss:262 pollHTML:263 rxBtn:265 rxHTML:266 tickH:267 msgHTML:268 postHTML:293 flags:300 near:301 updFlags:303 buildMsgs:304 status:315 on:323 setStat:325 renderHead:328 renderPin:333 composer:342 openChat:349 closeCS:353 order:355 renderHead:362 renderList:371 setTimeout:372 onScroll:374 atBottom:375 scrollBottom:376 fit:377 syncSnd:378 showTyping:381 hideTyping:387 typing:388 renderList:390 addMsg:394 hideTyping:398 updFlags:400 setTimeout:412 renderList:413 updTick:415 send:416 setTimeout:425 respond:426 pickReply:428 botReply:440 respond:458 setTimeout:463 setTimeout:464 react:467 updatePoll:480 p:481 $$:482 countTo:485 renderReply:486 setReply:488 clearReply:489 goTo:490 delMsg:491 el:493 updFlags:495 togglePlay:502 c:503 stopPlay:505 upd:507 stopPlay:510 startRec:512 endRec:513 closeMenus:516 showMenu:517 closeMenus:518 msgMenu:526 it:528 showMenu:534 copy:536 fallbackCopy:537 mediaOf:540 renderInfo:541 row:544 $:554 renderItab:556 renderItab:558 toggleInfo:567 scrim:570 closeLayer:571 openDrawer:572 close:577 close:583 FMT:585 tgl:586 rg:587 seg:588 settingsPage:589 openSettings:615 $$:616 draw:621 draw:622 after:623 closeSettings:649 openPalette:650 close:654 draw:655 sorted:658 acts:659 $:664 run:665 draw:671 lightbox:673 $:683 $:684 $:685 showMenu:686 $:687 $:688 $:689 pickPop:690 $:691 $:727 $:728 $:730 $:731 $:732 send:745 doSend:747 send:756 $:758 removeChat:768 backStep:769 t:774 addEventListener:785 addEventListener:788 moveChat:789 addEventListener:795 livePost:816 setTimeout:818 ambient:819 setTimeout:822 setTimeout:823 setTimeout:824 $$:828 buildTabs:829 setTimeout:830 requestAnimationFrame:832"
     },
     "build.py": {
-      "sha": "baeae972615081b15b6f702b9b73baa363e03db4",
+      "sha": "d01094f08ff0d907e06482c987933647aa2c8086",
       "summary": "build.py",
       "symbols": "image:4 scale:11"
     },
@@ -345,7 +353,7 @@
       "symbols": "PH_ALL:4 isImg:5 imgSrc:6 _bd:10 R:13"
     },
     "emoji.css": {
-      "sha": "6ae254260aa993079bda0c1bd7940df2e211eb7b",
+      "sha": "720dcfc615579c7eb30f435ce20e22af7fa0c2e3",
       "summary": "===== Орбитки ===== ",
       "symbols": ".ce:2 .ce:3 .ce:4 .ce:5 .a-pulse:5 .ce:6 .a-float:6 .ce:7 .a-flick:7 .ce:8 .a-flick2:8 .ce:9 .a-twk:9 .ce:10 .a-twk2:10 .ce:11 .a-spin:11 .ce:12 .a-shake:12 .ce:13 .a-bob:13 .ce:14 .a-hover:14 .ce:15 .a-bounce:15 .ce:16 .a-tear:16 .ce:17 .a-stream:17 .ce:18 .a-look:18 .ce:19 .a-brow:19 .ce:20 .a-mouth:20 .ce:21 .a-zz:21 .ce:22 .a-bubble:22 .ce:23 .a-glide:23 .ce:24 .a-glint:24 .ce:25 .a-pop:25 .ce:26 .a-conf:26 .ce:27 .a-coin:27 .ce:28 .a-launch:28 .ce:29 .a-flame:29 .ce:30 .a-blink:30 .ce:31 .a-roll:31 .ce:32 .a-liquid:32 .ce:33 .a-lid:33 .ce:34 .a-rays:34 .ce:35 .a-gold:35 .ce:36 .a-sweep:36 .ce:37 .a-beam:37 .ce:38 .a-bl:38 .cebig:71 .cebig:72 .ce:72 .cebig:73 .cebig:74 .hit:74 .msg:77 .cem:77 .bub:77 .msg:77 .cem:77 .bub:77 .msg:78 .cem:78 .meta:78 .rx:79 .em:79 .ce:79 .menu:80 .rxr:80 .ce:80 .menu:81 .rxr:81 .tx:82 .ce:82 .pt:83 .ce:83 .pt:84 .cept:84 .popup:87 .emo:87 .g:87 .ceg:87 .ceg:88 .ceg:89 .ce:89 .ceg:90 .ce:90 .ceg:91 .lk:91 .ce:91 .ceg:92 .lk:92 .ceg:93 .ceg:94 .pr:94 .et:95 .t3:95 .ink2:95 .shw:98 .shw:99 .prem-star:102 .prem-star:103 .prem-star:104 .pv-hero:105 .pv-hero:107 .pv-hero:107 .pv-hero:108 .pv-hero:108 .pv-hero:110 .ce:110 .pv-hero:111 .pv-hero:112 .pv-pl:113 .pv-pl:114 .pv-pl:115 .pv-pl:115 .pv-pl:116 .pv-pl:117 .on:117 .pv-pl:118 .pv-ft:119 .pv-ft:120 .pv-ft:121 .pv-ft:122 .pv-ft:123 .pv-ft:123 .pv-demo:124 .btn:125 .pr:125 .av:127 .premr:127 .av:128 .premr:128 .pbadge:129 .strs:132 .strs:133 .strs:134 .hide:134 .st1:135 .st1:136 .nm:136 .st1:137 .rg:137 .st1:138 .rg:138 .st1:138 .rg:138 .st1:139 .seen:139 .rg:139 .st1:140 .rg:140 .av:140 .st1:141 .me:141 .rg:141 .st1:142 .me:142 .plus:142 .st1:143 .me:143 .plus:143 .st1:144 .me:144 .has:144 .rg:144 .sv:145 .sv:146 .out:146 .sv:147 .card:147 .sv:148 .card:148 .sv:150 .card:150 .sv:151 .bars:151 .sv:152 .bars:152 .sv:153 .bars:153 .sv:154 .bars:154 .done:154 .sv:155 .who:155 .sv:156 .who:156 .av:156 .sv:156 .who:156 .sv:156 .who:156 .sv:157 .who:157 .x:157 .sv:158 .cap:158 .sv:159 .zone:159 .sv:159 .zone:159 .l:159 .sv:159 .zone:159 .r:159 .sv:160 .rep:160 .sv:161 .rep:161 .sv:162 .rep:162 .sv:163 .rep:163 .sv:164 .rep:164 .sv:164 .rep:164 .ce:164 .sv-pick:165 .sv-pick:166 .sv-pick:167 .sv-pick:168 .on:168 .sv-pick:169 .bdb:172 .bdb:173 .bdb:175 .ce:175 .bdb:176 .bdb:176 .bdb:176 .bdb:177 .bdb:178 .bdb:178 .bdb:179 .done:179 .bdb:179 .done:179 .bdm:180 .pinbar:182 .bdc:182 #ff6a88:182 .pinbar:182 .bdc:182 .pinbar:183 .bdc:183 .go:183 .pinbar:184 .bdc:184 .go:184 .pinbar:185 .bdc:185 .ce:185 .bdl:186 .bdl:187 .mem:187 .bdl:188 .mem:188 .bdl:189 .mem:189 .dl:189 .conf:190 .sres:193 .sres:194 .out:194 .sres:195 .sres:196 .sr:197 .sr:198 .sr:198 .sr:199 .av:199 .sr:200 .bd2:200 .sr:200 .bd2:200 .sr:201 .bd2:201 .sr:202 .sr:203 .sub:203 .sr:204 .sub:204 .on:204 .sr:205 .sub:205 .sres:206 .empty:206 .sres:207 .hint:207 .sres:208 .hint:208 .sres:209 .hint:209 .cat:212 .cc:213 .cc:214 .cv:214 .cc:215 .cv:215 .cc:215 .cv:215 .cc:216 .bd2:216 .cc:216 .cc:217 .cc:218 .sub:218 .cc:219 .sub:219 .on:219 .cc:220 .sub:220 .chips2:221 .chips2:222 .chips2:223 .on:223 .av:226 .av:227 .hasimg:227 .av:228 .hasimg:228 .on:228 .ph:229 .ph:230 .ph:231 .ld:231 .mg:233 .mg:233 .lb:234 .fr:234 .drawer:235 .top:235 .av:235 .hasimg:235 .hero:236 .av:236 .hasimg:236 .hero:237 .bdtag:237 .hero:238 .bdtag:238 .ce:238 .kv:239 .go2:239 .emo:240 .g:240 .ceg:240 .emo:241 .g:241 .ceg:241 .emo:242 .g:242 .ceg:242 .bdb:243 .soon:243 .bdb:243 .soon:243 .pv-em:244 .pv-em:245 .ce:245 .pal:246 .sheet:246 .pal:247 .sheet:247 .rs:247 .sh2:248 .sv:249 .stage:249 .pt:250 .shw:251 .ce:251 .menu:252 .rxr:252 .menu:253 .rxr:253 .pv-em:253 #notes:256 .nb:257 .nb:258 .nr:258 .nb:259 .nav:259 .av:259 .nb:260 .nt:260 .nb:260 .nt:260 .nb:261 .nt:261 .nb:262 .nt:262 .nb:263 .nx:263 .nb:264 .na:264 .nb:265 .na:265 .nb:266 .na:266 .nb:267 .nrp:267 .nb:268 .nrp:268 .nb:269 .rep:269 .nrp:269 .nb:270 .nrp:270 .nb:271 .rep:271 .nrp:271 .nb:272 .nrp:272 .nb:273 .nrp:273 .nb:274 .nrp:274 .ib:274 .nb:275 .nrp:275 .ok:275 .nb:275 .nrp:275 .ok:275 .nb:276 .npb:276 #notes:277 .gav:279 .gav:280 .gav:281 .gav:282 .on:282 .gav:282 .gcnt:283 .gm:284 .gm:284 .gm:285 .chk:285 .gm:286 .chk:286 .gm:287 .on:287 .chk:287"
     },
@@ -430,7 +438,7 @@
       "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 onboard:51 dots:56 hint:57 view:58 fin:71 next:72"
     },
     "feat9.js": {
-      "sha": "4b180fa16e0f231c0a6859723560809902c2990a",
+      "sha": "f9634014c70168a4935bccb2df0b3127fd5882ca",
       "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
       "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 lsText:31 p2pChat:34 iceList:37 pick:38 gathered:40 pack:41 unpack:42 cands:43 tx:45 mkOffer:46 acceptAnswer:47 mkAnswer:48 cancelPending:49 wire:50 rcStart:52 pid:53 gone:60 sendImg:62 setAct:63 onNet:64 pushAct:72 x:84 c:86 p2pSend:91 gsend:93 p2pEdit:94 p2pDel:95 imgJpeg:97 sendPhoto:98 pickFile:100 rmContact:104 mkGroup:105 mem:106 mkAgAct:110 agentAct:111 agPoll:112 setInterval:113 curAct:115 pushAct:116 setInterval:117 openNet:132 closeNet:134 rowsHTML:136 netRender:137 tabs:138 startScan:153 loop:162 stopScan:164 rvNew:166 rvNorm:167 rvPut:168 rvGet:169 rvStop:170 rvWatch:171 doConn:172 doGen:173 exportAcc:174 importAcc:175 wipeAcc:176 netClick:177 setTimeout:196 setInterval:197 setInterval:199 setInterval:200 setTimeout:201"
     },
@@ -528,6 +536,11 @@
       "sha": "273f0242f2bb0274feea396e6805072dfb92666b",
       "summary": "Этап 11: скруглённый, насыщенный интерфейс в духе Telegram. Только переопределения, разметка не менялась. ",
       "symbols": ".scroll:3 .sh:5 .search:6 .search:7 .tabs:8 .tabs:9 .ink:9 .tab:10 .tab:11 .on:11 .list:12 .chat:13 .chat:14 .av:14 .chat:15 .nm:15 .chat:16 .bg:16 .chat:17 .active:17 .av:18 .av:19 .ch:19 .fab:20 .empty:21 .empty:22 .o10invb:23 .wall:25 .hd:26 .hd:27 .who:27 .hd:28 .tt:28 .pinbar:29 .day:30 .col:32 .msg:33 .bub:34 .msg:35 .in:35 .bub:35 .msg:35 .in:35 .first:35 .bub:35 .msg:36 .out:36 .bub:36 .msg:36 .out:36 .first:36 .bub:36 .msg:37 .in:37 .last:37 .bub:37 .msg:37 .out:37 .last:37 .bub:37 .bub:38 .mo:38 .cmp:40 .cmp:41 .box:41 .cmp:42 .cmp:43 .box:43 .ib:43 .menu:45 .menu:46 .menu:46 .it:46 .modal:47 .drawer:48 .info:49 .sres:50 .sr:50 .kbd:51 .hd:52 .col:52 .cmp:52 .chat:52 .av:52"
+    },
+    "feat10r.js": {
+      "sha": "e5fb74136095e6936daaae8369f3bd3a149191ec",
+      "summary": "---------- T15: реальные аудио/видеозвонки по P2P (WebRTC; сигналинг через данные dc: cinv/cacc/cdec/cend/cofr",
+      "symbols": "RT:3 isP2P:4 conn:5 newId:6 sdpOk:7 mediaErr:9 media:10 attachLocal:16 attachRemote:17 ensurePc:19 realCall:31 drawCall:38 tx:39 onInvite:42 drawCall:48 accept:51 attachLocal:56 onAccepted:60 clearInterval:62 flushCand:67 onOffer:68 onAnswer:74 onCand:78 cleanup:96 clearTimeout:98 $$:100 _sc:104"
     }
   },
   "goal": "Орбита — мессенджер с P2P, личными и групповыми чатами.",
