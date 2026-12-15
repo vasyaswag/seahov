@@ -134,7 +134,7 @@ function recEnd(sendIt,silent){
 let H=null;
 $('#main').addEventListener('pointerdown',e=>{
   const b=e.target.closest('#snd');if(!b||e.button||S.rec)return;const i=$('#inp');if(i&&i.value.trim())return;
-  H={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,t:setTimeout(()=>{if(!H)return;H.on=true;recBegin(S.recMode,{hold:true});try{b.setPointerCapture(H.id)}catch(er){}},230)};
+  try{b.setPointerCapture(e.pointerId)}catch(er){}H={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,t:setTimeout(()=>{if(!H)return;H.on=true;recBegin(S.recMode,{hold:true});try{b.setPointerCapture(H.id)}catch(er){}},230)};
 });
 $('#main').addEventListener('pointermove',e=>{
   if(!H||!H.on||!S.rec||S.rec.locked)return;const dx=e.clientX-H.x,dy=e.clientY-H.y;
@@ -149,7 +149,8 @@ const upH=()=>{
   if(h.done||!S.rec||S.rec.locked)return;
   if(Date.now()-S.rec.t0<700){recEnd(false,true);toast('Слишком коротко. Удерживайте кнопку')}else recEnd(true);
 };
-$('#main').addEventListener('pointerup',upH);$('#main').addEventListener('pointercancel',upH);
+$('#main').addEventListener('pointerup',upH);$('#main').addEventListener('pointercancel',()=>{if(H&&H.on&&S.rec&&!S.rec.locked){S.rec.locked=true;const bx=$('.box');bx&&bx.classList.add('lock');const hh=$('.rhint');hh&&(hh.textContent='запись закреплена');const vv=$('.vrec');vv&&vv.classList.add('lock')}else if(H&&!H.on){clearTimeout(H.t);H=null}});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#snd'))e.preventDefault()});
 document.addEventListener('click',e=>{if(supClick&&e.target.closest('#snd')){supClick=false;e.stopImmediatePropagation();e.preventDefault()}},true);
 document.addEventListener('keydown',e=>{if(S.rec&&S.rec.kind==='video'&&(e.key==='c'||e.key==='с'||e.key==='C')&&!e.ctrlKey&&!e.metaKey&&document.activeElement!==$('#inp')){camFlip()}});
 $('#main').addEventListener('click',e=>{
