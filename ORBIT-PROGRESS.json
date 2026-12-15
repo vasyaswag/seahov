@@ -61,21 +61,23 @@
       "id": "T6",
       "title": "Навигация: Back не выкидывает из приложения, явный выход из поиска",
       "files": [
+        "feat.js",
         "app3.js"
       ],
       "accept": "Back из поиска/оверлеев возвращает на главный экран; на главном — подтверждение выхода",
-      "remaining": "Видимая кнопка выхода/очистки поиска; проверка в браузере 390/1440px",
-      "state": "doing",
-      "lastPatch": "T6 блок 1: логика Escape вынесена в backStep() (поиск без требования фокуса, оверлей сети #orbnet, in-chat на мобильных); добавлены history sentinel + popstate: Назад закрывает слои, на главном — тост «Нажмите «Назад» ещё раз», второй Back в течение 2с выходит. Не проверено в браузере."
+      "remaining": "Проверка в браузере 390/1440px (положение кнопки ×)",
+      "state": "review",
+      "lastPatch": "T6 блок 2: при открытом поиске появляется видимая круглая кнопка «×» (aria-label «Закрыть поиск») справа в шапке — вызывает finishSearch; удаляется в closeSearch. Демо-подсказки, каталог каналов и остальное не тронуты. Не проверено в браузере."
     }
   ],
   "errors": {},
-  "note": "T6 блок 1: логика Escape вынесена в backStep() (поиск без требования фокуса, оверлей сети #orbnet, in-chat на мобильных); добавлены history sentinel + popstate: Назад закрывает слои, на главном — тост «Нажмите «Назад» ещё раз», второй Back в течение 2с выходит. Не проверено в браузере.",
-  "next": "T6 блок 2: видимая кнопка выхода/очистки поиска; затем T2/T3 (голосовые, кружки, фото), T5 анимации",
+  "note": "T6 блок 2: при открытом поиске появляется видимая круглая кнопка «×» (aria-label «Закрыть поиск») справа в шапке — вызывает finishSearch; удаляется в closeSearch. Демо-подсказки, каталог каналов и остальное не тронуты. Не проверено в браузере.",
+  "next": "T2/T3: найти запись голосовых/кружков и добавление фото (mic, startRec, input file) и починить",
   "changed": [
-    "app3.js"
+    "feat.js"
   ],
   "receipts": [
+    "8202629640454-52f4968b-3022-467b-9dd3-711f44e213b3",
     "8202629667543-7a42a18c-26e2-4376-9820-586efdd7d00c",
     "8202629701497-9be4b2fa-0c08-46c7-9a91-9841aecf4a40",
     "8202629726416-b1bb0c9f-4f73-46ca-a191-8ede87644a96",
@@ -132,6 +134,10 @@
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
   "map": [
+    {
+      "files": "feat.js",
+      "purpose": "T6 блок 2: при открытом поиске появляется видимая круглая кнопка «×» (aria-label «Закрыть поиск») справа в шапке — вызыв"
+    },
     {
       "files": "app3.js",
       "purpose": "T6 блок 1: логика Escape вынесена в backStep() (поиск без требования фокуса, оверлей сети #orbnet, in-chat на мобильных)"
@@ -192,9 +198,9 @@
       "symbols": ".col:24 .cmp:24 .row:24 .replybar:24 .chbar:24 .toast:25 .day:26 .unrd:26 .chat:29 .chat:30 .chat:31 .ripple:31 .ripple:32 .chat:33 .active:33 .chat:34 .active:34 .chat:35 .active:35 .chat:36 .pv:36 .chat:36 .tm:36 .chat:36 .nm:36 .chat:36 .tick:36 .chat:37 .bg:37 .chat:38 .bg:38 .bump:38 .tab:38 .cnt:38 .bump:38 .chat:39 .ent:39 .av:40 .av:41 .online:41 .on:41 .tab:42 .cnt:42 .app:45 .msg:45 .new:45 .app:45 .post:45 .new:45 .app:46 .msg:46 .new:46 .app:46 .post:46 .new:46 .app:46 .msg:46 .stag:46 .app:47 .msg:47 .in:47 .new:47 .app:47 .msg:47 .in:47 .stag:47 .app:48 .msg:48 .out:48 .new:48 .app:48 .msg:48 .out:48 .stag:48 .app:49 .post:49 .new:49 .app:50 .msg:50 .new:50 .app:50 .post:50 .new:50 .app:50 .msg:50 .stag:50 .app:51 .msg:51 .new:51 .app:51 .msg:51 .stag:51 .app:51 .post:51 .new:51 .app:51 .post:51 .stag:51 .app:52 .msg:52 .stag:52 .app:52 .msg:52 .stag:52 .app:52 .msg:52 .stag:52 .msg:53 .bub:53 .msg:54 .av:54 .msg:55 .last:55 .av:55 .msg:56 .first:56 .sender:56 .noav:57 .msg:57 .av:57 .sender:58 .bub:59 .bub:60 .tx:60 .meta:61 .ph:62 .tk:63 .td:63 .trow:64 .trow:65 .out:65 .tdots:66 .tdots:67 .tdots:68 .tdots:68 .hov:69 .msg:70 .in:70 .hov:70 .msg:71 .out:71 .hov:71 .msg:72 .hov:72 .hov:73 .hov:74 .hov:74 .hov:74 .hov:75 .rx:78 .rx:79 .n:79 .rx:80 .nw:80 .rx:81 .bump:81 .rx:82 .n:82 .roll:82 .rx:83 .pt:84 .vc:87 .vc:88 .pl:88 .vc:89 .pl:89 .vc:90 .pl:90 .ic-pause:90 .vc:91 .on:91 .pl:91 .ic-play:91 .vc:92 .on:92 .pl:92 .ic-pause:92 .vc:93 .on:93 .pl:93 .wf:94 .wf:95 .cur:95 .vi:96 .vs:97 .vs:98 .recbar:101 .box:102 .rec:102 .recbar:102 .recbar:103 .rd:103 .recbar:104 .rtm:104 .recbar:105 .rw:105 .recbar:106 .rw:106 .rcx:107 .rcx:108 .rcx:108 .rcx:108 .poll:111 .po:112 .po:112 .po:113 .tx:113 .fl:114 .fl:114 .fl:115 .fl:115 .rq:116 .rq:116 .rq:116 .lk:117 .lk:117 .lk:117 .lk:117 .bub:118 .code:118 .bub:119 .ph:119 .bub:119 .ph:119 .ph:119 .post:120 .pb:120 .post:120 .pb:120 .replybar:123 .ri:123 .replybar:124 .out:124 .pinbar:125 .out:125 .chbar:126 .chbar:127 .chbar:128 .mi:128 .chbar:128 .flip:128 .mi:128 .et:129 .popup:130 .et:130 .popup:131 .et:131 .on:131 .et:132 .ink2:132 .emo:133 .g:133 .st:133 .emo:133 .g:133 .st:133 .emo:134 .g:134 .popup:135 .attm:135 .popup:136 .ci:136 .popup:136 .ci:136 .menu:137 .menu:138 .rxr:138 .ibody:141 .kv:142 .mg:143 .kv:144 .mem:144 .kv:144 .mem:145 .mem:145 .hero:146 .opt:147 .mem:147 .kv:147 .menu:147 .popup:147 .drawer:147 .pal:147 .it:147 .chip:147 .th:147 .tab:147 .notilt:148 .chat:148 .opt:148 .th:148 .chip:148 .mem:148 .menu:148 .popup:148 .kv:148 .drawer:148 .pal:148 .it:148 .tab:148 .btn:148 .dot:148 .drawer:149 .drawer:150 .top:150 .drawer:150 .top:150 .pal:151 .it:151 .pal:151 .it:151 .toast:152 .th:153 .opt:156 .stack:156 .opt:157 .kbd:157 .opt:158 .rng:159 .seg:160 .seg:161 .seg:162 .on:162 .chips:163 .acc:163 .dot:164 .dot:165 .on:165 .dot:165 .dot:166 .pick:166 .dot:167 .pick:167 .btnrow:168 .para:169 .prof:170 .pi:170 .prof:170 .pi:170 .modal:171 .nav:171 .nobg:174 .wall:174 .noblur:175 .noblur:176 .hd:176 .noblur:176 .pinbar:176 .compact:177 .msg:177 .first:177 .compact:177 .msg:177 .compact:177 .bub:177 .compact:177 .chat:177 .compact:177 .chat:177 .av:177"
     },
     "feat.js": {
-      "sha": "88f70601e5d5e009d74a9c72a86e1b5c93125a23",
+      "sha": "a79bda8599584d34ae1e7ba0689ee43d0b561a24",
       "summary": "---------- Этап 3: Орбитки, Премиум, дни рождения, истории, поиск, каталог ---------- ",
-      "symbols": "norm:7 premStar:9 ptFill:12 shower:13 confetti:21 ceFx:29 ceGrid:34 sheet:44 ensureChat:51 c:52 togglePrem:58 premHTML:63 bdToday:74 bdNext:75 bdDays:76 bdAge:77 yrs:78 dayW:79 bdDate:80 bdISO:81 bdRow:82 WISHES:87 bdBar:88 renderBd:92 ks:94 congrats:102 live:107 openBdays:112 ks:113 stAgo:124 renderStories:125 keys:127 openStory:133 order:136 svShow:150 svNext:165 svPrev:170 svClose:174 svSend:178 addStory:184 chanList:193 syncSubBtns:194 subscribe:195 unsub:199 chanCard:200 openCatalog:202 list:204 sh:205 hlq:214 msgText:215 openSearch:216 closeSearch:220 doSearch:221 finishSearch:222 drawSearch:223 row:225 chRow:226 ppRow:227 top:230 ppl:232 hit:236 chats:237 chs:240 ppl:242 onSres:250"
+      "symbols": "norm:7 premStar:9 ptFill:12 shower:13 confetti:21 ceFx:29 shower:32 ceGrid:34 sheet:44 ensureChat:51 c:52 togglePrem:58 savePrefs:61 premHTML:63 bdToday:74 bdNext:75 bdDays:76 bdAge:77 yrs:78 dayW:79 bdDate:80 bdISO:81 bdRow:82 WISHES:87 bdBar:88 renderBd:92 ks:94 congrats:102 $$:104 openChat:105 live:107 setTimeout:108 setTimeout:109 setTimeout:110 openBdays:112 ks:113 sheet:114 $:118 $:119 setInterval:120 stAgo:124 renderStories:125 keys:127 $:131 openStory:133 order:136 svShow:148 svShow:150 $:153 $:155 $:161 svNext:165 svPrev:170 svClose:174 svSend:178 addMsg:180 toast:181 addStory:184 sheet:186 chanList:193 syncSubBtns:194 subscribe:195 renderList:197 unsub:199 chanCard:200 openCatalog:202 list:204 sh:205 hlq:214 msgText:215 openSearch:216 closeSearch:220 doSearch:221 finishSearch:222 drawSearch:223 row:225 chRow:226 ppRow:227 top:230 ppl:232 hit:236 chats:237 row:239 chs:240 ppl:242 row:247 onSres:250 $:259 $:260"
     },
     "feat10.js": {
       "sha": "d5e04aebfde75bf36e64a7a26ce6cfec2f556f15",
@@ -367,5 +373,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T6"
+  "active": "T2"
 }
