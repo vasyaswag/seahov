@@ -1,10 +1,10 @@
 
 /* ---------- Этап 7: огонёк (серии общения), наряды, задания ---------- */
-P.flameI=P.flameI||'<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 1.8 1.6 2C11 9 11 6 12 3z"/>';
+P.flameI='<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/><path d="M8.5 14.5c1.2 1 2.2 1 3.5 0s2.3-1 3.5 0"/>';
 const dayNo=(d=new Date())=>Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5);
 const FL=Object.assign({sparks:25,own:['party'],eq:{},q:{day:0,c:{},cl:{}}},store.get('flame',{}));
 const saveFl=()=>store.set('flame',FL);
-const TIERS=[[0,'Тлеющий уголёк',['#8b97a5','#cfd6de','#eef1f4']],[1,'Искра',['#ff9a3c','#ffd166','#fff3c4']],[3,'Огонёк',['#ff7a1a','#ffb02e','#ffe58a']],[7,'Пламя',['#ff4d2e','#ff8a1f','#ffd25a']],[14,'Жар',['#ff3d6e','#ff7a2f','#ffe27a']],[30,'Синий огонь',['#2f6bff','#35c8ff','#d9f6ff']],[100,'Космос',['#9b3bff','#ff4fd8','#ffe0ff']]];
+const TIERS=[[0,'Капля',['#7f95ab','#b9c9d8','#e6eef5']],[1,'Струйка',['#1c9be6','#5cc8ff','#d6f3ff']],[3,'Ручеёк',['#1a74e0','#2fc9ea','#d2fbff']],[7,'Поток',['#2a55e6','#2fb0ff','#dff3ff']],[14,'Река',['#0f8fb8','#36d6d0','#e0fffb']],[30,'Водопад',['#0ea5a0','#5eead4','#f0fffc']],[100,'Океан',['#7c3aed','#22d3ee','#fdf4ff']]];
 const tierOf=n=>{let t=0;TIERS.forEach((x,i)=>{if(n>=x[0])t=i});return t};
 const OUT={
  party:{n:'Колпак',slot:'head',how:'free',svg:'<path d="M60 -6 L44 30 L76 30Z" fill="#ff5ca8"/><path d="M52 14 L68 14 M48 24 L72 24" stroke="#fff" stroke-width="3"/><circle cx="60" cy="-7" r="5" fill="#ffe14d"/>'},
@@ -22,13 +22,25 @@ const OUT={
 };
 const HOW=o=>{const h=o.how;return h==='free'?'Подарок':h==='q'?'Награда за задания':h[0]==='s'?'Серия '+h.slice(1)+' дн.':'✨ '+h.slice(1)}
 function flameSVG(n,eq,size,mood,only){
-  const t=tierOf(n),cl=TIERS[t][2],sc=[.78,.84,.92,1,1.04,1.08,1.12][t],id='fg'+Math.random().toString(36).slice(2,7);
-  const worry=mood==='risk',body=`M60 ${14/sc} C64 ${40/sc} 98 54 98 90 C98 118 82 136 60 136 C38 136 22 118 22 90 C22 68 36 60 42 40 C48 50 54 44 60 ${14/sc}Z`;
+  const t=tierOf(n),cl=TIERS[t][2],sc=[.78,.84,.92,1,1.04,1.08,1.12][t],id='fg'+Math.random().toString(36).slice(2,7),worry=mood==='risk',T=14/sc,rich=size>=40&&!only,still=S.anim===false?' still':'';
+  const body=`M60 ${T} C62 40 98 58 98 92 C98 118 82 136 60 136 C38 136 22 118 22 92 C22 58 58 40 60 ${T}Z`;
   const outfit=only?[only]:['head','face','neck'].map(s=>eq&&eq[s]).filter(Boolean);
-  return`<svg class="flame t${t}${worry?' risk':''}" viewBox="-6 -22 132 180" width="${size}" height="${size*1.36}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${cl[0]}"/><stop offset=".6" stop-color="${cl[1]}"/><stop offset="1" stop-color="${cl[2]}"/></linearGradient><radialGradient id="${id}i" cx=".5" cy=".7"><stop offset="0" stop-color="${cl[2]}"/><stop offset="1" stop-color="${cl[1]}" stop-opacity=".0"/></radialGradient></defs>
-  <g class="fb" style="transform-origin:60px 136px"><path d="${body}" fill="url(#${id})"/><path d="M60 62 C74 78 84 90 84 106 C84 122 72 130 60 130 C48 130 36 122 36 106 C36 90 50 80 60 62Z" fill="url(#${id}i)" opacity=".85"/></g>
-  ${only?'':`<g class="ff"><g class="eyes"><ellipse cx="48" cy="92" rx="5.5" ry="${worry?6.5:7}" fill="#1b1b2b"/><ellipse cx="72" cy="92" rx="5.5" ry="${worry?6.5:7}" fill="#1b1b2b"/><circle cx="49.8" cy="89.5" r="2" fill="#fff"/><circle cx="73.8" cy="89.5" r="2" fill="#fff"/></g>${worry?'<path d="M40 80l12 3M80 80l-12 3" stroke="#1b1b2b" stroke-width="2.6" stroke-linecap="round"/><path d="M52 112c4-4 12-4 16 0" stroke="#1b1b2b" stroke-width="3" fill="none" stroke-linecap="round"/>':'<path d="M51 105c4 7 14 7 18 0" stroke="#1b1b2b" stroke-width="3" fill="none" stroke-linecap="round"/>'}<circle cx="40" cy="103" r="5" fill="#ff6b81" opacity=".45"/><circle cx="80" cy="103" r="5" fill="#ff6b81" opacity=".45"/></g>`}
-  ${outfit.map(k=>OUT[k]?`<g class="fo">${OUT[k].svg}</g>`:'').join('')}</svg>`;
+  const W1='M-60 104q15-9 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0V160H-60Z',W2='M-60 116q15 8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0V160H-60Z';
+  const nb=rich?Math.min(3+t,9):(size>=18&&t>0?1:0);let bb='';
+  for(let i=0;i<nb;i++)bb+=`<circle class='bb' cx='${32+(i*37%58)}' cy='128' r='${(1.6+(i%3)*.9).toFixed(1)}' style='animation-delay:${(i*.53).toFixed(2)}s;animation-duration:${(2.4+(i%4)*.5).toFixed(1)}s'/>`;
+  const st=`<path class='st' d='M46 56C40 76 58 86 50 120'/><path class='st s2' d='M72 62C78 82 64 94 72 124'/>`+(t>=3?`<path class='st s3' d='M58 44C54 62 66 76 60 108'/>`:'');
+  let fx='';
+  if(rich){
+    if(t>=1)fx+=`<ellipse class='rp' cx='60' cy='143' rx='26' ry='5'/><ellipse class='rp r2' cx='60' cy='143' rx='26' ry='5'/>`;
+    if(t>=3)fx+=[[12,30,0],[110,46,.6],[104,128,1.1],[8,108,1.5]].map(([x,y,d])=>`<g transform='translate(${x} ${y})'><path class='sp' style='animation-delay:${d}s' d='M0-7L1.8-1.8 7 0 1.8 1.8 0 7-1.8 1.8-7 0-1.8-1.8Z' fill='${cl[2]}'/></g>`).join('');
+    if(t>=4)fx+=`<g class='orb'>`+[[60,26],[122,90],[60,154],[-2,90]].slice(0,t>=5?4:2).map(([x,y],i)=>`<circle cx='${x}' cy='${y}' r='${(3.4-i*.2).toFixed(1)}' fill='${cl[2]}' opacity='.9'/>`).join('')+`</g>`;
+    if(t>=5)fx+=`<ellipse class='aur' cx='60' cy='88' rx='64' ry='78' fill='none' stroke='url(#${id}r)' stroke-width='2.4'/>`;
+    if(t>=6)fx+=[[20,8],[100,14],[116,70],[4,64],[30,150],[96,148]].map(([x,y],i)=>`<circle class='tw' style='animation-delay:${(i*.4).toFixed(1)}s' cx='${x}' cy='${y}' r='1.8' fill='#fff'/>`).join('');
+  }
+  const face=only?'':`<g class='ff'><g class='eyes'><ellipse cx='48' cy='92' rx='5.5' ry='${worry?6.5:7}' fill='#1b1b2b'/><ellipse cx='72' cy='92' rx='5.5' ry='${worry?6.5:7}' fill='#1b1b2b'/><circle cx='49.8' cy='89.5' r='2' fill='#fff'/><circle cx='73.8' cy='89.5' r='2' fill='#fff'/></g>${worry?`<path d='M40 80l12 3M80 80l-12 3' stroke='#1b1b2b' stroke-width='2.6' stroke-linecap='round'/><path d='M52 112c4-4 12-4 16 0' stroke='#1b1b2b' stroke-width='3' fill='none' stroke-linecap='round'/>`:`<path d='M51 105c4 7 14 7 18 0' stroke='#1b1b2b' stroke-width='3' fill='none' stroke-linecap='round'/>`}<circle cx='40' cy='103' r='5' fill='#ff6b81' opacity='.45'/><circle cx='80' cy='103' r='5' fill='#ff6b81' opacity='.45'/></g>`;
+  return`<svg class='flame t${t}${worry?' risk':''}${still}' viewBox='-6 -22 132 180' width='${size}' height='${size*1.36}' aria-hidden='true'><defs><linearGradient id='${id}' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='${cl[0]}'/><stop offset='.6' stop-color='${cl[1]}'/><stop offset='1' stop-color='${cl[2]}'/></linearGradient><radialGradient id='${id}i' cx='.5' cy='.7'><stop offset='0' stop-color='${cl[2]}'/><stop offset='1' stop-color='${cl[1]}' stop-opacity='0'/></radialGradient><linearGradient id='${id}r' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#34d399'/><stop offset='.35' stop-color='#38bdf8'/><stop offset='.7' stop-color='#a78bfa'/><stop offset='1' stop-color='#f472b6'/></linearGradient><clipPath id='${id}c'><path d='${body}'/></clipPath></defs>
+  <g class='fb' style='transform-origin:60px 136px'><path d='${body}' fill='url(#${id})'/><path d='M60 62C74 78 84 90 84 106C84 122 72 130 60 130C48 130 36 122 36 106C36 90 50 80 60 62Z' fill='url(#${id}i)' opacity='.7'/><g clip-path='url(#${id}c)'><path class='w w2' d='${W2}' fill='rgba(0,50,140,.22)'/><path class='w w1' d='${W1}' fill='rgba(255,255,255,.30)'/>${st}${bb}</g><path d='M38 70C33 82 33 94 38 104' fill='none' stroke='#fff' stroke-width='4' stroke-linecap='round' opacity='.55'/></g>
+  ${fx}${face}${outfit.map(k=>OUT[k]?`<g class='fo'>${OUT[k].svg}</g>`:'').join('')}</svg>`;
 }
 /* --- серии --- */
 const effN=c=>{const s=c.sk;if(!s)return 0;return s.last>=dayNo()-1?s.n:0};
