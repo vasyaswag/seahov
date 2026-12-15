@@ -74,8 +74,8 @@ function setSkin(id,ev){
   Snd.play('theme');
   if(document.startViewTransition&&S.anim&&!reduce){
     const x=ev&&ev.clientX!=null?ev.clientX:innerWidth/2,y=ev&&ev.clientY!=null?ev.clientY:innerHeight/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-    try{if(window.__vt){try{window.__vt.skipTransition()}catch(e){}}const t=window.__vt=document.startViewTransition(go);t.finished.finally(()=>{if(window.__vt===t)window.__vt=null});t.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:D(520),easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}catch(e){go()}
-  }else go();
+    try{document.documentElement.classList.add('vtrun');if(window.__vt){try{window.__vt.skipTransition()}catch(e){}}const t=window.__vt=document.startViewTransition(go);t.finished.finally(()=>{if(window.__vt===t){window.__vt=null;document.documentElement.classList.remove('vtrun')}});t.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:D(520),easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}catch(e){go();document.documentElement.classList.remove('vtrun')}
+  }else{const hc=document.documentElement.classList;hc.add('vtrun');go();requestAnimationFrame(()=>requestAnimationFrame(()=>hc.remove('vtrun')))}
 }
 const svgURI=b=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'>${b}</svg>`)}")`;
 const WALLS={
@@ -785,6 +785,7 @@ try{history.replaceState({orb:0},'');history.pushState({orb:1},'')}catch(e){}
 addEventListener('popstate',()=>{if(backStep()){try{history.pushState({orb:1},'')}catch(e){}return}
   if(Date.now()-exitArm<2000){history.back();return}
   exitArm=Date.now();toast('Нажмите «Назад» ещё раз для выхода');try{history.pushState({orb:1},'')}catch(e){}});
+addEventListener('keydown',e=>{if(e.key==='Tab')document.body.classList.add('kbd')},true);addEventListener('pointerdown',()=>document.body.classList.remove('kbd'),true);
 function moveChat(d){const l=sorted().filter(c=>match(c,S.filter)),i=l.findIndex(c=>c.id===S.active),n=l[(i+d+l.length)%l.length];if(n)openChat(n.id,{noFocus:1})}
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('.pal')){closeLayer($('.pal'));closeLayer($('.scrim.pl'))}else openPalette();return}

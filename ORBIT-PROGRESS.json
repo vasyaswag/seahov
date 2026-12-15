@@ -72,14 +72,15 @@
     },
     {
       "id": "T7",
-      "title": "Смена темы/ночного режима лагает; синий квадрат фокуса на кнопках после нажатия",
+      "title": "Смена темы/ночного режима лагает; синий квадрат фокуса",
       "files": [
-        "app3.js",
-        "style.css"
+        "style.css",
+        "app3.js"
       ],
       "accept": "Смена темы без лагов, остальные анимации не тронуты; нет синей рамки после клика/тапа",
-      "remaining": "Заменить тяжёлый view-transition, убрать рамку фокуса для мыши/тача",
-      "state": "doing"
+      "remaining": "Замер в браузере; проверить, что ночной режим идёт через setSkin",
+      "state": "review",
+      "lastPatch": "T7: (1) рамка focus-visible теперь только в режиме клавиатуры (класс kbd на body включается по Tab, снимается по pointerdown) + прозрачный tap-highlight — синий квадрат после клика исчезает; (2) на время смены темы html получает .vtrun: transition:none, пауза анимаций и backdrop-filter:none у всех элементов — без каскада из сотен переходов и пересчёта размытий; сам эффект круга сохранён. Не измерено в браузере."
     },
     {
       "id": "T8",
@@ -184,10 +185,14 @@
     }
   ],
   "errors": {},
-  "note": "Новые требования записаны в задачи T7–T17. Анимации в целом оставить как есть (пользователю нравятся), чинить только лаг при смене темы/ночного режима.",
-  "next": "T7: лаг смены темы и синий квадрат фокуса на кнопках",
-  "changed": [],
+  "note": "T7: (1) рамка focus-visible теперь только в режиме клавиатуры (класс kbd на body включается по Tab, снимается по pointerdown) + прозрачный tap-highlight — синий квадрат после клика исчезает; (2) на время смены темы html получает .vtrun: transition:none, пауза анимаций и backdrop-filter:none у всех элементов — без каскада из сотен переходов и пересчёта размытий; сам эффект круга сохранён. Не измерено в браузере.",
+  "next": "T13: кнопка закрытия поиска против кнопки темы (feat.js)",
+  "changed": [
+    "style.css",
+    "app3.js"
+  ],
   "receipts": [
+    "8202628232621-87037230-3806-40a8-8e2d-488190f25c03",
     "8202628263991-305e532a-cd1c-440d-822c-6d34709340f0",
     "8202629340150-272c84bc-108c-4abe-8e0a-4ddddafa077c",
     "8202629388018-aeb9fac7-e32e-4e11-9949-1018c7542872",
@@ -252,6 +257,10 @@
   ],
   "map": [
     {
+      "files": "style.css app3.js",
+      "purpose": "T7: (1) рамка focus-visible теперь только в режиме клавиатуры (класс kbd на body включается по Tab, снимается по pointer"
+    },
+    {
       "files": "feat9.js",
       "purpose": "T1 блок 3: автопереподключение — gone() запускает rcStart(k) для контактов с проверенным ключом (vk): сторона с меньшим "
     },
@@ -266,10 +275,6 @@
     {
       "files": "app3.js",
       "purpose": "T5: setSkin — предыдущий view-transition прерывается (skipTransition) при быстрых кликах по темам, длительность раскрыти"
-    },
-    {
-      "files": "feat10m.js feat5.js feat9.js",
-      "purpose": "T2/T3: feat10m — добавлен тип 'vid' (кружки): отправка blob через blob-URL, приём → ex.vid, лимит чанков 2500; голос уже"
     }
   ],
   "decisions": [
@@ -280,9 +285,9 @@
   "style": "Сохранять существующие 15 тем, CSS-переменные, кнопки, переходы и раскладку. База style.css, дополнения extra.css и emoji.css, финальные скругления и акценты ui11.css. Использовать текущие компоненты app3.js. Проверять 390 и 1440 px. Не редактировать index.html вручную.",
   "index": {
     "app3.js": {
-      "sha": "f9c1563e70a362eb8134cc9cc34c6c79b462516f",
+      "sha": "c974c40d507b094d60da0f63292fde130c3a9fd0",
       "summary": "app3.js",
-      "symbols": "$:2 esc:3 rnd:5 I:31 SK:34 SK:37 SK:38 SK:39 SK:40 SK:41 SK:42 SK:43 SK:44 SK:45 SK:46 SK:47 SK:48 SK:49 SK:50 savePrefs:60 D:61 isDarkNow:62 applySkin:63 sk:64 setSkin:71 sk0:72 go:73 svgURI:80 applyLook:91 applyLookNow:92 Snd:106 ensure:108 play:117 hash:133 isBig:135 chatById:146 nameOfChat:147 first:148 nameOf:149 initials:150 avImg:151 avKey:152 meAv:153 av:154 avP:163 phIn:164 emH:165 rich:166 pad:167 fmtT:168 sameDay:169 fmtList:171 dayLabel:173 short:175 spaced:176 previewOf:177 ceU:187 last:189 toast:190 setTimeout:192 ripple:193 burst:195 syncFilters:208 match:209 sorted:210 buildTabs:211 updateTabs:212 moveInk:215 moveInk:217 slotNm:219 slotTm:220 slotR2:221 mkChat:230 patchChat:233 renderList:240 items:242 keep:244 patchChat:249 need:251 updateTabs:254 hl:259 codeHTML:260 wave:261 mmss:262 pollHTML:263 rxBtn:265 rxHTML:266 tickH:267 msgHTML:268 postHTML:293 flags:300 near:301 updFlags:303 buildMsgs:304 status:315 on:323 setStat:325 renderHead:328 renderPin:333 composer:342 openChat:349 closeCS:353 order:355 renderHead:362 renderList:371 setTimeout:372 onScroll:374 atBottom:375 scrollBottom:376 fit:377 syncSnd:378 showTyping:381 hideTyping:387 typing:388 renderList:390 addMsg:394 hideTyping:398 updFlags:400 setTimeout:412 renderList:413 updTick:415 send:416 setTimeout:425 respond:426 pickReply:428 botReply:440 respond:458 setTimeout:463 setTimeout:464 react:467 updatePoll:480 p:481 $$:482 countTo:485 renderReply:486 setReply:488 clearReply:489 goTo:490 delMsg:491 el:493 updFlags:495 togglePlay:502 c:503 stopPlay:505 upd:507 stopPlay:510 startRec:512 endRec:513 closeMenus:516 showMenu:517 closeMenus:518 msgMenu:526 it:528 showMenu:534 copy:536 fallbackCopy:537 mediaOf:540 renderInfo:541 row:544 $:554 renderItab:556 renderItab:558 toggleInfo:567 scrim:570 closeLayer:571 openDrawer:572 close:577 close:583 FMT:585 tgl:586 rg:587 seg:588 settingsPage:589 openSettings:615 $$:616 draw:621 draw:622 after:623 closeSettings:649 openPalette:650 close:654 draw:655 sorted:658 acts:659 $:664 run:665 draw:671 lightbox:673 $:683 $:684 $:685 showMenu:686 $:687 $:688 $:689 pickPop:690 $:691 $:727 $:728 $:730 $:731 $:732 send:745 doSend:747 send:756 $:758 removeChat:768 backStep:769 t:774 addEventListener:785 moveChat:788 addEventListener:794 livePost:815 setTimeout:817 ambient:818 setTimeout:821 setTimeout:822 setTimeout:823 $$:827 buildTabs:828 setTimeout:829 requestAnimationFrame:831"
+      "symbols": "$:2 esc:3 rnd:5 I:31 SK:34 SK:37 SK:38 SK:39 SK:40 SK:41 SK:42 SK:43 SK:44 SK:45 SK:46 SK:47 SK:48 SK:49 SK:50 savePrefs:60 D:61 isDarkNow:62 applySkin:63 sk:64 setSkin:71 sk0:72 go:73 svgURI:80 applyLook:91 applyLookNow:92 Snd:106 ensure:108 play:117 hash:133 isBig:135 chatById:146 nameOfChat:147 first:148 nameOf:149 initials:150 avImg:151 avKey:152 meAv:153 av:154 avP:163 phIn:164 emH:165 rich:166 pad:167 fmtT:168 sameDay:169 fmtList:171 dayLabel:173 short:175 spaced:176 previewOf:177 ceU:187 last:189 toast:190 setTimeout:192 ripple:193 burst:195 syncFilters:208 match:209 sorted:210 buildTabs:211 updateTabs:212 moveInk:215 moveInk:217 slotNm:219 slotTm:220 slotR2:221 mkChat:230 patchChat:233 renderList:240 items:242 keep:244 patchChat:249 need:251 updateTabs:254 hl:259 codeHTML:260 wave:261 mmss:262 pollHTML:263 rxBtn:265 rxHTML:266 tickH:267 msgHTML:268 postHTML:293 flags:300 near:301 updFlags:303 buildMsgs:304 status:315 on:323 setStat:325 renderHead:328 renderPin:333 composer:342 openChat:349 closeCS:353 order:355 renderHead:362 renderList:371 setTimeout:372 onScroll:374 atBottom:375 scrollBottom:376 fit:377 syncSnd:378 showTyping:381 hideTyping:387 typing:388 renderList:390 addMsg:394 hideTyping:398 updFlags:400 setTimeout:412 renderList:413 updTick:415 send:416 setTimeout:425 respond:426 pickReply:428 botReply:440 respond:458 setTimeout:463 setTimeout:464 react:467 updatePoll:480 p:481 $$:482 countTo:485 renderReply:486 setReply:488 clearReply:489 goTo:490 delMsg:491 el:493 updFlags:495 togglePlay:502 c:503 stopPlay:505 upd:507 stopPlay:510 startRec:512 endRec:513 closeMenus:516 showMenu:517 closeMenus:518 msgMenu:526 it:528 showMenu:534 copy:536 fallbackCopy:537 mediaOf:540 renderInfo:541 row:544 $:554 renderItab:556 renderItab:558 toggleInfo:567 scrim:570 closeLayer:571 openDrawer:572 close:577 close:583 FMT:585 tgl:586 rg:587 seg:588 settingsPage:589 openSettings:615 $$:616 draw:621 draw:622 after:623 closeSettings:649 openPalette:650 close:654 draw:655 sorted:658 acts:659 $:664 run:665 draw:671 lightbox:673 $:683 $:684 $:685 showMenu:686 $:687 $:688 $:689 pickPop:690 $:691 $:727 $:728 $:730 $:731 $:732 send:745 doSend:747 send:756 $:758 removeChat:768 backStep:769 t:774 addEventListener:785 addEventListener:788 moveChat:789 addEventListener:795 livePost:816 setTimeout:818 ambient:819 setTimeout:822 setTimeout:823 setTimeout:824 $$:828 buildTabs:829 setTimeout:830 requestAnimationFrame:832"
     },
     "build.py": {
       "sha": "baeae972615081b15b6f702b9b73baa363e03db4",
@@ -450,9 +455,9 @@
       "symbols": "ok:8"
     },
     "style.css": {
-      "sha": "72f50e3885616d8cbf3f32d884003cf4923a8191",
+      "sha": "eca68e7602cd142152f8b5ad9f2371058628544e",
       "summary": "Layout concept: three-column messenger. Chat list | conversation | contextual info panel; on phones it becomes",
-      "symbols": ".i:31 .noanim:34 .noanim:34 .noanim:34 .sel:36 .scroll:37 .scroll:38 .scroll:38 .app:40 .ib:43 .ib:44 .ib:45 .av:48 .av:49 .ch:49 .av:50 .i:50 .av:51 .on:51 .av:52 .online:52 .on:52 .side:55 .sh:56 .search:57 .search:58 .search:59 .search:60 .i:60 .kbd:61 .tabs:62 .tabs:63 .tab:64 .tab:65 .tab:66 .on:66 .tab:67 .tab:68 .on:68 .tabs:69 .ink:69 .list:70 .chat:71 .chat:72 .chat:73 .active:73 .chat:74 .bd:74 .chat:75 .r1:75 .chat:75 .r2:75 .chat:76 .nm:76 .chat:77 .nm:77 .chat:78 .tm:78 .chat:79 .pv:79 .chat:80 .pv:80 .chat:81 .pv:81 .ty:81 .chat:82 .bg:82 .chat:83 .bg:83 .mu:83 .chat:84 .pin:84 .chat:85 .active:85 .tm:85 .chat:85 .active:85 .pv:85 .chat:85 .active:85 .pv:85 .chat:85 .active:85 .nm:85 .chat:85 .active:85 .pin:85 .chat:85 .active:85 .tick:85 .chat:86 .active:86 .pv:86 .ty:86 .chat:87 .active:87 .bg:87 .chat:87 .active:87 .bg:87 .mu:87 .chat:88 .active:88 .av:88 .on:88 .tick:89 .ripple:90 .empty:92 .empty:93 .dots:94 .dots:95 .dots:96 .dots:96 .fab:99 .fab:100 .fab:100 .main:103 .wall:104 .wall:105 .wall:106 .hd:108 .hd:109 .back:109 .hd:110 .who:110 .hd:111 .who:111 .hd:112 .tt:112 .hd:113 .tt:113 .hd:114 .tt:114 .hd:115 .tt:115 .on:115 .pinbar:116 .pinbar:117 .pinbar:118 .pinbar:118 .pinbar:119 .pane:121 .pane:122 .swap:122 .msgs:124 .msgs:125 .smooth:125 .col:126 .day:127 .msg:128 .msg:129 .first:129 .msg:130 .out:130 .msg:131 .sp:131 .msg:132 .av:132 .bub:133 .msg:134 .in:134 .bub:134 .msg:134 .in:134 .first:134 .bub:134 .msg:134 .in:134 .last:134 .bub:134 .msg:135 .out:135 .bub:135 .msg:135 .out:135 .first:135 .bub:135 .msg:135 .out:135 .last:135 .bub:135 .msg:136 .last:136 .bub:136 .msg:137 .in:137 .last:137 .bub:137 .msg:138 .out:138 .last:138 .bub:138 .msg:139 .hl:139 .bub:139 .msg:141 .new:141 .msg:142 .out:142 .new:142 .msg:142 .in:142 .new:142 .msg:144 .stag:144 .sender:145 .meta:146 .msg:147 .out:147 .meta:147 .meta:148 .meta:149 .ed:149 .fwd:150 .msg:150 .out:150 .fwd:150 .fwd:151 .rq:152 .rq:153 .msg:154 .out:154 .rq:154 .msg:154 .out:154 .rq:154 .rq:155 .msg:155 .out:155 .rq:155 .rq:156 .ph:157 .ph:158 .ph:159 .big:160 .msg:161 .bigm:161 .bub:161 .msg:161 .bigm:161 .bub:161 .msg:161 .bigm:161 .meta:161 .vc:163 .vc:164 .pl:164 .msg:165 .out:165 .vc:165 .pl:165 .vc:166 .pl:166 .vc:167 .pl:167 .wf:168 .wf:169 .wf:170 .p:170 .vc:171 .fl:172 .fl:173 .ic:173 .fl:174 .ic:174 .msg:175 .out:175 .fl:175 .ic:175 .fl:176 .fl:176 .code:177 .code:178 .code:179 .code:180 .code:181 .k:181 #ff7b9c:181 .code:181 .s:181 .code:181 .c:181 .code:181 .f:181 .lk:182 .lk:183 .msg:183 .out:183 .lk:183 .lk:184 .msg:184 .out:184 .lk:184 .lk:185 .lk:185 .poll:186 .poll:187 .poll:187 .po:188 .po:189 .rd:189 .po:190 .sel:190 .rd:190 .msg:191 .out:191 .po:191 .sel:191 .rd:191 .po:192 .rd:192 .po:192 .sel:192 .rd:192 .po:193 .pc:193 .po:194 .tx:194 .po:195 .br:195 .po:196 .br:196 .msg:197 .out:197 .po:197 .br:197 #fff:197 .po:197 .br:197 .rx:198 .rx:199 .rx:200 .me:200 .msg:201 .out:201 .rx:201 #fff:201 .msg:201 .out:201 .rx:201 .me:201 .rx:202 .msg:203 .pending:203 .bub:203 .post:206 .post:207 .new:207 .post:208 .stag:208 .post:209 .ph:209 .post:209 .ph:209 .post:210 .pb:210 .post:211 .pb:211 .post:212 .pb:212 .post:213 .pf:213 .post:214 .pf:214 .sp:214 .post:214 .pf:214 .post:215 .pf:215 .post:216 .rx:216 .post:217 .rx:217 .post:218 .ph:218 .post:219 .code:219 .post:220 .lk:220 .cmp:223 .cmp:224 .row:224 .cmp:225 .box:225 .cmp:226 .cmp:227 .cmp:228 .box:228 .ib:228 .snd:229 .snd:230 .snd:231 .snd:232 .mic:232 .snd:232 .go:232 .snd:233 .has:233 .mic:233 .snd:233 .has:233 .go:233 .replybar:234 .replybar:235 .replybar:236 .replybar:236 .replybar:237 .chbar:239 .chbar:240 .popup:241 .popup:243 .popup:244 .popup:245 .ci:245 .popup:246 .ci:246 .emo:247 .emo:248 .g:248 .emo:249 .g:249 .emo:250 .g:250 .toBot:251 .toBot:252 .show:252 .toBot:252 .toBot:253 .info:256 .app:257 .info-open:257 .info:257 .info:258 .ih:258 .info:259 .ib0:259 .hero:260 .hero:261 .av:261 .hero:262 .hero:263 .hero:263 .on:263 .kv:264 .kv:265 .kv:266 .kv:267 .kv:267 .kv:267 .sep:268 .itabs:269 .itabs:270 .itabs:271 .on:271 .itabs:272 .itabs:273 .on:273 .mg:274 .mg:275 .mg:276 .mg:276 .mem:278 .mem:279 .mem:279 .av:279 .mem:279 .mem:279 .mem:280 .scrim:283 .scrim:2"
+      "symbols": ".i:31 .kbd:34 .th:35 .chip:35 .opt:35 .vtrun:36 .vtrun:36 .vtrun:36 .noanim:37 .noanim:37 .noanim:37 .sel:39 .scroll:40 .scroll:41 .scroll:41 .app:43 .ib:46 .ib:47 .ib:48 .av:51 .av:52 .ch:52 .av:53 .i:53 .av:54 .on:54 .av:55 .online:55 .on:55 .side:58 .sh:59 .search:60 .search:61 .search:62 .search:63 .i:63 .kbd:64 .tabs:65 .tabs:66 .tab:67 .tab:68 .tab:69 .on:69 .tab:70 .tab:71 .on:71 .tabs:72 .ink:72 .list:73 .chat:74 .chat:75 .chat:76 .active:76 .chat:77 .bd:77 .chat:78 .r1:78 .chat:78 .r2:78 .chat:79 .nm:79 .chat:80 .nm:80 .chat:81 .tm:81 .chat:82 .pv:82 .chat:83 .pv:83 .chat:84 .pv:84 .ty:84 .chat:85 .bg:85 .chat:86 .bg:86 .mu:86 .chat:87 .pin:87 .chat:88 .active:88 .tm:88 .chat:88 .active:88 .pv:88 .chat:88 .active:88 .pv:88 .chat:88 .active:88 .nm:88 .chat:88 .active:88 .pin:88 .chat:88 .active:88 .tick:88 .chat:89 .active:89 .pv:89 .ty:89 .chat:90 .active:90 .bg:90 .chat:90 .active:90 .bg:90 .mu:90 .chat:91 .active:91 .av:91 .on:91 .tick:92 .ripple:93 .empty:95 .empty:96 .dots:97 .dots:98 .dots:99 .dots:99 .fab:102 .fab:103 .fab:103 .main:106 .wall:107 .wall:108 .wall:109 .hd:111 .hd:112 .back:112 .hd:113 .who:113 .hd:114 .who:114 .hd:115 .tt:115 .hd:116 .tt:116 .hd:117 .tt:117 .hd:118 .tt:118 .on:118 .pinbar:119 .pinbar:120 .pinbar:121 .pinbar:121 .pinbar:122 .pane:124 .pane:125 .swap:125 .msgs:127 .msgs:128 .smooth:128 .col:129 .day:130 .msg:131 .msg:132 .first:132 .msg:133 .out:133 .msg:134 .sp:134 .msg:135 .av:135 .bub:136 .msg:137 .in:137 .bub:137 .msg:137 .in:137 .first:137 .bub:137 .msg:137 .in:137 .last:137 .bub:137 .msg:138 .out:138 .bub:138 .msg:138 .out:138 .first:138 .bub:138 .msg:138 .out:138 .last:138 .bub:138 .msg:139 .last:139 .bub:139 .msg:140 .in:140 .last:140 .bub:140 .msg:141 .out:141 .last:141 .bub:141 .msg:142 .hl:142 .bub:142 .msg:144 .new:144 .msg:145 .out:145 .new:145 .msg:145 .in:145 .new:145 .msg:147 .stag:147 .sender:148 .meta:149 .msg:150 .out:150 .meta:150 .meta:151 .meta:152 .ed:152 .fwd:153 .msg:153 .out:153 .fwd:153 .fwd:154 .rq:155 .rq:156 .msg:157 .out:157 .rq:157 .msg:157 .out:157 .rq:157 .rq:158 .msg:158 .out:158 .rq:158 .rq:159 .ph:160 .ph:161 .ph:162 .big:163 .msg:164 .bigm:164 .bub:164 .msg:164 .bigm:164 .bub:164 .msg:164 .bigm:164 .meta:164 .vc:166 .vc:167 .pl:167 .msg:168 .out:168 .vc:168 .pl:168 .vc:169 .pl:169 .vc:170 .pl:170 .wf:171 .wf:172 .wf:173 .p:173 .vc:174 .fl:175 .fl:176 .ic:176 .fl:177 .ic:177 .msg:178 .out:178 .fl:178 .ic:178 .fl:179 .fl:179 .code:180 .code:181 .code:182 .code:183 .code:184 .k:184 #ff7b9c:184 .code:184 .s:184 .code:184 .c:184 .code:184 .f:184 .lk:185 .lk:186 .msg:186 .out:186 .lk:186 .lk:187 .msg:187 .out:187 .lk:187 .lk:188 .lk:188 .poll:189 .poll:190 .poll:190 .po:191 .po:192 .rd:192 .po:193 .sel:193 .rd:193 .msg:194 .out:194 .po:194 .sel:194 .rd:194 .po:195 .rd:195 .po:195 .sel:195 .rd:195 .po:196 .pc:196 .po:197 .tx:197 .po:198 .br:198 .po:199 .br:199 .msg:200 .out:200 .po:200 .br:200 #fff:200 .po:200 .br:200 .rx:201 .rx:202 .rx:203 .me:203 .msg:204 .out:204 .rx:204 #fff:204 .msg:204 .out:204 .rx:204 .me:204 .rx:205 .msg:206 .pending:206 .bub:206 .post:209 .post:210 .new:210 .post:211 .stag:211 .post:212 .ph:212 .post:212 .ph:212 .post:213 .pb:213 .post:214 .pb:214 .post:215 .pb:215 .post:216 .pf:216 .post:217 .pf:217 .sp:217 .post:217 .pf:217 .post:218 .pf:218 .post:219 .rx:219 .post:220 .rx:220 .post:221 .ph:221 .post:222 .code:222 .post:223 .lk:223 .cmp:226 .cmp:227 .row:227 .cmp:228 .box:228 .cmp:229 .cmp:230 .cmp:231 .box:231 .ib:231 .snd:232 .snd:233 .snd:234 .snd:235 .mic:235 .snd:235 .go:235 .snd:236 .has:236 .mic:236 .snd:236 .has:236 .go:236 .replybar:237 .replybar:238 .replybar:239 .replybar:239 .replybar:240 .chbar:242 .chbar:243 .popup:244 .popup:246 .popup:247 .popup:248 .ci:248 .popup:249 .ci:249 .emo:250 .emo:251 .g:251 .emo:252 .g:252 .emo:253 .g:253 .toBot:254 .toBot:255 .show:255 .toBot:255 .toBot:256 .info:259 .app:260 .info-open:260 .info:260 .info:261 .ih:261 .info:262 .ib0:262 .hero:263 .hero:264 .av:264 .hero:265 .hero:266 .hero:266 .on:266 .kv:267 .kv:268 .kv:269 .kv:270 .kv:270 .kv:270 .sep:271 .itabs:272 .itabs:273 .itabs:274 .on:274 .itabs:275 .itabs:276 .on:276 .mg:277 .mg:278 .mg:279 .mg:279 .mem:281 .mem:282 "
     },
     "tests/smoke_agent.py": {
       "sha": "959e0c7f82f38afc33889ddbc6ee0728857d5af5",
@@ -490,5 +495,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T7"
+  "active": "T13"
 }
