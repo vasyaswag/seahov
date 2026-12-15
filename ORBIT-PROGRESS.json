@@ -110,8 +110,9 @@
         "feat9.js"
       ],
       "accept": "Тост только если соединение ни разу не устанавливалось; временный обрыв чинится переподключением",
-      "remaining": "Условие тоста, обработка disconnected",
-      "state": "todo"
+      "remaining": "Живая проверка длительной сессии без обрывов",
+      "state": "review",
+      "lastPatch": "T10+T12: тост «прямое соединение недоступно» только если соединение с контактом ни разу не устанавливалось (!st.k); таймаут пульса 30с→45с (180с в фоновой вкладке, где таймеры замедлены) — пропали ложные обрывы; rcStart теперь живёт ~час (первая минута каждые 3с, дальше раз в 10с); при старте приложения (2.5с) и при событии online запускается восстановление связи со всеми сохранёнными проверенными контактами. Не проверено в живой сети."
     },
     {
       "id": "T11",
@@ -125,13 +126,13 @@
     },
     {
       "id": "T12",
-      "title": "Запоминать подключённых друзей и автоматически поддерживать связь",
+      "title": "Запоминать подключённых друзей и поддерживать связь",
       "files": [
         "feat9.js"
       ],
       "accept": "После перезапуска связь с сохранёнными контактами восстанавливается сама",
-      "remaining": "rcStart при старте для всех контактов",
-      "state": "todo"
+      "remaining": "Живая проверка после перезапуска обеих сторон; контакты без проверенного ключа не восстанавливаются автоматически (осознанно)",
+      "state": "review"
     },
     {
       "id": "T13",
@@ -186,12 +187,13 @@
     }
   ],
   "errors": {},
-  "note": "T13: кнопка «×» больше не плавает поверх шапки — она вставляется внутрь самого поля поиска (flex-контейнер .search) в конце строки, поэтому кнопка темы остаётся свободной на любой ширине.",
-  "next": "T10/T12: логика соединений (ложный тост, автопереподключение при старте)",
+  "note": "T10+T12: тост «прямое соединение недоступно» только если соединение с контактом ни разу не устанавливалось (!st.k); таймаут пульса 30с→45с (180с в фоновой вкладке, где таймеры замедлены) — пропали ложные обрывы; rcStart теперь живёт ~час (первая минута каждые 3с, дальше раз в 10с); при старте приложения (2.5с) и при событии online запускается восстановление связи со всеми сохранёнными проверенными контактами. Не проверено в живой сети.",
+  "next": "T8: реальные «печатает» и «был в сети» (проверить источник typ и демо-статусов)",
   "changed": [
-    "feat.js"
+    "feat9.js"
   ],
   "receipts": [
+    "8202628185414-e67a3112-e99e-4f89-8b0e-a7b57db035aa",
     "8202628215599-1bc101a2-5e50-4f84-88d6-956b6918d653",
     "8202628232621-87037230-3806-40a8-8e2d-488190f25c03",
     "8202628263991-305e532a-cd1c-440d-822c-6d34709340f0",
@@ -258,6 +260,10 @@
   ],
   "map": [
     {
+      "files": "feat9.js",
+      "purpose": "T10+T12: тост «прямое соединение недоступно» только если соединение с контактом ни разу не устанавливалось (!st.k); тайм"
+    },
+    {
       "files": "feat.js",
       "purpose": "T13: кнопка «×» больше не плавает поверх шапки — она вставляется внутрь самого поля поиска (flex-контейнер .search) в ко"
     },
@@ -272,10 +278,6 @@
     {
       "files": "app3.js",
       "purpose": "T5: applyLook (меняет --fs/--br/--cw/--spd и классы — полный пересчёт layout) теперь не чаще раза за кадр: первый вызов "
-    },
-    {
-      "files": "style.css",
-      "purpose": "T5: три transition:all заменены на конкретные свойства (transform/opacity/цвета) — без анимации layout; .chip получил wi"
     }
   ],
   "decisions": [
@@ -391,9 +393,9 @@
       "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 onboard:51 dots:56 hint:57 view:58 fin:71 next:72"
     },
     "feat9.js": {
-      "sha": "eb8301269b503469b5cf3830341ab62a6449c4f4",
+      "sha": "71cc8acdd61e1fce02d2c71a4753240ffd89a65d",
       "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
-      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 rcStart:51 pid:52 gone:59 sendImg:61 setAct:62 onNet:63 pushAct:71 x:83 c:85 p2pSend:90 gsend:92 p2pEdit:93 p2pDel:94 imgJpeg:96 sendPhoto:97 pickFile:99 rmContact:103 mkGroup:104 mem:105 mkAgAct:109 agentAct:110 agPoll:111 setInterval:112 curAct:114 pushAct:115 setInterval:116 openNet:131 closeNet:133 rowsHTML:135 netRender:136 tabs:137 startScan:152 loop:161 stopScan:163 rvNew:165 rvNorm:166 rvPut:167 rvGet:168 rvStop:169 rvWatch:170 doConn:171 doGen:172 exportAcc:173 importAcc:174 wipeAcc:175 netClick:176 setInterval:195 setInterval:197 setInterval:198 setTimeout:199"
+      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 rcStart:51 pid:52 gone:59 sendImg:61 setAct:62 onNet:63 pushAct:71 x:83 c:85 p2pSend:90 gsend:92 p2pEdit:93 p2pDel:94 imgJpeg:96 sendPhoto:97 pickFile:99 rmContact:103 mkGroup:104 mem:105 mkAgAct:109 agentAct:110 agPoll:111 setInterval:112 curAct:114 pushAct:115 setInterval:116 openNet:131 closeNet:133 rowsHTML:135 netRender:136 tabs:137 startScan:152 loop:161 stopScan:163 rvNew:165 rvNorm:166 rvPut:167 rvGet:168 rvStop:169 rvWatch:170 doConn:171 doGen:172 exportAcc:173 importAcc:174 wipeAcc:175 netClick:176 setTimeout:195 setInterval:196 setInterval:198 setInterval:199 setTimeout:200"
     },
     "main.js": {
       "sha": "f3a9fbe8563b2e188d47cc9cfa9ec887c6c703de",
@@ -496,5 +498,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T10"
+  "active": "T8"
 }

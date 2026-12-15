@@ -46,12 +46,12 @@ async function mkOffer(keep,exp){if(!keep)cancelPending();const pc=new RTCPeerCo
 async function acceptAnswer(code,st0){const s=st0||PENDING;if(!s)throw new Error('no offer');await s.pc.setRemoteDescription({type:'answer',sdp:unpack(code)})}
 async function mkAnswer(code,exp){const pc=new RTCPeerConnection({iceServers:iceList()}),st={pc,rx:{}};if(exp){st.expect=exp;st.auto=1}pc.ondatachannel=e=>{st.dc=e.channel;wire(st)};await pc.setRemoteDescription({type:'offer',sdp:unpack(code)});await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);const a=pack('answer',pc.localDescription.sdp);return exp?{code:a,st}:a}
 function cancelPending(){if(PENDING){try{PENDING.pc.close()}catch(e){}PENDING=null}}
-function wire(st){const dc=st.dc;dc.onopen=async()=>{if(PENDING===st)PENDING=null;tx(st,await helloMsg())};dc.onmessage=e=>{if(typeof e.data==='string')onNet(st,JSON.parse(e.data)).catch(()=>{})};dc.onclose=()=>gone(st);st.pc.onconnectionstatechange=()=>{if(st.pc.connectionState==='failed'){if(!st.auto)toast('Не удалось соединиться: сеть блокирует прямое соединение. Можно указать свой TURN в «Аккаунт»');gone(st)}}}
+function wire(st){const dc=st.dc;dc.onopen=async()=>{if(PENDING===st)PENDING=null;tx(st,await helloMsg())};dc.onmessage=e=>{if(typeof e.data==='string')onNet(st,JSON.parse(e.data)).catch(()=>{})};dc.onclose=()=>gone(st);st.pc.onconnectionstatechange=()=>{if(st.pc.connectionState==='failed'){if(!st.auto&&!st.k)toast('Не удалось соединиться: сеть блокирует прямое соединение. Можно указать свой TURN в «Аккаунт»');gone(st)}}}
 const RCR={};
 function rcStart(k){const p=PEOPLE[k];if(!p||!p.vk||RCR[k]||CONN[k])return;RCR[k]=1;
 const pid=String(k).slice(2),mine=MYID<pid,tp=[MYID,pid].sort().join('-').split('').filter(ch=>/[A-Za-z0-9_-]/.test(ch)).join('');
 (async()=>{let cur=null,t0=0,lastA='',lastO='';
-try{for(let i=0;i<24&&!CONN[k]&&PEOPLE[k];i++){await new Promise(r=>setTimeout(r,3000));if(CONN[k])break;
+try{for(let i=0;i<400&&!CONN[k]&&PEOPLE[k];i++){await new Promise(r=>setTimeout(r,i<24?3000:10000));if(CONN[k])break;
 if(mine){if(!cur||Date.now()-t0>15000){if(cur&&!cur.k){try{cur.pc.close()}catch(e){}}cur=null;try{const r=await mkOffer(true,k);r.st.rc=1;cur=r.st;t0=Date.now();if(!(await rvPut('rc'+tp+'o',r.code))){try{cur.pc.close()}catch(e){}cur=null}}catch(e){cur=null}}
 if(cur){const a=await rvGet('rc'+tp+'a','20s');if(a&&a!==lastA){lastA=a;try{await acceptAnswer(a,cur)}catch(e){}}}}
 else{const o=await rvGet('rc'+tp+'o','20s');if(o&&o!==lastO){lastO=o;try{const r=await mkAnswer(o,k);r.st.rc=1;cur=r.st;await rvPut('rc'+tp+'a',r.code)}catch(e){}}}}}
@@ -192,7 +192,8 @@ if(t.hasAttribute('data-exp'))return exportAcc();
 if(t.hasAttribute('data-imp'))return importAcc();
 if(t.hasAttribute('data-wipe')){if(!NET.w){NET.w=1;return netRender()}wipeAcc()}}
 /* этап 9Б: пульс, синхронизация профиля, честные «прочитано», подсказка */
-setInterval(()=>{const now=Date.now();for(const k in CONN){const st=CONN[k];if(st.pong&&now-st.pong>30000){gone(st);try{st.pc.close()}catch(e){}continue}tx(st,{t:'ping'})}},10000);
+setTimeout(()=>{for(const k in PEOPLE)if(PEOPLE[k].net&&PEOPLE[k].vk&&!CONN[k])rcStart(k)},2500);addEventListener('online',()=>{for(const k in PEOPLE)if(PEOPLE[k].net&&PEOPLE[k].vk&&!CONN[k])rcStart(k)});
+setInterval(()=>{const now=Date.now();for(const k in CONN){const st=CONN[k];if(st.pong&&now-st.pong>(document.hidden?180000:45000)){gone(st);try{st.pc.close()}catch(e){}continue}tx(st,{t:'ping'})}},10000);
 let lastProf='';const profSig=()=>[ME.name,ME.user,ME.bio,ME.av&&ME.av.length,S.hideNick].join('|');
 setInterval(()=>{const s=profSig();if(s!==lastProf){const first=lastProf==='';lastProf=s;if(!first)for(const k in CONN)tx(CONN[k],{t:'prof',n:ME.name,u:S.hideNick?'':ME.user,bio:ME.bio||'',av:ME.av})}},4000);
 setInterval(()=>{const c=chatById(S.active);if(!c||!c.p2p||c.t!=='user'||document.hidden||S.rcpt===false)return;c.msgs.forEach(m=>{if(!m.out&&m.rid!==undefined&&!m.acked&&tx(CONN[c.p],{t:'ack',id:m.rid}))m.acked=1})},1500);
