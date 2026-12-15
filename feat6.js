@@ -20,7 +20,9 @@ const OUT={
  scarf:{n:'Шарф',slot:'neck',how:'q',svg:'<path d="M32 112 C48 124 72 124 88 112 L90 122 C72 134 48 134 30 122Z" fill="#e63946"/><path d="M74 122 L82 146 L92 142 L86 120Z" fill="#c92a37"/><path d="M40 118l2 8M52 122l1 8M64 123l0 8" stroke="#fff" stroke-width="2" opacity=".7"/>'},
  bow:{n:'Бабочка',slot:'neck',how:'q',svg:'<path d="M60 120 L40 110 L40 130Z" fill="#6b3fd4"/><path d="M60 120 L80 110 L80 130Z" fill="#6b3fd4"/><circle cx="60" cy="120" r="6" fill="#8d63f0"/>'}
 };
-const HOW=o=>{const h=o.how;return h==='free'?'Подарок':h==='q'?'Награда за задания':h[0]==='s'?'Серия '+h.slice(1)+' дн.':'✨ '+h.slice(1)}
+const dn=n=>n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'дня':'дней';
+const HOW=o=>{const h=o.how,d=+h.slice(1);return h==='free'?'Подарок':h==='q'?'За задания':h[0]==='s'?'Серия '+d+' '+dn(d):'✨ '+d};
+const lockMsg=(o,pr)=>pr?`«${o.n}» стоит ${pr} ✨, у вас ${FL.sparks}. Искры дают задания`:o.how[0]==='s'?`«${o.n}» откроется при серии в ${+o.how.slice(1)} ${dn(+o.how.slice(1))}`:`«${o.n}» можно получить за задания`;
 function flameSVG(n,eq,size,mood,only){
   const t=tierOf(n),cl=TIERS[t][2],sc=[.78,.84,.92,1,1.04,1.08,1.12][t],id='fg'+Math.random().toString(36).slice(2,7),worry=mood==='risk',T=14/sc,rich=size>=40&&!only,still=S.anim===false?' still':'';
   const body=`M60 ${T} C62 40 98 58 98 92 C98 118 82 136 60 136 C38 136 22 118 22 92 C22 58 58 40 60 ${T}Z`;
@@ -66,7 +68,7 @@ function streakUp(c){
 /* --- задания --- */
 const QUESTS=[['msg','Напишите 5 сообщений','msg',5],['voice','Отправьте голосовое','voice',1],['vid','Запишите видеосообщение-квадратик','vid',1],['react','Поставьте 3 реакции','react',3],['photo','Отправьте фото','photo',1],['ce','Отправьте Орбитку','ce',1],['reply','Ответьте на чьё-то сообщение','reply',2],['call','Позвоните контакту','call',1]];
 function qDay(){const t=dayNo();if(FL.q.day!==t){FL.q={day:t,c:{},cl:{}};saveFl()}return FL.q}
-function questEvt(k,n=1){const q=qDay();q.c[k]=(q.c[k]||0)+n;saveFl();const d=QUESTS.find(x=>x[2]===k);if(d&&q.c[k]===d[3]&&!q.cl[d[0]]){setTimeout(()=>{toast('Задание выполнено: '+d[1]+'. Заберите награду в «Ручейках»');Snd.play('pop')},300)}}
+function questEvt(k,n=1){const q=qDay();q.c[k]=(q.c[k]||0)+n;saveFl();const d=QUESTS.find(x=>x[2]===k);if(d&&q.c[k]===d[3]&&!q.cl[d[0]]){setTimeout(()=>{toast('Задание выполнено! Награда ждёт в «Ручейках»');Snd.play('pop')},300)}}
 function onMsg(c,x){
   streakTouch(c,x);if(!x.out)return;
   if(x.voice)questEvt('voice');else if(x.vid)questEvt('vid');else if(x.photo)questEvt('photo');else if(x.ce)questEvt('ce');else questEvt('msg');
@@ -80,7 +82,7 @@ function claim(id){
 }
 function qHTML(){
   const q=qDay();return`<div class="fsp">✨ <b>${FL.sparks}</b> искр</div>`+QUESTS.map(([id,t,k,need])=>{const v=Math.min(need,q.c[k]||0),done=v>=need,cl=q.cl[id];
-    return`<div class="qst${done?' done':''}"><div><b>${t}</b><div class="qbar"><i style="width:${v/need*100}%"></i></div><small>${v} из ${need} · награда: 20 ✨ и шанс на наряд</small></div>${cl?'<span class="qok">✓</span>':`<button class="btn g" data-qc="${id}" ${done?'':'disabled'}>Забрать</button>`}</div>`}).join('');
+    return`<div class="qst${done?' done':''}"><i class="qic">${cl||done?'✓':'💧'}</i><div><b>${t}</b><div class="qbar"><i style="width:${v/need*100}%"></i></div><small>${v} из ${need}</small><span class="qrw">+20 ✨ · шанс на наряд</span></div>${cl?'<span class="qok">✓</span>':`<button class="btn g" data-qc="${id}" ${done?'':'disabled'}>Забрать</button>`}</div>`}).join('');
 }
 /* --- окно «Огонёк» --- */
 function flameHero(c){const n=effN(c),t=tierOf(n),nx=TIERS[t+1],s=c.sk||{fl:{}},ok=s.fl&&s.fl.d===dayNo()?s.fl:{me:false,them:false};
@@ -108,7 +110,7 @@ function openFlame(c,tab='wear'){
       const fb=$('.fbig',p),fh=$('.fhero',p);if(fb&&S.anim&&!reduce)fb.animate([{transform:'scale(.55) translateY(24px)',opacity:.4},{transform:'scale(1.16) translateY(-6px)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:D(up?900:600),easing:'cubic-bezier(.2,1.4,.4,1)'});
       if(up&&fh){fh.classList.add('lvl');setTimeout(()=>fh.classList.remove('lvl'),D(1400));try{confetti(45)}catch(er){}toast('Новый уровень: '+TIERS[tierOf(n1)][1]+'!')}return}
     const wi=e.target.closest('[data-wi]');if(wi){const k=wi.dataset.wi,o=OUT[k];
-      if(!FL.own.includes(k)){const pr=o.how[0]==='p'?+o.how.slice(1):0;if(pr&&FL.sparks>=pr){FL.sparks-=pr;FL.own.push(k);toast('Куплено: '+o.n)}else{toast(pr?'Не хватает искр. Выполняйте задания':'Откроется: '+HOW(o));return}}
+      if(!FL.own.includes(k)){const pr=o.how[0]==='p'?+o.how.slice(1):0;if(pr&&FL.sparks>=pr){FL.sparks-=pr;FL.own.push(k);toast('Куплено: '+o.n)}else{toast(lockMsg(o,pr));return}}
       const eq=FL.eq[c.id]=FL.eq[c.id]||{};eq[o.slot]=eq[o.slot]===k?undefined:k;saveFl();Snd.play('pop');redraw();renderList()}});
 }
 function openFlameHub(){

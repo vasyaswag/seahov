@@ -131,27 +131,25 @@
     },
     {
       "id": "T12",
-      "title": "Ручеёк заметнее и анимирован (шапка, список, окно)",
+      "title": "Переподключение P2P без ложных обрывов (восстановлено по заметкам)",
       "files": [
-        "app3.js",
-        "feat7.js",
-        "emoji.css",
-        "feat6.js"
+        "feat9.js"
       ],
-      "accept": "Крупнее, пульс, поток, пузыри; учитывает тему через --accent",
-      "remaining": "Визуальная проверка 390/1440 px; остаток упоминаний в feat8+",
+      "accept": "как было у задачи T12 до перезаписи: надёжное P2P-переподключение без ложных обрывов",
+      "remaining": "Живая проверка; текст задачи восстановлен по примечаниям T8/T10 (оригинал был перезаписан ошибкой)",
       "state": "review",
       "evidence": "Статически: шапка (размер 30px, пульс, фон, класс уровня), список, окно; в браузере не запускалось",
       "lastPatch": "Переименование в меню, настройках и сбросе: Огоньки → Ручейки."
     },
     {
       "id": "T13",
-      "title": "Особые оформления при росте серии (уровни/темы фона окна)",
+      "title": "Кнопка × поиска внутри поля (восстановлено по заметкам)",
       "files": [
-        "emoji.css"
+        "feat.js",
+        "app3.js"
       ],
-      "accept": "Для каждого из 7 уровней своё оформление окна и иконки, подстраивается под тему",
-      "remaining": "Проверить в браузере на темах",
+      "accept": "восстановлено по заметке последнего патча: кнопка «×» поиска внутри поля поиска, не плавает поверх шапки",
+      "remaining": "Проверка в браузере 390/1440 px; текст задачи восстановлен по заметкам (оригинал был перезаписан ошибкой)",
       "state": "review",
       "lastPatch": "Фоны окна серии по 6 уровням: пузыри, градиент потока, бегущая волна, водопадные струи с авророй, космос со звёздами; вспышка при повышении уровня; стили панели теста; цвет подстраивается под тему через --accent.",
       "evidence": "Статически: CSS добавлен, визуально не проверялось"
@@ -194,21 +192,37 @@
       "id": "T17",
       "title": "Плашки заданий и всплывающие тексты («откроется серия 7 дней») некрасивы",
       "files": [
-        "app3.js"
+        "feat6.js",
+        "emoji.css"
       ],
       "accept": "Аккуратное оформление и уместные тексты",
-      "remaining": "Найти плашки и тосты",
-      "state": "todo"
+      "remaining": "Визуальная проверка 390/1440 px (плашки в темной и светлой темах)",
+      "state": "review",
+      "evidence": "Статически: проверка сохранения; в браузере не запускалось",
+      "lastPatch": "T17: аккуратные плашки заданий (иконка-капля, водная полоса прогресса, чип награды) и понятные тексты: «Нимб откроется при серии в 7 дней», «стоит 60 ✨, у вас 25», с правильным склонением."
+    },
+    {
+      "id": "T18",
+      "title": "Ручёк заметнее: анимация и уровни под темы (были помечены как T12/T13 — см. заметку)",
+      "files": [
+        "emoji.css",
+        "feat6.js"
+      ],
+      "accept": "Ручеёк заметнее, анимирован, 7 уровней с особыми фонами под темы",
+      "remaining": "Проверка в браузере на темах, 390/1440 px",
+      "evidence": "Статически",
+      "state": "review"
     }
   ],
   "errors": {},
-  "note": "Переименование в меню, настройках и сбросе: Огоньки → Ручейки.",
-  "next": "Проверить остальные упоминания «огонёк/🔥» в feat*.js, затем сборка python build.py и tests/smoke_stage9.py",
+  "note": "T17: аккуратные плашки заданий (иконка-капля, водная полоса прогресса, чип награды) и понятные тексты: «Нимб откроется при серии в 7 дней», «стоит 60 ✨, у вас 25», с правильным склонением.",
+  "next": "T15: звонки P2P — найти UI звонка (callBtn/openCall в app3.js) и onNet в feat9.js, добавить медиа-треки и сигналинг по dc",
   "changed": [
-    "app3.js",
-    "feat7.js"
+    "feat6.js",
+    "emoji.css"
   ],
   "receipts": [
+    "8202627290176-f955f1d1-5c92-4756-a9a1-382a5e0b2a0c",
     "8202627432901-324c28dd-0571-44d4-8ab7-f119bc3ae156",
     "8202627448159-4896abf7-dfc7-453a-a4d4-39ae4a2c02a4",
     "8202627469041-0ae09ab6-703f-4251-8e6a-74c838b03b6a",
@@ -283,6 +297,10 @@
   ],
   "map": [
     {
+      "files": "feat6.js emoji.css",
+      "purpose": "T17: аккуратные плашки заданий (иконка-капля, водная полоса прогресса, чип награды) и понятные тексты: «Нимб откроется п"
+    },
+    {
       "files": "app3.js feat7.js",
       "purpose": "Переименование в меню, настройках и сбросе: Огоньки → Ручейки."
     },
@@ -297,10 +315,6 @@
     {
       "files": "feat6.js emoji.css",
       "purpose": "Огонёк заменён на ручеёк: капля с волнами, струйками, пузырями; 7 уровней (Капля→Океан) с нарастающими эффектами (рябь, "
-    },
-    {
-      "files": "feat5.js style.css",
-      "purpose": "T16: setPointerCapture сразу при pointerdown; #snd получил touch-action:none, user-select:none, без callout; contextmenu"
     }
   ],
   "decisions": [
@@ -331,7 +345,7 @@
       "symbols": "PH_ALL:4 isImg:5 imgSrc:6 _bd:10 R:13"
     },
     "emoji.css": {
-      "sha": "fbe5480e44eefde6abd45a102d1070b7fd87a40a",
+      "sha": "6ae254260aa993079bda0c1bd7940df2e211eb7b",
       "summary": "===== Орбитки ===== ",
       "symbols": ".ce:2 .ce:3 .ce:4 .ce:5 .a-pulse:5 .ce:6 .a-float:6 .ce:7 .a-flick:7 .ce:8 .a-flick2:8 .ce:9 .a-twk:9 .ce:10 .a-twk2:10 .ce:11 .a-spin:11 .ce:12 .a-shake:12 .ce:13 .a-bob:13 .ce:14 .a-hover:14 .ce:15 .a-bounce:15 .ce:16 .a-tear:16 .ce:17 .a-stream:17 .ce:18 .a-look:18 .ce:19 .a-brow:19 .ce:20 .a-mouth:20 .ce:21 .a-zz:21 .ce:22 .a-bubble:22 .ce:23 .a-glide:23 .ce:24 .a-glint:24 .ce:25 .a-pop:25 .ce:26 .a-conf:26 .ce:27 .a-coin:27 .ce:28 .a-launch:28 .ce:29 .a-flame:29 .ce:30 .a-blink:30 .ce:31 .a-roll:31 .ce:32 .a-liquid:32 .ce:33 .a-lid:33 .ce:34 .a-rays:34 .ce:35 .a-gold:35 .ce:36 .a-sweep:36 .ce:37 .a-beam:37 .ce:38 .a-bl:38 .cebig:71 .cebig:72 .ce:72 .cebig:73 .cebig:74 .hit:74 .msg:77 .cem:77 .bub:77 .msg:77 .cem:77 .bub:77 .msg:78 .cem:78 .meta:78 .rx:79 .em:79 .ce:79 .menu:80 .rxr:80 .ce:80 .menu:81 .rxr:81 .tx:82 .ce:82 .pt:83 .ce:83 .pt:84 .cept:84 .popup:87 .emo:87 .g:87 .ceg:87 .ceg:88 .ceg:89 .ce:89 .ceg:90 .ce:90 .ceg:91 .lk:91 .ce:91 .ceg:92 .lk:92 .ceg:93 .ceg:94 .pr:94 .et:95 .t3:95 .ink2:95 .shw:98 .shw:99 .prem-star:102 .prem-star:103 .prem-star:104 .pv-hero:105 .pv-hero:107 .pv-hero:107 .pv-hero:108 .pv-hero:108 .pv-hero:110 .ce:110 .pv-hero:111 .pv-hero:112 .pv-pl:113 .pv-pl:114 .pv-pl:115 .pv-pl:115 .pv-pl:116 .pv-pl:117 .on:117 .pv-pl:118 .pv-ft:119 .pv-ft:120 .pv-ft:121 .pv-ft:122 .pv-ft:123 .pv-ft:123 .pv-demo:124 .btn:125 .pr:125 .av:127 .premr:127 .av:128 .premr:128 .pbadge:129 .strs:132 .strs:133 .strs:134 .hide:134 .st1:135 .st1:136 .nm:136 .st1:137 .rg:137 .st1:138 .rg:138 .st1:138 .rg:138 .st1:139 .seen:139 .rg:139 .st1:140 .rg:140 .av:140 .st1:141 .me:141 .rg:141 .st1:142 .me:142 .plus:142 .st1:143 .me:143 .plus:143 .st1:144 .me:144 .has:144 .rg:144 .sv:145 .sv:146 .out:146 .sv:147 .card:147 .sv:148 .card:148 .sv:150 .card:150 .sv:151 .bars:151 .sv:152 .bars:152 .sv:153 .bars:153 .sv:154 .bars:154 .done:154 .sv:155 .who:155 .sv:156 .who:156 .av:156 .sv:156 .who:156 .sv:156 .who:156 .sv:157 .who:157 .x:157 .sv:158 .cap:158 .sv:159 .zone:159 .sv:159 .zone:159 .l:159 .sv:159 .zone:159 .r:159 .sv:160 .rep:160 .sv:161 .rep:161 .sv:162 .rep:162 .sv:163 .rep:163 .sv:164 .rep:164 .sv:164 .rep:164 .ce:164 .sv-pick:165 .sv-pick:166 .sv-pick:167 .sv-pick:168 .on:168 .sv-pick:169 .bdb:172 .bdb:173 .bdb:175 .ce:175 .bdb:176 .bdb:176 .bdb:176 .bdb:177 .bdb:178 .bdb:178 .bdb:179 .done:179 .bdb:179 .done:179 .bdm:180 .pinbar:182 .bdc:182 #ff6a88:182 .pinbar:182 .bdc:182 .pinbar:183 .bdc:183 .go:183 .pinbar:184 .bdc:184 .go:184 .pinbar:185 .bdc:185 .ce:185 .bdl:186 .bdl:187 .mem:187 .bdl:188 .mem:188 .bdl:189 .mem:189 .dl:189 .conf:190 .sres:193 .sres:194 .out:194 .sres:195 .sres:196 .sr:197 .sr:198 .sr:198 .sr:199 .av:199 .sr:200 .bd2:200 .sr:200 .bd2:200 .sr:201 .bd2:201 .sr:202 .sr:203 .sub:203 .sr:204 .sub:204 .on:204 .sr:205 .sub:205 .sres:206 .empty:206 .sres:207 .hint:207 .sres:208 .hint:208 .sres:209 .hint:209 .cat:212 .cc:213 .cc:214 .cv:214 .cc:215 .cv:215 .cc:215 .cv:215 .cc:216 .bd2:216 .cc:216 .cc:217 .cc:218 .sub:218 .cc:219 .sub:219 .on:219 .cc:220 .sub:220 .chips2:221 .chips2:222 .chips2:223 .on:223 .av:226 .av:227 .hasimg:227 .av:228 .hasimg:228 .on:228 .ph:229 .ph:230 .ph:231 .ld:231 .mg:233 .mg:233 .lb:234 .fr:234 .drawer:235 .top:235 .av:235 .hasimg:235 .hero:236 .av:236 .hasimg:236 .hero:237 .bdtag:237 .hero:238 .bdtag:238 .ce:238 .kv:239 .go2:239 .emo:240 .g:240 .ceg:240 .emo:241 .g:241 .ceg:241 .emo:242 .g:242 .ceg:242 .bdb:243 .soon:243 .bdb:243 .soon:243 .pv-em:244 .pv-em:245 .ce:245 .pal:246 .sheet:246 .pal:247 .sheet:247 .rs:247 .sh2:248 .sv:249 .stage:249 .pt:250 .shw:251 .ce:251 .menu:252 .rxr:252 .menu:253 .rxr:253 .pv-em:253 #notes:256 .nb:257 .nb:258 .nr:258 .nb:259 .nav:259 .av:259 .nb:260 .nt:260 .nb:260 .nt:260 .nb:261 .nt:261 .nb:262 .nt:262 .nb:263 .nx:263 .nb:264 .na:264 .nb:265 .na:265 .nb:266 .na:266 .nb:267 .nrp:267 .nb:268 .nrp:268 .nb:269 .rep:269 .nrp:269 .nb:270 .nrp:270 .nb:271 .rep:271 .nrp:271 .nb:272 .nrp:272 .nb:273 .nrp:273 .nb:274 .nrp:274 .ib:274 .nb:275 .nrp:275 .ok:275 .nb:275 .nrp:275 .ok:275 .nb:276 .npb:276 #notes:277 .gav:279 .gav:280 .gav:281 .gav:282 .on:282 .gav:282 .gcnt:283 .gm:284 .gm:284 .gm:285 .chk:285 .gm:286 .chk:286 .gm:287 .on:287 .chk:287"
     },
@@ -401,9 +415,9 @@
       "symbols": "audPlay:9 audSeek:10 audStop:11 clean:12 audC:13 vidC:14 pickMime:15 getMedia:16 toggleRecMode:21 toast:24 recBegin:26 recMedia:35 recMedia:37 audioRec:52 vrecShow:59 hideVrec:67 camLabel:68 camStart:73 mirrored:78 camLabel:89 camSwitch:91 camFlip:102 ds:105 camMenu:111 showMenu:114 recCleanup:116 clearInterval:117 recEnd:120 done:123 send:129 $:135 $:139 upH:145 $:152 $:156 vidHTML:163 vidStop:168 c:170 vidPlay:174 c:175 mkAmb:184 preDev:188 preName:189 preHide:190 preLabel:191 preOpen:192 $:196 preSwitch:201 preCams:202 setInterval:207"
     },
     "feat6.js": {
-      "sha": "b4e185ce17f810b4661014c28f2c442ecd4d8e1e",
+      "sha": "3d70a60b864a3d7af2d9e9a43ae546bbe7e8f2dd",
       "summary": "---------- Этап 7: огонёк (серии общения), наряды, задания ---------- ",
-      "symbols": "dayNo:4 saveFl:6 tierOf:8 HOW:23 flameSVG:24 outfit:27 effN:46 skRisk:47 seedStreaks:48 seedStreaks:52 streakMini:53 flameBtn:54 streakTouch:55 streakUp:60 setTimeout:62 qDay:68 questEvt:69 onMsg:70 streakTouch:71 claim:75 q:76 pool:77 saveFl:79 qHTML:81 flameHero:86 wardHTML:91 boostHTML:95 boost:96 renderList:100 openFlame:101 body:102 sheet:103 redraw:104 openFlameHub:114 list:115 body:116 sheet:117"
+      "symbols": "dayNo:4 saveFl:6 tierOf:8 dn:23 HOW:24 lockMsg:25 flameSVG:26 outfit:29 effN:48 skRisk:49 seedStreaks:50 seedStreaks:54 streakMini:55 flameBtn:56 streakTouch:57 streakUp:62 setTimeout:64 qDay:70 questEvt:71 onMsg:72 streakTouch:73 claim:77 q:78 pool:79 saveFl:81 qHTML:83 flameHero:88 wardHTML:93 boostHTML:97 boost:98 renderList:102 openFlame:103 body:104 sheet:105 redraw:106 openFlameHub:116 list:117 body:118 sheet:119"
     },
     "feat7.js": {
       "sha": "6b86e5ef27acf4817dd5c94c8b89ec96d0624759",
@@ -521,5 +535,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T12"
+  "active": "T15"
 }
