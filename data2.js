@@ -3,7 +3,7 @@ const AVA={alina:'a01',max:'a02',mama:'a03',yar:'a04',sonya:'a05',dima:'a06',ira
 const CHAT_AVA={design:'a14',hike:'a15',family:'a16',cinema:'a17',books:'a18',news:'a19',dev:'a20',music:'a21',run:'a22'};
 const PH_ALL=Array.from({length:24},(_,i)=>'p'+String(i+1).padStart(2,'0'));
 const isImg=k=>/^[ap]\d\d$/.test(k||'')||/^(data:image|blob:)/.test(k||'');
-const imgSrc=k=>/^(data:|blob:)/.test(k)?k:'assets/'+k+'.webp';
+const imgSrc=k=>/^(data:|blob:)/.test(k)?k:(ORBIT_IMAGES[k]||'assets/'+k+'.webp');
 ME.av='';
 
 /* дни рождения считаются от сегодняшней даты, чтобы всегда был «сегодняшний» именинник */

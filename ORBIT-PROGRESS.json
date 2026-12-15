@@ -1,242 +1,14 @@
 {
-  "tasks": [
-    {
-      "id": "s9-restore-files",
-      "title": "Функционал 1.8/этапа 9 восстановлен с нуля в репозитории; нужен запуск в браузере",
-      "state": "review"
-    },
-    {
-      "id": "s9-nick-translit",
-      "title": "Транслитерация кириллического ника и понятные ошибки",
-      "state": "review"
-    },
-    {
-      "id": "s9-feat9",
-      "title": "feat9.js написан целиком; остались хуки в app3/feat2/feat7 и подключение в build.py",
-      "state": "review"
-    },
-    {
-      "id": "s9-onboarding",
-      "title": "Регистрация как в Telegram: приветствие, имя, ник, аватар (feat8.js)",
-      "state": "review"
-    },
-    {
-      "id": "s9-avatars",
-      "title": "Эмодзи-аватары и фото любого формата (браузерные декодеры), профиль в localStorage",
-      "state": "review"
-    },
-    {
-      "id": "s9-demo-cleanup",
-      "title": "Чистый старт в рантайме + хук в app3",
-      "state": "review"
-    },
-    {
-      "id": "s9-p2p-qr",
-      "title": "qr.js: QR-кодировщик (версии 1-40, ECC L); осталось P2P-часть в feat9",
-      "state": "review"
-    },
-    {
-      "id": "s9-agent",
-      "title": "orbit_agent.py создан + опрос в feat9 и передача друзьям; не запускалось",
-      "state": "done"
-    },
-    {
-      "id": "s9-privacy",
-      "title": "Приватность: скрыть ник, экспорт/импорт/удаление аккаунта, подпись ключом",
-      "state": "review"
-    },
-    {
-      "id": "s9-build",
-      "title": "build.py: feat8 + qr.js + feat9.js подключены; feat8 в блоке",
-      "state": "review"
-    },
-    {
-      "id": "s9-hooks",
-      "title": "Хуки P2P в app3/feat2/feat7 и пустой старт без openChat('design')",
-      "state": "review"
-    },
-    {
-      "id": "s9-tests",
-      "title": "tests/smoke_stage9.py написан, не запускался",
-      "state": "done"
-    },
-    {
-      "id": "s9-docs",
-      "title": "PROJECT.md с правилами и архитектурой",
-      "state": "review"
-    },
-    {
-      "id": "s9-smoke-old",
-      "title": "Обновить старые smoke_*.js под чистый старт без демо-данных",
-      "state": "todo"
-    },
-    {
-      "id": "s9b-net-hardening",
-      "title": "Этап 9Б: пульс, антифлуд, профиль, ack, группы gedit/gdel, подсказка (написано, не запускалось)",
-      "state": "review"
-    },
-    {
-      "id": "s9b-smoke-old",
-      "title": "Обновить smoke_*.js под чистый старт; TURN/фото в группах/голосовые — потом",
-      "state": "todo"
-    },
-    {
-      "id": "s9b-docs",
-      "title": "PROJECT.md: протокол 9Б (ping/pong/prof/gedit/gdel/ack)",
-      "state": "review"
-    },
-    {
-      "id": "T10-1",
-      "title": "Свой TURN: UI в «Аккаунт» готов (feat10b), iceList подмешивает; нужен запуск в браузере",
-      "state": "done"
-    },
-    {
-      "id": "T10-2",
-      "title": "Связь с контактом: код/ссылка привязаны к ключу контакта (expect); без сервера авто-поиск невозможен — обмен ссылкой; нужен запуск",
-      "state": "done"
-    },
-    {
-      "id": "T10-3",
-      "title": "Очередь: pend/pm + flushFor для текста/фото/голоса/файлов (feat10m.js); не запускалось",
-      "state": "done"
-    },
-    {
-      "id": "T10-4",
-      "title": "Ретрансляция через общего друга (fq/fl/rl + подтверждение + expect) готова; требует запуска в браузере (три клиента)",
-      "state": "done"
-    },
-    {
-      "id": "T10-5",
-      "title": "Голосовые по P2P: чанками bh/bc (feat10m.js)",
-      "state": "done"
-    },
-    {
-      "id": "T10-6",
-      "title": "Фото в группах и файлы до 8 МБ с прогрессом: attach-меню + протокол (feat10m/10n); не запускалось",
-      "state": "done"
-    },
-    {
-      "id": "T10-7",
-      "title": "Ответы, пересылка, реакции синхронизируются по сети (feat10m/10n)",
-      "state": "done"
-    },
-    {
-      "id": "T10-8",
-      "title": "Закрепы и поиск: закрепы синхронизируются и сохраняются, поиск в чате и по всем чатам; скрытые чаты исключены из глобального поиска",
-      "state": "review"
-    },
-    {
-      "id": "T10-9",
-      "title": "Самоудаляющиеся: таймер в логике (M.setTtl); осталось пункт меню чата (feat10c)",
-      "state": "done"
-    },
-    {
-      "id": "T10-10",
-      "title": "E2E: ECDH+AES-GCM попарно, подпись групповых сообщений (feat10.js); не запускалось",
-      "state": "done"
-    },
-    {
-      "id": "T10-11",
-      "title": "Код безопасности: M.safety готов, UI в feat10c",
-      "state": "done"
-    },
-    {
-      "id": "T10-12",
-      "title": "Блокировка экрана PIN",
-      "state": "done"
-    },
-    {
-      "id": "T10-13",
-      "title": "Скрытые чаты: фильтр c.hid в sorted готов; остались UI пароля и S.hidOpen (feat10c)",
-      "state": "done"
-    },
-    {
-      "id": "T10-14",
-      "title": "Пустое состояние списка с кнопкой «Пригласить друга» готово",
-      "state": "done"
-    },
-    {
-      "id": "T10-15",
-      "title": "Приглашение ссылкой: #o=/#a=, авто-ответ на оффер, копирование кода ответа; нужен запуск",
-      "state": "done"
-    },
-    {
-      "id": "T10-16",
-      "title": "Стикеры: отрисовка в msgHTML готова; осталось UI загрузки своих стикеров",
-      "state": "done"
-    },
-    {
-      "id": "T10-17",
-      "title": "Профиль друга: общие группы, медиа, заметка",
-      "state": "done"
-    },
-    {
-      "id": "T10-18",
-      "title": "Напоминание о резервной копии",
-      "state": "done"
-    },
-    {
-      "id": "T10-19",
-      "title": "Больше программ в таблице распознавания",
-      "state": "done"
-    },
-    {
-      "id": "T10-20",
-      "title": "Музыка из плеера",
-      "state": "done"
-    },
-    {
-      "id": "T10-21",
-      "title": "Приватные режимы активности",
-      "state": "done"
-    },
-    {
-      "id": "T10-22",
-      "title": "Помощник для Mac/Linux: orbit_agent.py поддерживает Windows/macOS/Linux, нужна проверка на устройствах",
-      "state": "review"
-    },
-    {
-      "id": "T10-23",
-      "title": "Автотест двух вкладок",
-      "state": "done"
-    },
-    {
-      "id": "T10-24",
-      "title": "Старые smoke_*.js под чистый старт (7 прошли локально)",
-      "state": "done"
-    },
-    {
-      "id": "T10-25",
-      "title": "Диагностика: тип соединения, RTT, ICE и канал по getStats — готово, не проверено запуском",
-      "state": "done"
-    },
-    {
-      "id": "T10-build",
-      "title": "build.py подключает feat10/10m/10n и опционально 10b/10c",
-      "state": "review"
-    },
-    {
-      "id": "T11-1",
-      "title": "Редизайн: скруглённее и насыщеннее, как в Telegram (ui11.css, подключён в build.py)",
-      "state": "review"
-    },
-    {
-      "id": "T11-2",
-      "title": "Скрытые чаты не в глобальном поиске; Премиум, Каталог, Дни рождения, подсказки и телефон возвращены по просьбе пользователя",
-      "state": "review"
-    },
-    {
-      "id": "T11-3",
-      "title": "Запуск build.py и smoke в браузере, визуальная сверка ПК/телефон, ZIP+HTML",
-      "state": "todo"
-    }
-  ],
+  "tasks": [],
   "errors": {},
-  "note": "STATUS/TASKS: этап 11, возврат Премиума, каталога, дней рождения, подсказок и телефона",
-  "next": "T11-3: build.py и smoke в браузере, визуальная сверка ui11.css, ZIP+HTML",
+  "note": "Очередь очищена. Старые этапы не возобновлять. Регистрация и QR проверены. Обмен P2P между устройствами не подтверждён.",
+  "next": "Следуй последнему поручению пользователя. Запиши требования, файлы и критерии проверки в tasks. Сохраняй связанные правки и прогресс вместе.",
   "changed": [
-    "STATUS.md",
-    "TASKS.md"
+    "build.py",
+    "feat9.js",
+    "data2.js",
+    "tests/smoke_stage9.py",
+    "index.html"
   ],
   "receipts": [
     "8202750434416-e198b08f-3cd1-45a4-b349-37f44db39ed5",
@@ -289,32 +61,223 @@
     "8202768804168-c050f2c7-ba43-4c64-b163-06f6f9888961",
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
-  "map": [
-    {
-      "files": "STATUS.md TASKS.md",
-      "purpose": "STATUS/TASKS: этап 11, возврат Премиума, каталога, дней рождения, подсказок и телефона"
-    },
-    {
-      "files": "app3.js feat.js ui11.css",
-      "purpose": "Возвращено по просьбе пользователя: Премиум (вкладка, меню, значки, замки), Каталог каналов, Дни рождения, демо-подсказк"
-    },
-    {
-      "files": "app3.js ui11.css",
-      "purpose": "T11-2: убран фальшивый «Премиум»: все темы и Орбитки открыты для всех, вкладка и пункты меню удалены, значки премиума ск"
-    },
-    {
-      "files": "feat.js app3.js ui11.css",
-      "purpose": "T11-2: убраны спорные места — скрытые чаты не попадают в глобальный поиск, демо-подсказки и каталог каналов в поиске, пу"
-    },
-    {
-      "files": "ui11.css build.py",
-      "purpose": "T11-1: ui11.css — более скруглённый и насыщенный интерфейс как в Telegram (чипы-вкладки, плавающая шапка, крупные пузыри"
-    }
-  ],
+  "map": [],
   "decisions": [
     "Решение пользователя: Премиум, Каталог каналов, Дни рождения, демо-подсказки поиска и телефон остаются как были; не убирать.",
-    "Премиум как переключатель без оплаты — спорная функция; вместо удаления кода всё разблокировано (S.prem=true всегда), UI-метки скрыты.",
     "Редизайн = отдельный ui11.css поверх существующих стилей (переопределения), без правок разметки, чтобы не ломать JS и темы.",
-    "Этап 10: новые файлы feat10*.js в своих блоках, связь через ORB.n и хуки ORB.x/hi/flush/gone. E2E: ECDH P-256+AES-GCM попарно; группы: подпись ECDSA. Автопереподключение: опциональ"
+    "Сетевые модули взаимодействуют через ORB.n и хуки ORB.x, hi, flush, gone."
+  ],
+  "style": "Сохранять существующие 15 тем, CSS-переменные, кнопки, переходы и раскладку. База style.css, дополнения extra.css и emoji.css, финальные скругления и акценты ui11.css. Использовать текущие компоненты app3.js. Проверять 390 и 1440 px. Не редактировать index.html вручную.",
+  "index": {
+    "app3.js": {
+      "sha": "ad616ea5b548150a6240b25c320b246fb66e79a9",
+      "summary": "app3.js",
+      "symbols": "$:2 esc:3 rnd:5 I:31 SK:34 savePrefs:60 D:61 isDarkNow:62 applySkin:63 sk:64 setSkin:71 sk0:72 go:73 svgURI:80 applyLook:90 Snd:104 ensure:106 play:115 hash:131 isBig:133 chatById:144 nameOfChat:145 first:146 nameOf:147 initials:148 avImg:149 avKey:150 meAv:151 av:152 avP:161 phIn:162 emH:163 rich:164 pad:165 fmtT:166 sameDay:167 fmtList:169 dayLabel:171 short:173 spaced:174 previewOf:175 last:187 toast:188 ripple:191 burst:193 syncFilters:206 match:207 sorted:208 buildTabs:209 updateTabs:210 moveInk:215 slotNm:217 slotTm:218 slotR2:219 mkChat:228 patchChat:231 renderList:238 items:240 keep:242 need:249 hl:257 codeHTML:258 wave:259 mmss:260 pollHTML:261 rxBtn:263 rxHTML:264 tickH:265 msgHTML:266 postHTML:291 flags:298 near:299 updFlags:301 buildMsgs:302 status:313 on:321 setStat:323 renderHead:326 renderPin:331 composer:340 openChat:347 order:353 onScroll:372 atBottom:373 scrollBottom:374 fit:375 syncSnd:376 showTyping:379 hideTyping:385 typing:386 addMsg:392 updTick:413 send:414 pickReply:426 botReply:438 respond:456 react:465 updatePoll:478 p:479 countTo:483 renderReply:484 setReply:486 clearReply:487 goTo:488 delMsg:489 el:491 togglePlay:500 c:501 upd:505 stopPlay:508 startRec:510 endRec:511 closeMenus:514 showMenu:515 msgMenu:524 it:526 copy:534 fallbackCopy:535 mediaOf:538 renderInfo:539 row:542 renderItab:556 toggleInfo:565 scrim:568 closeLayer:569 openDrawer:570 close:575 FMT:583 tgl:584 rg:585 seg:586 settingsPage:587 openSettings:613 draw:619 after:621 closeSettings:647 openPalette:648 close:652 draw:653 acts:657 run:663 lightbox:671 pickPop:688 doSend:745 removeChat:766 moveChat:767 t:775 livePost:806 ambient:809"
+    },
+    "build.py": {
+      "sha": "baeae972615081b15b6f702b9b73baa363e03db4",
+      "summary": "build.py",
+      "symbols": "image:4 scale:11"
+    },
+    "data.js": {
+      "sha": "92ac47a12ff06a3989249ad8e5a51fbe801c348c",
+      "summary": "===== Procedural pictures (no external assets) ===== ",
+      "symbols": "rng:3 scene:4 m:75 byId:187"
+    },
+    "data2.js": {
+      "sha": "972e623cc15cb57a2b44668be9636e002f1d851e",
+      "summary": "===== Этап 3: картинки, профили, дни рождения, истории, каталог каналов ===== ",
+      "symbols": "PH_ALL:4 isImg:5 imgSrc:6 _bd:10 R:13"
+    },
+    "emoji.css": {
+      "sha": "4682ee66193b6e413319bd1af5bece813df72fa0",
+      "summary": "===== Орбитки ===== ",
+      "symbols": ".ce:2 .ce:3 .ce:4 .ce:5 .a-pulse:5 .ce:6 .a-float:6 .ce:7 .a-flick:7 .ce:8 .a-flick2:8 .ce:9 .a-twk:9 .ce:10 .a-twk2:10 .ce:11 .a-spin:11 .ce:12 .a-shake:12 .ce:13 .a-bob:13 .ce:14 .a-hover:14 .ce:15 .a-bounce:15 .ce:16 .a-tear:16 .ce:17 .a-stream:17 .ce:18 .a-look:18 .ce:19 .a-brow:19 .ce:20 .a-mouth:20 .ce:21 .a-zz:21 .ce:22 .a-bubble:22 .ce:23 .a-glide:23 .ce:24 .a-glint:24 .ce:25 .a-pop:25 .ce:26 .a-conf:26 .ce:27 .a-coin:27 .ce:28 .a-launch:28 .ce:29 .a-flame:29 .ce:30 .a-blink:30 .ce:31 .a-roll:31 .ce:32 .a-liquid:32 .ce:33 .a-lid:33 .ce:34 .a-rays:34 .ce:35 .a-gold:35 .ce:36 .a-sweep:36 .ce:37 .a-beam:37 .ce:38 .a-bl:38 .cebig:71 .cebig:72 .ce:72 .cebig:73 .cebig:74 .hit:74 .msg:77 .cem:77 .bub:77 .msg:77 .cem:77 .bub:77 .msg:78 .cem:78 .meta:78 .rx:79 .em:79 .ce:79 .menu:80 .rxr:80 .ce:80 .menu:81 .rxr:81 .tx:82 .ce:82 .pt:83 .ce:83 .pt:84 .cept:84 .popup:87 .emo:87 .g:87 .ceg:87 .ceg:88 .ceg:89 .ce:89 .ceg:90 .ce:90 .ceg:91 .lk:91 .ce:91 .ceg:92 .lk:92 .ceg:93 .ceg:94 .pr:94 .et:95 .t3:95 .ink2:95 .shw:98 .shw:99 .prem-star:102 .prem-star:103 .prem-star:104 .pv-hero:105 .pv-hero:107 .pv-hero:107 .pv-hero:108 .pv-hero:108 .pv-hero:110 .ce:110 .pv-hero:111 .pv-hero:112 .pv-pl:113 .pv-pl:114 .pv-pl:115 .pv-pl:115 .pv-pl:116 .pv-pl:117 .on:117 .pv-pl:118 .pv-ft:119 .pv-ft:120 .pv-ft:121 .pv-ft:122 .pv-ft:123 .pv-ft:123 .pv-demo:124 .btn:125 .pr:125 .av:127 .premr:127 .av:128 .premr:128 .pbadge:129 .strs:132 .strs:133 .strs:134 .hide:134 .st1:135 .st1:136 .nm:136 .st1:137 .rg:137 .st1:138 .rg:138 .st1:138 .rg:138 .st1:139 .seen:139 .rg:139 .st1:140 .rg:140 .av:140 .st1:141 .me:141 .rg:141 .st1:142 .me:142 .plus:142 .st1:143 .me:143 .plus:143 .st1:144 .me:144 .has:144 .rg:144 .sv:145 .sv:146 .out:146 .sv:147 .card:147 .sv:148 .card:148 .sv:150 .card:150 .sv:151 .bars:151 .sv:152 .bars:152 .sv:153 .bars:153 .sv:154 .bars:154 .done:154 .sv:155 .who:155 .sv:156 .who:156 .av:156 .sv:156 .who:156 .sv:156 .who:156 .sv:157 .who:157 .x:157 .sv:158 .cap:158 .sv:159 .zone:159 .sv:159 .zone:159 .l:159 .sv:159 .zone:159 .r:159 .sv:160 .rep:160 .sv:161 .rep:161 .sv:162 .rep:162 .sv:163 .rep:163 .sv:164 .rep:164 .sv:164 .rep:164 .ce:164 .sv-pick:165 .sv-pick:166 .sv-pick:167 .sv-pick:168 .on:168 .sv-pick:169 .bdb:172 .bdb:173 .bdb:175 .ce:175 .bdb:176 .bdb:176 .bdb:176 .bdb:177 .bdb:178 .bdb:178 .bdb:179 .done:179 .bdb:179 .done:179 .bdm:180 .pinbar:182 .bdc:182 #ff6a88:182 .pinbar:182 .bdc:182 .pinbar:183 .bdc:183 .go:183 .pinbar:184 .bdc:184 .go:184 .pinbar:185 .bdc:185 .ce:185 .bdl:186 .bdl:187 .mem:187 .bdl:188 .mem:188 .bdl:189 .mem:189 .dl:189 .conf:190 .sres:193 .sres:194 .out:194 .sres:195 .sres:196 .sr:197 .sr:198 .sr:198 .sr:199 .av:199 .sr:200 .bd2:200 .sr:200 .bd2:200 .sr:201 .bd2:201 .sr:202 .sr:203 .sub:203 .sr:204 .sub:204 .on:204 .sr:205 .sub:205 .sres:206 .empty:206 .sres:207 .hint:207 .sres:208 .hint:208 .sres:209 .hint:209 .cat:212 .cc:213 .cc:214 .cv:214 .cc:215 .cv:215 .cc:215 .cv:215 .cc:216 .bd2:216 .cc:216 .cc:217 .cc:218 .sub:218 .cc:219 .sub:219 .on:219 .cc:220 .sub:220 .chips2:221 .chips2:222 .chips2:223 .on:223 .av:226 .av:227 .hasimg:227 .av:228 .hasimg:228 .on:228 .ph:229 .ph:230 .ph:231 .ld:231 .mg:233 .mg:233 .lb:234 .fr:234 .drawer:235 .top:235 .av:235 .hasimg:235 .hero:236 .av:236 .hasimg:236 .hero:237 .bdtag:237 .hero:238 .bdtag:238 .ce:238 .kv:239 .go2:239 .emo:240 .g:240 .ceg:240 .emo:241 .g:241 .ceg:241 .emo:242 .g:242 .ceg:242 .bdb:243 .soon:243 .bdb:243 .soon:243 .pv-em:244 .pv-em:245 .ce:245 .pal:246 .sheet:246 .pal:247 .sheet:247 .rs:247 .sh2:248 .sv:249 .stage:249 .pt:250 .shw:251 .ce:251 .menu:252 .rxr:252 .menu:253 .rxr:253 .pv-em:253 #notes:256 .nb:257 .nb:258 .nr:258 .nb:259 .nav:259 .av:259 .nb:260 .nt:260 .nb:260 .nt:260 .nb:261 .nt:261 .nb:262 .nt:262 .nb:263 .nx:263 .nb:264 .na:264 .nb:265 .na:265 .nb:266 .na:266 .nb:267 .nrp:267 .nb:268 .nrp:268 .nb:269 .rep:269 .nrp:269 .nb:270 .nrp:270 .nb:271 .rep:271 .nrp:271 .nb:272 .nrp:272 .nb:273 .nrp:273 .nb:274 .nrp:274 .ib:274 .nb:275 .nrp:275 .ok:275 .nb:275 .nrp:275 .ok:275 .nb:276 .npb:276 #notes:277 .gav:279 .gav:280 .gav:281 .gav:282 .on:282 .gav:282 .gcnt:283 .gm:284 .gm:284 .gm:285 .chk:285 .gm:286 .chk:286 .gm:287 .on:287 .chk:287"
+    },
+    "emoji.js": {
+      "sha": "0f862639cc3da62447712863526ebb0e22cafc4c",
+      "summary": "===== Орбитки: оригинальные анимированные эмодзи (SVG + CSS), без внешних файлов ===== ",
+      "symbols": "_star:2 _face:3 _spark:5 ceSVG:33 ceH:34 ceU:35"
+    },
+    "extra.css": {
+      "sha": "ed28efee4661669a940fb151be061a1c5ad18e82",
+      "summary": "===== v1.1: motion, sound UI, overflow fixes ===== ",
+      "symbols": ".col:24 .cmp:24 .row:24 .replybar:24 .chbar:24 .toast:25 .day:26 .unrd:26 .chat:29 .chat:30 .chat:31 .ripple:31 .ripple:32 .chat:33 .active:33 .chat:34 .active:34 .chat:35 .active:35 .chat:36 .pv:36 .chat:36 .tm:36 .chat:36 .nm:36 .chat:36 .tick:36 .chat:37 .bg:37 .chat:38 .bg:38 .bump:38 .tab:38 .cnt:38 .bump:38 .chat:39 .ent:39 .av:40 .av:41 .online:41 .on:41 .tab:42 .cnt:42 .app:45 .msg:45 .new:45 .app:45 .post:45 .new:45 .app:46 .msg:46 .new:46 .app:46 .post:46 .new:46 .app:46 .msg:46 .stag:46 .app:47 .msg:47 .in:47 .new:47 .app:47 .msg:47 .in:47 .stag:47 .app:48 .msg:48 .out:48 .new:48 .app:48 .msg:48 .out:48 .stag:48 .app:49 .post:49 .new:49 .app:50 .msg:50 .new:50 .app:50 .post:50 .new:50 .app:50 .msg:50 .stag:50 .app:51 .msg:51 .new:51 .app:51 .msg:51 .stag:51 .app:51 .post:51 .new:51 .app:51 .post:51 .stag:51 .app:52 .msg:52 .stag:52 .app:52 .msg:52 .stag:52 .app:52 .msg:52 .stag:52 .msg:53 .bub:53 .msg:54 .av:54 .msg:55 .last:55 .av:55 .msg:56 .first:56 .sender:56 .noav:57 .msg:57 .av:57 .sender:58 .bub:59 .bub:60 .tx:60 .meta:61 .ph:62 .tk:63 .td:63 .trow:64 .trow:65 .out:65 .tdots:66 .tdots:67 .tdots:68 .tdots:68 .hov:69 .msg:70 .in:70 .hov:70 .msg:71 .out:71 .hov:71 .msg:72 .hov:72 .hov:73 .hov:74 .hov:74 .hov:74 .hov:75 .rx:78 .rx:79 .n:79 .rx:80 .nw:80 .rx:81 .bump:81 .rx:82 .n:82 .roll:82 .rx:83 .pt:84 .vc:87 .vc:88 .pl:88 .vc:89 .pl:89 .vc:90 .pl:90 .ic-pause:90 .vc:91 .on:91 .pl:91 .ic-play:91 .vc:92 .on:92 .pl:92 .ic-pause:92 .vc:93 .on:93 .pl:93 .wf:94 .wf:95 .cur:95 .vi:96 .vs:97 .vs:98 .recbar:101 .box:102 .rec:102 .recbar:102 .recbar:103 .rd:103 .recbar:104 .rtm:104 .recbar:105 .rw:105 .recbar:106 .rw:106 .rcx:107 .rcx:108 .rcx:108 .rcx:108 .poll:111 .po:112 .po:112 .po:113 .tx:113 .fl:114 .fl:114 .fl:115 .fl:115 .rq:116 .rq:116 .rq:116 .lk:117 .lk:117 .lk:117 .lk:117 .bub:118 .code:118 .bub:119 .ph:119 .bub:119 .ph:119 .ph:119 .post:120 .pb:120 .post:120 .pb:120 .replybar:123 .ri:123 .replybar:124 .out:124 .pinbar:125 .out:125 .chbar:126 .chbar:127 .chbar:128 .mi:128 .chbar:128 .flip:128 .mi:128 .et:129 .popup:130 .et:130 .popup:131 .et:131 .on:131 .et:132 .ink2:132 .emo:133 .g:133 .st:133 .emo:133 .g:133 .st:133 .emo:134 .g:134 .popup:135 .attm:135 .popup:136 .ci:136 .popup:136 .ci:136 .menu:137 .menu:138 .rxr:138 .ibody:141 .kv:142 .mg:143 .kv:144 .mem:144 .kv:144 .mem:145 .mem:145 .hero:146 .opt:147 .mem:147 .kv:147 .menu:147 .popup:147 .drawer:147 .pal:147 .it:147 .chip:147 .th:147 .tab:147 .notilt:148 .chat:148 .opt:148 .th:148 .chip:148 .mem:148 .menu:148 .popup:148 .kv:148 .drawer:148 .pal:148 .it:148 .tab:148 .btn:148 .dot:148 .drawer:149 .drawer:150 .top:150 .drawer:150 .top:150 .pal:151 .it:151 .pal:151 .it:151 .toast:152 .th:153 .opt:156 .stack:156 .opt:157 .kbd:157 .opt:158 .rng:159 .seg:160 .seg:161 .seg:162 .on:162 .chips:163 .acc:163 .dot:164 .dot:165 .on:165 .dot:165 .dot:166 .pick:166 .dot:167 .pick:167 .btnrow:168 .para:169 .prof:170 .pi:170 .prof:170 .pi:170 .modal:171 .nav:171 .nobg:174 .wall:174 .noblur:175 .noblur:176 .hd:176 .noblur:176 .pinbar:176 .compact:177 .msg:177 .first:177 .compact:177 .msg:177 .compact:177 .bub:177 .compact:177 .chat:177 .compact:177 .chat:177 .av:177"
+    },
+    "feat.js": {
+      "sha": "88f70601e5d5e009d74a9c72a86e1b5c93125a23",
+      "summary": "---------- Этап 3: Орбитки, Премиум, дни рождения, истории, поиск, каталог ---------- ",
+      "symbols": "norm:7 premStar:9 ptFill:12 shower:13 confetti:21 ceFx:29 ceGrid:34 sheet:44 ensureChat:51 c:52 togglePrem:58 premHTML:63 bdToday:74 bdNext:75 bdDays:76 bdAge:77 yrs:78 dayW:79 bdDate:80 bdISO:81 bdRow:82 WISHES:87 bdBar:88 renderBd:92 ks:94 congrats:102 live:107 openBdays:112 ks:113 stAgo:124 renderStories:125 keys:127 openStory:133 order:136 svShow:150 svNext:165 svPrev:170 svClose:174 svSend:178 addStory:184 chanList:193 syncSubBtns:194 subscribe:195 unsub:199 chanCard:200 openCatalog:202 list:204 sh:205 hlq:214 msgText:215 openSearch:216 closeSearch:220 doSearch:221 finishSearch:222 drawSearch:223 row:225 chRow:226 ppRow:227 top:230 ppl:232 hit:236 chats:237 chs:240 ppl:242 onSres:250"
+    },
+    "feat10.js": {
+      "sha": "d5e04aebfde75bf36e64a7a26ce6cfec2f556f15",
+      "summary": "---------- Этап 10А: E2E-шифрование, транспорт, группы с подписью ---------- ",
+      "symbols": "M:5 ekReady:7 pks:8 pairKey:9 seal:10 unseal:11 hi2:16 dispatch:18 onG2:22"
+    },
+    "feat10b.js": {
+      "sha": "4515653fa89d0f02df1f101db9acb761c248e15d",
+      "summary": "feat10b (1/3): свой TURN (T10-1), диагностика соединений (T10-25), секции вкладки «Аккаунт» через ORB.sec ",
+      "symbols": "q:3 val:4 saveTurn:7 connInfo:10 runDiag:14 base:22 hashLink:24 q:33 okKey:34 theme:36 closeBox:37 box:38 okCode:50 relayTo:51 accept:58"
+    },
+    "feat10c.js": {
+      "sha": "74ea3f38ce80edebb8283f6b0cbfecf1546dc3a7",
+      "summary": "feat10c (1/2): скрытые чаты (T10-13), самоудаление (T10-9), код безопасности (T10-11), профиль друга (T10-17) ",
+      "symbols": "btn:4 hp:5 askPw:7 pwDone:8 leave:11 showHid:12 setHid:13 safety:17 ttlBox:18 list:41 decorate:42 redraw:43 addSticker:44 sendSticker:46 DAY:51 remind:52 canBio:58 bio:60 rnd:61"
+    },
+    "feat10d.js": {
+      "sha": "33c7b46e7fdbd6739f99b9d7da0b4d4908fec020",
+      "summary": "feat10d: активность ПК — программы и игры (T10-19), музыка (T10-20), приватные режимы (T10-21) ",
+      "symbols": "q:3 norm:11 opt:12 excluded:13 save:21"
+    },
+    "feat10m.js": {
+      "sha": "cf8006db669fddd521fb88cfd3e01644aae8d9bd",
+      "summary": "---------- Этап 10Б: сообщения (ответы, пересылка, голос, файлы, очередь) ---------- ",
+      "symbols": "fmtSize:6 refOf:7 findMsg:8 resolveRe:9 kindOf:11 targetsOf:12 emit:13 drain:14 prog:15 head:16 transmit:18 deliver:31 flushFor:40 recvMsg:44 finishRx:51"
+    },
+    "feat10n.js": {
+      "sha": "4ceeeac8724d9baaca9e2908edf0e0fa7e147b6f",
+      "summary": "---------- Этап 10Б (2): правки, реакции, закрепы, таймер, вложения ---------- ",
+      "symbols": "fan:6 ttlName:22 closePop:32 pick:33 sendPhoto:34 sendFile:35"
+    },
+    "feat2.js": {
+      "sha": "dc44de8add1bdbae35e2399147d53a79c162eeba",
+      "summary": "---------- Этап 4: баннеры-уведомления, группы, поиск в чате, правка, пересылка, @-упоминания, Орбитки ★ -----",
+      "symbols": "noteHide:8 notify:13 noteTimer:32 quickSend:37 ndEnd:62 notifHTML:64 noteDemo:69 openNewGroup:73 upd:81 csClear:95 csMark:96 csRun:103 csShow:109 csStep:116 openCS:117 closeCS:123 canEdit:134 rerenderMsg:135 startEdit:140 cancelEdit:145 commitEdit:149 x:150 openForward:157 list:158 row:159 forwardTo:164 mnTok:175 mentionOpen:176 k:177 mnClose:180 mnUpdate:181 q:184 mnPick:190 useCE:209 toggleFav:210"
+    },
+    "feat3.js": {
+      "sha": "1229b50bcecd1160b7c983d32979780ec5dd8eca",
+      "summary": "---------- Этап 5: группы, закрепы, черновики, отложенная отправка, папки, @ ---------- ",
+      "symbols": "saveFolders:7 mentionsMe:8 ambList:9 hm:10 pinsOf:15 togglePin:16 unpinCur:17 pinNext:18 openPinList:19 draw:20 renderSched:31 schedAt:35 fireSched:36 schedTick:41 openLater:43 pad:45 go:51 openSchedList:58 draw:59 groupRows:74 gmAdd:77 refreshGroup:78 editGroup:79 addMembers:91 ppl:92 html:94 leaveGroup:101 infoAct5:106 foldersHTML:118 applyFolders:123 folderClick:124 folderSheet:131 f:132 chats:133 chatFolderSheet:144 cf:145"
+    },
+    "feat4.js": {
+      "sha": "67747eaeb566c5b5c753b0d8f233b304e166cde0",
+      "summary": "---------- Этап 6: звонки, архив, темы отдельных чатов ---------- ",
+      "symbols": "toggleArch:8 applyChatLook:17 openChatLook:25 get:26 html:27 callable:45 callBtn:46 chatMenuExtra:47 extraRows:51 r:52 infoAct6:57 fmtDur:65 peerKey:66 callLog:67 startCall:72 incomingCall:80 ringStart:85 connectCall:86 endCall:93 drawCall:105 updCall:114 b:120 incLoop:138"
+    },
+    "feat5.js": {
+      "sha": "7c6fbf071eddb655aff02d7e287a6e391b534185",
+      "summary": "---------- Этап 7: настоящий голос, видеосообщения-квадратики ---------- ",
+      "symbols": "audPlay:9 audSeek:10 audStop:11 clean:12 audC:13 vidC:14 pickMime:15 getMedia:16 toggleRecMode:21 recBegin:26 recMedia:37 audioRec:52 vrecShow:59 hideVrec:67 camLabel:68 camStart:73 mirrored:78 camSwitch:91 camFlip:102 ds:105 camMenu:111 recCleanup:116 recEnd:120 done:123 upH:145 vidHTML:162 vidStop:167 c:169 vidPlay:173 c:174 mkAmb:183"
+    },
+    "feat6.js": {
+      "sha": "471a6c6b0c24327b6b97ca4f229bdfd9618ad34c",
+      "summary": "---------- Этап 7: огонёк (серии общения), наряды, задания ---------- ",
+      "symbols": "dayNo:4 saveFl:6 tierOf:8 HOW:23 flameSVG:24 outfit:27 effN:34 skRisk:35 seedStreaks:36 streakMini:41 flameBtn:42 streakTouch:43 streakUp:48 qDay:56 questEvt:57 onMsg:58 claim:63 q:64 pool:65 qHTML:69 flameHero:74 wardHTML:79 openFlame:83 body:84 redraw:86 openFlameHub:93 list:94 body:95"
+    },
+    "feat7.js": {
+      "sha": "ae74e86aabb3b989faca7acb960d9e89dd860f12",
+      "summary": "---------- Этап 7: активность (как в Discord), конфиденциальность, устройства, данные, код-пароль ---------- ",
+      "symbols": "myAct:30 actOf:33 actArt:34 actText:35 actLine:36 hms:37 actCard:38 actCardWrap:46 myActLine:47 actRotate:48 ons:50 openActHub:56 body:57 opr:65 actPage:67 chips:68 privPage:75 devPage:81 dataPage:89 keysPage:96 setx:100 actPrev:108 drawerRefresh:109 devStop:111 devFill:112 devAct:118 loop:124 dataAct:126 settingsHook:135 pg:136 t:141 pinHash:144 pinSheet:145 chk:148 blockedSheet:152 keys:153 sessSheet:157 body:158 lockNow:166 unlock:173 draw:177 push:178 shake:180 kd:182"
+    },
+    "feat8.js": {
+      "sha": "588be40339a3b774eba20c6ae35a2e25f70e8a19",
+      "summary": "---------- Этап 8/9: регистрация как в Telegram, профиль, эмодзи-аватары ---------- ",
+      "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 onboard:51 dots:56 hint:57 view:58 fin:71 next:72"
+    },
+    "feat9.js": {
+      "sha": "8e6a91e777f63bbc333f47241b1ff61bcbec2b63",
+      "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
+      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 gone:50 sendImg:52 setAct:53 onNet:54 x:74 c:76 p2pSend:81 gsend:83 p2pEdit:84 p2pDel:85 imgJpeg:87 sendPhoto:88 pickFile:90 rmContact:94 mkGroup:95 mem:96 mkAgAct:100 agentAct:101 agPoll:102 curAct:105 pushAct:106 openNet:122 closeNet:124 rowsHTML:126 netRender:127 tabs:128 startScan:142 stopScan:144 doConn:145 doGen:146 exportAcc:147 importAcc:148 wipeAcc:149 netClick:150"
+    },
+    "main.js": {
+      "sha": "f3a9fbe8563b2e188d47cc9cfa9ec887c6c703de",
+      "summary": "main.js",
+      "symbols": "createWindow:4"
+    },
+    "orbit_agent.py": {
+      "sha": "3cd506f6f30aa7c202b579b1304b540da2e6a531",
+      "summary": "orbit_agent.py",
+      "symbols": "run:24 foreground_mac:32 foreground_linux:38 clean_track:54 exe_of:65 music_win:78 each:83 music:100 foreground:115 Handler:145 _cors:146 do_OPTIONS:152 do_GET:157 log_message:175 main:179"
+    },
+    "package.json": {
+      "sha": "0c9ceeb53c6b1c6afcebfbdf659412467b7b68fb",
+      "summary": "package.json",
+      "symbols": ""
+    },
+    "qr.js": {
+      "sha": "1be546120bb5217e1b987a57b5a04966d612906d",
+      "summary": "QR: байтовый режим, коррекция L, версии 1-40 ",
+      "symbols": "raw:5 mul:6 rsDiv:7 rsRem:8 alignPos:9 addEcc:10 COND:11 encode:12 put:17 m:22 set:23 finder:25 bit:29 fmt:30 apply:36 pen:37"
+    },
+    "smoke_common.js": {
+      "sha": "239e19ee4db3135702bf99d4ce87e8bd764a9ecf",
+      "summary": "Общий прогон для smoke_",
+      "symbols": "open:4 chat:13 back:14 n:22 run:41"
+    },
+    "smoke_desktop.js": {
+      "sha": "49c5fde5534dea66baeb0f5f5d8d6c8a25c58355",
+      "summary": "/home/claude/orbit/index.html');await p.waitForTimeout(18",
+      "symbols": ""
+    },
+    "smoke_mobile.js": {
+      "sha": "4373939ef3f079b6c1b182683a3fc9ad499307ca",
+      "summary": "/home/claude/orbit/index.html');await p.waitForTimeout(1500);await p.screenshot({path:'m1.png'});",
+      "symbols": ""
+    },
+    "smoke_notify_mobile.js": {
+      "sha": "b0ca4aaf534372bbe063d138eff77c77f1cecee9",
+      "summary": "/home/claude/orbit/index.html');await p.waitForTimeout(1200);",
+      "symbols": ""
+    },
+    "smoke_stage4.js": {
+      "sha": "0877bee91653f4f1582311ce1822fa96ddc5b1bd",
+      "summary": "/home/claude/orbit/index.html');await p.waitForTimeout(15",
+      "symbols": ""
+    },
+    "smoke_stage5.js": {
+      "sha": "0c2d09e0e4e263312325a0f9660e12adf7ad3a4d",
+      "summary": "smoke_stage5.js",
+      "symbols": "ok:8 us:29 n0:48"
+    },
+    "smoke_stage6.js": {
+      "sha": "c9bdcf353e3d9f2a4a3ca037dd63d9f94e77ca60",
+      "summary": "smoke_stage6.js",
+      "symbols": "ok:8 O:9"
+    },
+    "smoke_stage7.js": {
+      "sha": "4a095039f722eb40317e7c35b3dad6a07f872f8b",
+      "summary": "smoke_stage7.js",
+      "symbols": "ok:8"
+    },
+    "style.css": {
+      "sha": "5e951a5f05333ea4a1ba6ce744a5f374ed405305",
+      "summary": "Layout concept: three-column messenger. Chat list | conversation | contextual info panel; on phones it becomes",
+      "symbols": ".i:31 .noanim:34 .noanim:34 .noanim:34 .sel:36 .scroll:37 .scroll:38 .scroll:38 .app:40 .ib:43 .ib:44 .ib:45 .av:48 .av:49 .ch:49 .av:50 .i:50 .av:51 .on:51 .av:52 .online:52 .on:52 .side:55 .sh:56 .search:57 .search:58 .search:59 .search:60 .i:60 .kbd:61 .tabs:62 .tabs:63 .tab:64 .tab:65 .tab:66 .on:66 .tab:67 .tab:68 .on:68 .tabs:69 .ink:69 .list:70 .chat:71 .chat:72 .chat:73 .active:73 .chat:74 .bd:74 .chat:75 .r1:75 .chat:75 .r2:75 .chat:76 .nm:76 .chat:77 .nm:77 .chat:78 .tm:78 .chat:79 .pv:79 .chat:80 .pv:80 .chat:81 .pv:81 .ty:81 .chat:82 .bg:82 .chat:83 .bg:83 .mu:83 .chat:84 .pin:84 .chat:85 .active:85 .tm:85 .chat:85 .active:85 .pv:85 .chat:85 .active:85 .pv:85 .chat:85 .active:85 .nm:85 .chat:85 .active:85 .pin:85 .chat:85 .active:85 .tick:85 .chat:86 .active:86 .pv:86 .ty:86 .chat:87 .active:87 .bg:87 .chat:87 .active:87 .bg:87 .mu:87 .chat:88 .active:88 .av:88 .on:88 .tick:89 .ripple:90 .empty:92 .empty:93 .dots:94 .dots:95 .dots:96 .dots:96 .fab:99 .fab:100 .fab:100 .main:103 .wall:104 .wall:105 .wall:106 .hd:108 .hd:109 .back:109 .hd:110 .who:110 .hd:111 .who:111 .hd:112 .tt:112 .hd:113 .tt:113 .hd:114 .tt:114 .hd:115 .tt:115 .on:115 .pinbar:116 .pinbar:117 .pinbar:118 .pinbar:118 .pinbar:119 .pane:121 .pane:122 .swap:122 .msgs:124 .msgs:125 .smooth:125 .col:126 .day:127 .msg:128 .msg:129 .first:129 .msg:130 .out:130 .msg:131 .sp:131 .msg:132 .av:132 .bub:133 .msg:134 .in:134 .bub:134 .msg:134 .in:134 .first:134 .bub:134 .msg:134 .in:134 .last:134 .bub:134 .msg:135 .out:135 .bub:135 .msg:135 .out:135 .first:135 .bub:135 .msg:135 .out:135 .last:135 .bub:135 .msg:136 .last:136 .bub:136 .msg:137 .in:137 .last:137 .bub:137 .msg:138 .out:138 .last:138 .bub:138 .msg:139 .hl:139 .bub:139 .msg:141 .new:141 .msg:142 .out:142 .new:142 .msg:142 .in:142 .new:142 .msg:144 .stag:144 .sender:145 .meta:146 .msg:147 .out:147 .meta:147 .meta:148 .meta:149 .ed:149 .fwd:150 .msg:150 .out:150 .fwd:150 .fwd:151 .rq:152 .rq:153 .msg:154 .out:154 .rq:154 .msg:154 .out:154 .rq:154 .rq:155 .msg:155 .out:155 .rq:155 .rq:156 .ph:157 .ph:158 .ph:159 .big:160 .msg:161 .bigm:161 .bub:161 .msg:161 .bigm:161 .bub:161 .msg:161 .bigm:161 .meta:161 .vc:163 .vc:164 .pl:164 .msg:165 .out:165 .vc:165 .pl:165 .vc:166 .pl:166 .vc:167 .pl:167 .wf:168 .wf:169 .wf:170 .p:170 .vc:171 .fl:172 .fl:173 .ic:173 .fl:174 .ic:174 .msg:175 .out:175 .fl:175 .ic:175 .fl:176 .fl:176 .code:177 .code:178 .code:179 .code:180 .code:181 .k:181 #ff7b9c:181 .code:181 .s:181 .code:181 .c:181 .code:181 .f:181 .lk:182 .lk:183 .msg:183 .out:183 .lk:183 .lk:184 .msg:184 .out:184 .lk:184 .lk:185 .lk:185 .poll:186 .poll:187 .poll:187 .po:188 .po:189 .rd:189 .po:190 .sel:190 .rd:190 .msg:191 .out:191 .po:191 .sel:191 .rd:191 .po:192 .rd:192 .po:192 .sel:192 .rd:192 .po:193 .pc:193 .po:194 .tx:194 .po:195 .br:195 .po:196 .br:196 .msg:197 .out:197 .po:197 .br:197 #fff:197 .po:197 .br:197 .rx:198 .rx:199 .rx:200 .me:200 .msg:201 .out:201 .rx:201 #fff:201 .msg:201 .out:201 .rx:201 .me:201 .rx:202 .msg:203 .pending:203 .bub:203 .post:206 .post:207 .new:207 .post:208 .stag:208 .post:209 .ph:209 .post:209 .ph:209 .post:210 .pb:210 .post:211 .pb:211 .post:212 .pb:212 .post:213 .pf:213 .post:214 .pf:214 .sp:214 .post:214 .pf:214 .post:215 .pf:215 .post:216 .rx:216 .post:217 .rx:217 .post:218 .ph:218 .post:219 .code:219 .post:220 .lk:220 .cmp:223 .cmp:224 .row:224 .cmp:225 .box:225 .cmp:226 .cmp:227 .cmp:228 .box:228 .ib:228 .snd:229 .snd:230 .snd:231 .snd:232 .mic:232 .snd:232 .go:232 .snd:233 .has:233 .mic:233 .snd:233 .has:233 .go:233 .replybar:234 .replybar:235 .replybar:236 .replybar:236 .replybar:237 .chbar:239 .chbar:240 .popup:241 .popup:243 .popup:244 .popup:245 .ci:245 .popup:246 .ci:246 .emo:247 .emo:248 .g:248 .emo:249 .g:249 .emo:250 .g:250 .toBot:251 .toBot:252 .show:252 .toBot:252 .toBot:253 .info:256 .app:257 .info-open:257 .info:257 .info:258 .ih:258 .info:259 .ib0:259 .hero:260 .hero:261 .av:261 .hero:262 .hero:263 .hero:263 .on:263 .kv:264 .kv:265 .kv:266 .kv:267 .kv:267 .kv:267 .sep:268 .itabs:269 .itabs:270 .itabs:271 .on:271 .itabs:272 .itabs:273 .on:273 .mg:274 .mg:275 .mg:276 .mg:276 .mem:278 .mem:279 .mem:279 .av:279 .mem:279 .mem:279 .mem:280 .scrim:283 .scrim:2"
+    },
+    "tests/smoke_agent.py": {
+      "sha": "959e0c7f82f38afc33889ddbc6ee0728857d5af5",
+      "summary": "noqa: ",
+      "symbols": "friend_sees:24"
+    },
+    "tests/smoke_p2p.py": {
+      "sha": "78a2f44887bf0df8df26c260d48755f3783e37f2",
+      "summary": "тестовая копия: __t даёт тесту доступ к функциям внутри замыкания (в сборку не попадает)",
+      "symbols": "client:18 connect:36 got:45 do:49 ok:53"
+    },
+    "tests/smoke_p2p_lib.py": {
+      "sha": "d56d5fb7181b1ed5e84eccede7c42a39fedf951c",
+      "summary": "тестовая копия: __t даёт тесту доступ к функциям внутри замыкания (в сборку не попадает)",
+      "symbols": "make_test_page:11 client:18 connect:36 got:45 do:49 ok:53"
+    },
+    "tests/smoke_stage9.py": {
+      "sha": "8195d14687d3d07856ee4bddd9ea2818a7e900d6",
+      "summary": "tests/smoke_stage9.py",
+      "symbols": "run:11"
+    },
+    "tests/smoke_ui10.py": {
+      "sha": "29e2d7ac986e586c7f2a0fe6cb2b294203247261",
+      "summary": "tests/smoke_ui10.py",
+      "symbols": "t:16"
+    },
+    "ui11.css": {
+      "sha": "273f0242f2bb0274feea396e6805072dfb92666b",
+      "summary": "Этап 11: скруглённый, насыщенный интерфейс в духе Telegram. Только переопределения, разметка не менялась. ",
+      "symbols": ".scroll:3 .sh:5 .search:6 .search:7 .tabs:8 .tabs:9 .ink:9 .tab:10 .tab:11 .on:11 .list:12 .chat:13 .chat:14 .av:14 .chat:15 .nm:15 .chat:16 .bg:16 .chat:17 .active:17 .av:18 .av:19 .ch:19 .fab:20 .empty:21 .empty:22 .o10invb:23 .wall:25 .hd:26 .hd:27 .who:27 .hd:28 .tt:28 .pinbar:29 .day:30 .col:32 .msg:33 .bub:34 .msg:35 .in:35 .bub:35 .msg:35 .in:35 .first:35 .bub:35 .msg:36 .out:36 .bub:36 .msg:36 .out:36 .first:36 .bub:36 .msg:37 .in:37 .last:37 .bub:37 .msg:37 .out:37 .last:37 .bub:37 .bub:38 .mo:38 .cmp:40 .cmp:41 .box:41 .cmp:42 .cmp:43 .box:43 .ib:43 .menu:45 .menu:46 .menu:46 .it:46 .modal:47 .drawer:48 .info:49 .sres:50 .sr:50 .kbd:51 .hd:52 .col:52 .cmp:52 .chat:52 .av:52"
+    }
+  },
+  "goal": "Орбита — мессенджер с P2P, личными и групповыми чатами.",
+  "architecture": "build.py объединяет app3.js, feat*.js и CSS в index.html. feat9.js — соединение и QR, feat10.js — защищённый обмен, feat10m.js — сообщения. Проверки в tests/. Регистрация feat8.js, настройки сети feat10b.js, скрытые чаты feat10c.js, активность feat10d.js, desktop main.js. Проверка сборки python build.py, базовый тест python tests/smoke_stage9.py.",
+  "generated": [
+    "index.html"
   ]
 }
