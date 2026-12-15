@@ -88,7 +88,7 @@ function imgJpeg(file,max,q){return new Promise((ok,no)=>{const u=URL.createObje
 async function sendPhoto(c,file){if(c.t==='group'){toast('Фото в группах пока не поддерживаются');return}let d;try{d=await imgJpeg(file,1280,.82)}catch(e){toast('Не удалось открыть изображение: формат не поддерживается браузером');return}
 const x={f:'me',out:true,x:'',photo:d,st:'sent'};Snd.play('send');addMsg(c,x);if(!sendImg(CONN[c.p],x)){x.pend=1;toast('Друг не в сети: фото отправится при подключении')}}
 function pickFile(c){if(ORB.attach)return ORB.attach(c);const i=document.createElement('input');i.type='file';i.accept='image/*,.heic,.heif,.avif,.bmp,.gif,.webp,.jpg,.jpeg,.png,.tif,.tiff';i.onchange=()=>{const f=i.files[0];if(f)sendPhoto(c,f)};i.click()}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#attBtn');if(b){const c=chatById(S.active);if(c&&c.p2p){e.stopPropagation();e.preventDefault();pickFile(c)}return}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#attBtn');if(b){const c=chatById(S.active);if(c){e.stopPropagation();e.preventDefault();pickFile(c)}return}
 if(e.target.closest&&e.target.closest('#fab')){e.stopPropagation();e.preventDefault();openNet('f')}},true);
 let lastTyp=0;document.addEventListener('input',e=>{if(e.target.id!=='inp')return;const c=chatById(S.active);if(!c||!c.p2p||c.t!=='user')return;const n=Date.now();if(n-lastTyp>2500){lastTyp=n;tx(CONN[c.p],{t:'typ'})}});
 function rmContact(k){const i=CHATS.findIndex(x=>x.p2p&&x.t==='user'&&x.p===k);if(i>=0){if(S.active===CHATS[i].id)S.active=null;CHATS.splice(i,1)}const st=CONN[k];delete CONN[k];if(st){try{st.pc.close()}catch(e){}}delete PEOPLE[k];delete ACTP[k];renderList();saveNet()}

@@ -36,7 +36,7 @@ function recBegin(kind,o){
 }
 async function recMedia(r){
   try{if(!MEDIA_OK)throw new Error('nomedia');r.stream=await getMedia(r.kind)}
-  catch(e){r.demo=true;if(!recWarned){recWarned=true;toast(e&&e.name==='NotAllowedError'?'Нет доступа к '+(r.kind==='video'?'камере и микрофону':'микрофону')+'. Работает демо-режим.':'Камера или микрофон недоступны. Работает демо-режим.')}}
+  catch(e){r.demo=true;if(!recWarned){recWarned=true;toast(e&&e.name==='NotAllowedError'?'Нет доступа к '+(r.kind==='video'?'камере и микрофону':'микрофону')+'. Работает демо-режим.':(window.isSecureContext===false?'Запись работает только при открытии по HTTPS или localhost. Работает демо-режим.':'Камера или микрофон недоступны. Работает демо-режим.'))}}
   if(S.rec!==r){recCleanup(r);return}
   const rw=$$('.recbar .rw i');
   if(r.stream&&r.stream.getAudioTracks().length){

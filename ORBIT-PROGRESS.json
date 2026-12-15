@@ -13,26 +13,27 @@
     },
     {
       "id": "T2",
-      "title": "Отправка голосовых сообщений и кружков (видео-сообщений) через P2P",
+      "title": "Голосовые и кружки через P2P",
       "files": [
         "feat10m.js",
-        "feat9.js",
-        "app3.js"
+        "feat5.js",
+        "feat9.js"
       ],
       "accept": "Запись через MediaRecorder, отправка, воспроизведение у собеседника",
-      "remaining": "Найти обработчики записи, исправить разрешения/кодеки/передачу",
-      "state": "todo"
+      "remaining": "Ручная проверка записи и приёма у друга (HTTPS/localhost обязательны для микрофона/камеры); воспроизведение vid у получателя",
+      "state": "review",
+      "lastPatch": "T2/T3: feat10m — добавлен тип 'vid' (кружки): отправка blob через blob-URL, приём → ex.vid, лимит чанков 2500; голос уже шёл через 'voice'. feat5 — понятное сообщение, если запись недоступна из-за небезопасного контекста (не HTTPS/localhost). feat9 — кнопка вложений открывает выбор фото/файла с устройства во всех чатах, не только p2p; ORB.send не помечает pend и не показывает «Друг не в сети» в демо-чатах. Не проверено в браузере: нужна ручная проверка записи и передачи."
     },
     {
       "id": "T3",
-      "title": "Добавление фото с устройства (input file / галерея)",
+      "title": "Добавление фото с устройства",
       "files": [
-        "app3.js",
+        "feat9.js",
         "feat10m.js"
       ],
       "accept": "Выбор фото с устройства, сжатие, отправка и показ в чате",
-      "remaining": "Найти обработчик вложений",
-      "state": "todo"
+      "remaining": "Ручная проверка выбора фото в демо- и P2P-чатах",
+      "state": "review"
     },
     {
       "id": "T4",
@@ -71,12 +72,15 @@
     }
   ],
   "errors": {},
-  "note": "T6 блок 2: при открытом поиске появляется видимая круглая кнопка «×» (aria-label «Закрыть поиск») справа в шапке — вызывает finishSearch; удаляется в closeSearch. Демо-подсказки, каталог каналов и остальное не тронуты. Не проверено в браузере.",
-  "next": "T2/T3: найти запись голосовых/кружков и добавление фото (mic, startRec, input file) и починить",
+  "note": "T2/T3: feat10m — добавлен тип 'vid' (кружки): отправка blob через blob-URL, приём → ex.vid, лимит чанков 2500; голос уже шёл через 'voice'. feat5 — понятное сообщение, если запись недоступна из-за небезопасного контекста (не HTTPS/localhost). feat9 — кнопка вложений открывает выбор фото/файла с устройства во всех чатах, не только p2p; ORB.send не помечает pend и не показывает «Друг не в сети» в демо-чатах. Не проверено в браузере: нужна ручная проверка записи и передачи.",
+  "next": "T5: анимации — найти выбор анимации в настройках (S.anim, EASE, D()) и тяжёлые эффекты (blur/box-shadow/layout) в css",
   "changed": [
-    "feat.js"
+    "feat10m.js",
+    "feat5.js",
+    "feat9.js"
   ],
   "receipts": [
+    "8202629567155-9ed97346-873f-4477-a2a4-22df82a22c09",
     "8202629640454-52f4968b-3022-467b-9dd3-711f44e213b3",
     "8202629667543-7a42a18c-26e2-4376-9820-586efdd7d00c",
     "8202629701497-9be4b2fa-0c08-46c7-9a91-9841aecf4a40",
@@ -135,6 +139,10 @@
   ],
   "map": [
     {
+      "files": "feat10m.js feat5.js feat9.js",
+      "purpose": "T2/T3: feat10m — добавлен тип 'vid' (кружки): отправка blob через blob-URL, приём → ex.vid, лимит чанков 2500; голос уже"
+    },
+    {
       "files": "feat.js",
       "purpose": "T6 блок 2: при открытом поиске появляется видимая круглая кнопка «×» (aria-label «Закрыть поиск») справа в шапке — вызыв"
     },
@@ -149,10 +157,6 @@
     {
       "files": "feat9.js",
       "purpose": "T1 блок 2: быстрое подключение в 2 клика — «Пригласить друга» показывает код XXXX-XXXX и публикует offer в ntfy.sh (SSE "
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "T1 блок 1: ICE — доп. STUN + публичные TURN (UDP/TCP/TLS) по умолчанию для разных сетей/симметричного NAT; gathered() вы"
     }
   ],
   "decisions": [
@@ -223,9 +227,9 @@
       "symbols": "q:3 norm:11 opt:12 excluded:13 save:21"
     },
     "feat10m.js": {
-      "sha": "cf8006db669fddd521fb88cfd3e01644aae8d9bd",
+      "sha": "cff7377220f8e571c473a7d88b7ee2972e505f27",
       "summary": "---------- Этап 10Б: сообщения (ответы, пересылка, голос, файлы, очередь) ---------- ",
-      "symbols": "fmtSize:6 refOf:7 findMsg:8 resolveRe:9 kindOf:11 targetsOf:12 emit:13 drain:14 prog:15 head:16 transmit:18 deliver:31 flushFor:40 recvMsg:44 finishRx:51"
+      "symbols": "fmtSize:6 refOf:7 findMsg:8 resolveRe:9 kindOf:11 targetsOf:12 emit:13 drain:14 prog:15 head:16 transmit:18 deliver:32 deliver:39 flushFor:41 recvMsg:45 addMsg:48 finishRx:52"
     },
     "feat10n.js": {
       "sha": "4ceeeac8724d9baaca9e2908edf0e0fa7e147b6f",
@@ -248,9 +252,9 @@
       "symbols": "toggleArch:8 applyChatLook:17 openChatLook:25 get:26 html:27 callable:45 callBtn:46 chatMenuExtra:47 extraRows:51 r:52 infoAct6:57 fmtDur:65 peerKey:66 callLog:67 startCall:72 incomingCall:80 ringStart:85 connectCall:86 endCall:93 drawCall:105 updCall:114 b:120 incLoop:138"
     },
     "feat5.js": {
-      "sha": "7c6fbf071eddb655aff02d7e287a6e391b534185",
+      "sha": "8e7ae1fa0465bddeb2b7c8b978987d18236a13ae",
       "summary": "---------- Этап 7: настоящий голос, видеосообщения-квадратики ---------- ",
-      "symbols": "audPlay:9 audSeek:10 audStop:11 clean:12 audC:13 vidC:14 pickMime:15 getMedia:16 toggleRecMode:21 recBegin:26 recMedia:37 audioRec:52 vrecShow:59 hideVrec:67 camLabel:68 camStart:73 mirrored:78 camSwitch:91 camFlip:102 ds:105 camMenu:111 recCleanup:116 recEnd:120 done:123 upH:145 vidHTML:162 vidStop:167 c:169 vidPlay:173 c:174 mkAmb:183"
+      "symbols": "audPlay:9 audSeek:10 audStop:11 clean:12 audC:13 vidC:14 pickMime:15 getMedia:16 toggleRecMode:21 toast:24 recBegin:26 recMedia:35 recMedia:37 audioRec:52 vrecShow:59 hideVrec:67 camLabel:68 camStart:73 mirrored:78 camLabel:89 camSwitch:91 camFlip:102 ds:105 camMenu:111 showMenu:114 recCleanup:116 clearInterval:117 recEnd:120 done:123 send:129 $:135 $:139 upH:145 $:152 $:155 vidHTML:162 vidStop:167 c:169 vidPlay:173 c:174 mkAmb:183"
     },
     "feat6.js": {
       "sha": "471a6c6b0c24327b6b97ca4f229bdfd9618ad34c",
@@ -268,7 +272,7 @@
       "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 onboard:51 dots:56 hint:57 view:58 fin:71 next:72"
     },
     "feat9.js": {
-      "sha": "8711d4c6a59de1134556091d41650989b3ba2c41",
+      "sha": "eab6255ca104629ee79e5239c7c5a926c7ee2247",
       "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
       "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 gone:50 sendImg:52 setAct:53 onNet:54 pushAct:62 x:74 c:76 p2pSend:81 gsend:83 p2pEdit:84 p2pDel:85 imgJpeg:87 sendPhoto:88 pickFile:90 rmContact:94 mkGroup:95 mem:96 mkAgAct:100 agentAct:101 agPoll:102 setInterval:103 curAct:105 pushAct:106 setInterval:107 openNet:122 closeNet:124 rowsHTML:126 netRender:127 tabs:128 startScan:143 loop:152 stopScan:154 rvNew:156 rvNorm:157 rvPut:158 rvGet:159 rvStop:160 rvWatch:161 doConn:162 doGen:163 exportAcc:164 importAcc:165 wipeAcc:166 netClick:167 setInterval:186 setInterval:188 setInterval:189 setTimeout:190"
     },
@@ -373,5 +377,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T2"
+  "active": "T5"
 }
