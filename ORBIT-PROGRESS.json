@@ -2,13 +2,14 @@
   "tasks": [
     {
       "id": "T1",
-      "title": "P2P: быстрое подключение в 2 клика через разные сети Wi-Fi (STUN+TURN, ICE restart, ретраи, короткий код/ссылка)",
+      "title": "P2P: быстрое подключение в 2 клика через разные сети Wi-Fi",
       "files": [
         "feat9.js"
       ],
       "accept": "Два клиента в разных сетях соединяются за 2 клика; переподключение при обрыве; tests/smoke_p2p.py проходит",
-      "remaining": "Изучить feat9.js, добавить TURN, ICE restart, trickle/ожидание ICE, короткий код приглашения",
-      "state": "doing"
+      "remaining": "Короткий код через сигнальный сервер (ntfy.sh), автопереподключение/ICE restart, проверка tests/smoke_p2p.py",
+      "state": "doing",
+      "lastPatch": "T1 блок 1: ICE — доп. STUN + публичные TURN (UDP/TCP/TLS) по умолчанию для разных сетей/симметричного NAT; gathered() выходит через 900мс после первого srflx/relay кандидата (макс 7с) вместо ожидания 3.5с. Не проверено в сети (нет доступа в песочнице)."
     },
     {
       "id": "T2",
@@ -67,16 +68,13 @@
     }
   ],
   "errors": {},
-  "note": "Записаны требования пользователя в задачи",
-  "next": "T1: изучить feat9.js (WebRTC/QR) точечно и починить P2P между разными сетями",
+  "note": "T1 блок 1: ICE — доп. STUN + публичные TURN (UDP/TCP/TLS) по умолчанию для разных сетей/симметричного NAT; gathered() выходит через 900мс после первого srflx/relay кандидата (макс 7с) вместо ожидания 3.5с. Не проверено в сети (нет доступа в песочнице).",
+  "next": "T1 блок 2: короткий код приглашения через сигнальный канал (ntfy.sh) — 2 клика; затем автопереподключение",
   "changed": [
-    "build.py",
-    "feat9.js",
-    "data2.js",
-    "tests/smoke_stage9.py",
-    "index.html"
+    "feat9.js"
   ],
   "receipts": [
+    "8202629781023-ea3e19c5-ab47-4933-ae5d-98a26de0cc1d",
     "8202637372799-67671926-5d90-457a-8f00-50695c384231",
     "8202750434416-e198b08f-3cd1-45a4-b349-37f44db39ed5",
     "8202750442248-7367b750-b4cb-4ad5-a3c4-05632f557a7e",
@@ -128,7 +126,12 @@
     "8202768804168-c050f2c7-ba43-4c64-b163-06f6f9888961",
     "8202768820227-79da0248-9071-40be-9098-bdf3455c75a4"
   ],
-  "map": [],
+  "map": [
+    {
+      "files": "feat9.js",
+      "purpose": "T1 блок 1: ICE — доп. STUN + публичные TURN (UDP/TCP/TLS) по умолчанию для разных сетей/симметричного NAT; gathered() вы"
+    }
+  ],
   "decisions": [
     "Решение пользователя: Премиум, Каталог каналов, Дни рождения, демо-подсказки поиска и телефон остаются как были; не убирать.",
     "Редизайн = отдельный ui11.css поверх существующих стилей (переопределения), без правок разметки, чтобы не ломать JS и темы.",
@@ -242,9 +245,9 @@
       "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 onboard:51 dots:56 hint:57 view:58 fin:71 next:72"
     },
     "feat9.js": {
-      "sha": "8e6a91e777f63bbc333f47241b1ff61bcbec2b63",
+      "sha": "ac28a2c2a53bf618a410515fdcb7dd16b298778d",
       "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
-      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 gone:50 sendImg:52 setAct:53 onNet:54 x:74 c:76 p2pSend:81 gsend:83 p2pEdit:84 p2pDel:85 imgJpeg:87 sendPhoto:88 pickFile:90 rmContact:94 mkGroup:95 mem:96 mkAgAct:100 agentAct:101 agPoll:102 curAct:105 pushAct:106 openNet:122 closeNet:124 rowsHTML:126 netRender:127 tabs:128 startScan:142 stopScan:144 doConn:145 doGen:146 exportAcc:147 importAcc:148 wipeAcc:149 netClick:150"
+      "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 p2pChat:33 iceList:36 pick:37 gathered:39 pack:40 unpack:41 cands:42 tx:44 mkOffer:45 acceptAnswer:46 mkAnswer:47 cancelPending:48 wire:49 gone:50 sendImg:52 setAct:53 onNet:54 pushAct:62 x:74 c:76 p2pSend:81 gsend:83 p2pEdit:84 p2pDel:85 imgJpeg:87 sendPhoto:88 pickFile:90 rmContact:94 mkGroup:95 mem:96 mkAgAct:100 agentAct:101 agPoll:102 setInterval:103 curAct:105 pushAct:106 setInterval:107 openNet:122 closeNet:124 rowsHTML:126 netRender:127 tabs:128 startScan:142 stopScan:144 doConn:145 doGen:146 exportAcc:147 importAcc:148 wipeAcc:149 netClick:150 setInterval:168 setInterval:170 setInterval:171 setTimeout:172"
     },
     "main.js": {
       "sha": "f3a9fbe8563b2e188d47cc9cfa9ec887c6c703de",
