@@ -61,6 +61,7 @@ function streakTouch(c,x){
 }
 function streakUp(c){
   const n=c.sk.n;renderList();if(S.active===c.id)renderHead(c);
+  if(tierOf(n)>tierOf(n-1))lvlFx();
   setTimeout(()=>{toast(`💧 Серия с ${first(nameOfChat(c))}: ${n} ${n%10===1&&n!==11?'день':'дней'} подряд`);Snd.play('pop');
     const b=$('#hd .fhead');if(b&&S.anim&&!reduce)b.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-8deg)'},{transform:'scale(1)'}],{duration:D(650),easing:'cubic-bezier(.2,1.5,.4,1)'});
     [[7,'halo'],[30,'crown'],[100,'helmet']].forEach(([k,id])=>{if(n>=k&&!FL.own.includes(id)){FL.own.push(id);saveFl();setTimeout(()=>{toast('Новый наряд: '+OUT[id].n+'!');shower&&confetti&&confetti(40)},900)}})},400);
@@ -85,10 +86,13 @@ function qHTML(){
     return`<div class="qst${done?' done':''}"><i class="qic">${cl||done?'✓':'💧'}</i><div><b>${t}</b><div class="qbar"><i style="width:${v/need*100}%"></i></div><small>${v} из ${need}</small><span class="qrw">+20 ✨ · шанс на наряд</span></div>${cl?'<span class="qok">✓</span>':`<button class="btn g" data-qc="${id}" ${done?'':'disabled'}>Забрать</button>`}</div>`}).join('');
 }
 /* --- окно «Огонёк» --- */
+function froad(n,t,nx){const p=nx?Math.min(1,Math.max(0,(n-TIERS[t][0])/(nx[0]-TIERS[t][0]))):1;
+  return`<div class="froad"><div class="fpb"><i style="width:${Math.round(p*100)}%"></i></div><div class="fdots">${TIERS.map((x,i)=>`<span class="${i<t?'ok':i===t?'on':''}" title="${x[1]}: с ${x[0]} ${dn(x[0])}"></span>`).join('')}</div></div>`}
+function lvlFx(){try{Snd.play('conn');if(S.anim&&navigator.vibrate)navigator.vibrate([40,60,90])}catch(e){}}
 function flameHero(c){const n=effN(c),t=tierOf(n),nx=TIERS[t+1],s=c.sk||{fl:{}},ok=s.fl&&s.fl.d===dayNo()?s.fl:{me:false,them:false};
   const eq=FL.eq[c.id]||{};
   return`<div class="fhero t${t}"><div class="fbig">${flameSVG(n,eq,150,skRisk(c)?'risk':0)}</div><h3>${n?n+' '+(n%10===1&&n!==11?'день':'дней')+' подряд':'Серия не начата'}</h3><p>${TIERS[t][1]}${nx?' · до уровня «'+TIERS[nx?t+1:t][1]+'»: '+(nx[0]-n)+' дн.':' · максимальный уровень'}</p>
-  <div class="fday"><span class="${ok.me?'ok':''}">${ok.me?'✓':'○'} Вы</span><span class="${ok.them?'ok':''}">${ok.them?'✓':'○'} ${esc(first(nameOfChat(c)))}</span></div>${skRisk(c)&&!(ok.me&&ok.them)?'<p class="frisk">Напишите друг другу сегодня, иначе серия прервётся</p>':''}</div>`;
+  ${froad(n,t,nx)}<div class="fday"><span class="${ok.me?'ok':''}">${ok.me?'✓':'○'} Вы</span><span class="${ok.them?'ok':''}">${ok.them?'✓':'○'} ${esc(first(nameOfChat(c)))}</span></div>${skRisk(c)&&!(ok.me&&ok.them)?'<p class="frisk">Напишите друг другу сегодня, иначе серия прервётся</p>':''}</div>`;
 }
 function wardHTML(c){
   const eq=FL.eq[c.id]||{};return`<div class="fsp">✨ <b>${FL.sparks}</b> искр</div><div class="ward">`+Object.entries(OUT).map(([k,o])=>{const own=FL.own.includes(k),on=eq[o.slot]===k;
@@ -108,7 +112,7 @@ function openFlame(c,tab='wear'){
     const qc=e.target.closest('[data-qc]');if(qc){claim(qc.dataset.qc);redraw();return}
     const bs=e.target.closest('[data-bs]');if(bs){const t0=tierOf(effN(c));boost(c,bs.dataset.bs);redraw();const n1=effN(c),up=tierOf(n1)>t0;Snd.play('pop');
       const fb=$('.fbig',p),fh=$('.fhero',p);if(fb&&S.anim&&!reduce)fb.animate([{transform:'scale(.55) translateY(24px)',opacity:.4},{transform:'scale(1.16) translateY(-6px)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:D(up?900:600),easing:'cubic-bezier(.2,1.4,.4,1)'});
-      if(up&&fh){fh.classList.add('lvl');setTimeout(()=>fh.classList.remove('lvl'),D(1400));try{confetti(45)}catch(er){}toast('Новый уровень: '+TIERS[tierOf(n1)][1]+'!')}return}
+      if(up&&fh){lvlFx();fh.classList.add('lvl');setTimeout(()=>fh.classList.remove('lvl'),D(1400));try{confetti(45)}catch(er){}toast('Новый уровень: '+TIERS[tierOf(n1)][1]+'!')}return}
     const wi=e.target.closest('[data-wi]');if(wi){const k=wi.dataset.wi,o=OUT[k];
       if(!FL.own.includes(k)){const pr=o.how[0]==='p'?+o.how.slice(1):0;if(pr&&FL.sparks>=pr){FL.sparks-=pr;FL.own.push(k);toast('Куплено: '+o.n)}else{toast(lockMsg(o,pr));return}}
       const eq=FL.eq[c.id]=FL.eq[c.id]||{};eq[o.slot]=eq[o.slot]===k?undefined:k;saveFl();Snd.play('pop');redraw();renderList()}});
