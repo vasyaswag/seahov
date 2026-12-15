@@ -48,15 +48,15 @@
     },
     {
       "id": "T5",
-      "title": "Темы и анимации: убрать лаги при выборе анимации, оптимизировать (transform/opacity, will-change, prefers-reduced-motion)",
+      "title": "Темы и анимации: убрать лаги, оптимизировать",
       "files": [
-        "style.css",
-        "extra.css",
-        "ui11.css"
+        "app3.js",
+        "style.css"
       ],
       "accept": "Плавное переключение тем, без layout-thrash; 15 тем сохранены",
-      "remaining": "Найти переключатель тем/анимаций",
-      "state": "todo"
+      "remaining": "Заменить transition:all на конкретные свойства (style.css 189/305/332); замерить в браузере; проверить переключение анимаций в настройках",
+      "state": "doing",
+      "lastPatch": "T5: setSkin — предыдущий view-transition прерывается (skipTransition) при быстрых кликах по темам, длительность раскрытия 750→520мс (меньше времени на тяжёлом снимке страницы). 15 тем, CSS-переменные и сам эффект сохранены. Широкая оптимизация анимаций (transition:all в style.css, остальные эффекты) пока не сделана и не измерена."
     },
     {
       "id": "T6",
@@ -72,14 +72,13 @@
     }
   ],
   "errors": {},
-  "note": "T2/T3: feat10m — добавлен тип 'vid' (кружки): отправка blob через blob-URL, приём → ex.vid, лимит чанков 2500; голос уже шёл через 'voice'. feat5 — понятное сообщение, если запись недоступна из-за небезопасного контекста (не HTTPS/localhost). feat9 — кнопка вложений открывает выбор фото/файла с устройства во всех чатах, не только p2p; ORB.send не помечает pend и не показывает «Друг не в сети» в демо-чатах. Не проверено в браузере: нужна ручная проверка записи и передачи.",
-  "next": "T5: анимации — найти выбор анимации в настройках (S.anim, EASE, D()) и тяжёлые эффекты (blur/box-shadow/layout) в css",
+  "note": "T5: setSkin — предыдущий view-transition прерывается (skipTransition) при быстрых кликах по темам, длительность раскрытия 750→520мс (меньше времени на тяжёлом снимке страницы). 15 тем, CSS-переменные и сам эффект сохранены. Широкая оптимизация анимаций (transition:all в style.css, остальные эффекты) пока не сделана и не измерена.",
+  "next": "Прогнать python build.py и проверки; затем доработать оставшееся в T5 (transition:all → конкретные свойства)",
   "changed": [
-    "feat10m.js",
-    "feat5.js",
-    "feat9.js"
+    "app3.js"
   ],
   "receipts": [
+    "8202629538025-7bcc5fd3-dfe8-4872-8ed1-6ed8e888cb9a",
     "8202629567155-9ed97346-873f-4477-a2a4-22df82a22c09",
     "8202629640454-52f4968b-3022-467b-9dd3-711f44e213b3",
     "8202629667543-7a42a18c-26e2-4376-9820-586efdd7d00c",
@@ -139,6 +138,10 @@
   ],
   "map": [
     {
+      "files": "app3.js",
+      "purpose": "T5: setSkin — предыдущий view-transition прерывается (skipTransition) при быстрых кликах по темам, длительность раскрыти"
+    },
+    {
       "files": "feat10m.js feat5.js feat9.js",
       "purpose": "T2/T3: feat10m — добавлен тип 'vid' (кружки): отправка blob через blob-URL, приём → ex.vid, лимит чанков 2500; голос уже"
     },
@@ -153,10 +156,6 @@
     {
       "files": "feat9.js",
       "purpose": "T4: startScan/stopScan переписаны — отдельный fixed-оверлей с video (не пересоздаётся netRender), guard от повторного ст"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "T1 блок 2: быстрое подключение в 2 клика — «Пригласить друга» показывает код XXXX-XXXX и публикует offer в ntfy.sh (SSE "
     }
   ],
   "decisions": [
@@ -167,7 +166,7 @@
   "style": "Сохранять существующие 15 тем, CSS-переменные, кнопки, переходы и раскладку. База style.css, дополнения extra.css и emoji.css, финальные скругления и акценты ui11.css. Использовать текущие компоненты app3.js. Проверять 390 и 1440 px. Не редактировать index.html вручную.",
   "index": {
     "app3.js": {
-      "sha": "1a38763d3d3ef2575931ddfd4dd2deaf3ac65ad9",
+      "sha": "f47232c297a9061e9c001c6ce546869550b73205",
       "summary": "app3.js",
       "symbols": "$:2 esc:3 rnd:5 I:31 SK:34 SK:37 SK:38 SK:39 SK:40 SK:41 SK:42 SK:43 SK:44 SK:45 SK:46 SK:47 SK:48 SK:49 SK:50 savePrefs:60 D:61 isDarkNow:62 applySkin:63 sk:64 setSkin:71 sk0:72 go:73 svgURI:80 applyLook:90 Snd:104 ensure:106 play:115 hash:131 isBig:133 chatById:144 nameOfChat:145 first:146 nameOf:147 initials:148 avImg:149 avKey:150 meAv:151 av:152 avP:161 phIn:162 emH:163 rich:164 pad:165 fmtT:166 sameDay:167 fmtList:169 dayLabel:171 short:173 spaced:174 previewOf:175 ceU:185 last:187 toast:188 setTimeout:190 ripple:191 burst:193 syncFilters:206 match:207 sorted:208 buildTabs:209 updateTabs:210 moveInk:213 moveInk:215 slotNm:217 slotTm:218 slotR2:219 mkChat:228 patchChat:231 renderList:238 items:240 keep:242 patchChat:247 need:249 updateTabs:252 hl:257 codeHTML:258 wave:259 mmss:260 pollHTML:261 rxBtn:263 rxHTML:264 tickH:265 msgHTML:266 postHTML:291 flags:298 near:299 updFlags:301 buildMsgs:302 status:313 on:321 setStat:323 renderHead:326 renderPin:331 composer:340 openChat:347 closeCS:351 order:353 renderHead:360 renderList:369 setTimeout:370 onScroll:372 atBottom:373 scrollBottom:374 fit:375 syncSnd:376 showTyping:379 hideTyping:385 typing:386 renderList:388 addMsg:392 hideTyping:396 updFlags:398 setTimeout:410 renderList:411 updTick:413 send:414 setTimeout:423 respond:424 pickReply:426 botReply:438 respond:456 setTimeout:461 setTimeout:462 react:465 updatePoll:478 p:479 $$:480 countTo:483 renderReply:484 setReply:486 clearReply:487 goTo:488 delMsg:489 el:491 updFlags:493 togglePlay:500 c:501 stopPlay:503 upd:505 stopPlay:508 startRec:510 endRec:511 closeMenus:514 showMenu:515 closeMenus:516 msgMenu:524 it:526 showMenu:532 copy:534 fallbackCopy:535 mediaOf:538 renderInfo:539 row:542 $:552 renderItab:554 renderItab:556 toggleInfo:565 scrim:568 closeLayer:569 openDrawer:570 close:575 close:581 FMT:583 tgl:584 rg:585 seg:586 settingsPage:587 openSettings:613 $$:614 draw:619 draw:620 after:621 closeSettings:647 openPalette:648 close:652 draw:653 sorted:656 acts:657 $:662 run:663 draw:669 lightbox:671 $:681 $:682 $:683 showMenu:684 $:685 $:686 $:687 pickPop:688 $:689 $:725 $:726 $:728 $:729 $:730 send:743 doSend:745 send:754 $:756 removeChat:766 backStep:767 t:772 addEventListener:783 moveChat:786 addEventListener:792 livePost:813 setTimeout:815 ambient:816 setTimeout:819 setTimeout:820 setTimeout:821 $$:825 buildTabs:826 setTimeout:827 requestAnimationFrame:829"
     },

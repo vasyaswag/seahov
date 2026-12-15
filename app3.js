@@ -74,7 +74,7 @@ function setSkin(id,ev){
   Snd.play('theme');
   if(document.startViewTransition&&S.anim&&!reduce){
     const x=ev&&ev.clientX!=null?ev.clientX:innerWidth/2,y=ev&&ev.clientY!=null?ev.clientY:innerHeight/2,r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
-    try{const t=document.startViewTransition(go);t.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:D(750),easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}catch(e){go()}
+    try{if(window.__vt){try{window.__vt.skipTransition()}catch(e){}}const t=window.__vt=document.startViewTransition(go);t.finished.finally(()=>{if(window.__vt===t)window.__vt=null});t.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:D(520),easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}catch(e){go()}
   }else go();
 }
 const svgURI=b=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' width='120' height='120'>${b}</svg>`)}")`;
