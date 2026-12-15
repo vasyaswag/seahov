@@ -764,23 +764,30 @@ $('#info').addEventListener('click',e=>{
   const pm=e.target.closest('[data-pm]');if(pm){const c=CHATS.find(x=>x.t==='user'&&x.p===pm.dataset.pm);if(c)openChat(c.id);else toast('Открыть чат можно через кнопку «Написать»')}
 });
 function removeChat(c){if(c.t==='channel'){c.subs=Math.max(0,c.subs-1);c.pin=0}c.gone=1;const next=sorted()[0];S.active=null;Snd.play('del');if(next)openChat(next.id,{noFocus:1});toast(c.t==='channel'?'Вы отписались от канала':'Чат удалён')}
+function backStep(){
+  if($('.sv')){svClose();return true}
+  if(S.q||$('.sres')){const q=$('#q');if(q){q.value='';q.blur()}S.q='';closeSearch();return true}
+  if($('.menu,.popup')){closeMenus();return true}
+  const nb=$('#orbnet');if(nb){nb.dispatchEvent(new MouseEvent('click',{bubbles:true}));return true}
+  const t=['.lb','.pal','.modal','.drawer'].map(s=>$(s)).find(Boolean);
+  if(t){if(t.classList.contains('modal'))closeSettings();else if(t.classList.contains('drawer')){closeLayer($('.scrim.dr'));closeLayer(t)}else{closeLayer(t);if(t.classList.contains('pal'))closeLayer($('.scrim.pl'))}return true}
+  if(S.rec){endRec(false);return true}
+  if(CS){closeCS();return true}
+  if(S.edit){cancelEdit();return true}
+  if(S.reply){clearReply();return true}
+  if(app.classList.contains('info-open')){toggleInfo(false);return true}
+  if(innerWidth<=820&&app.classList.contains('in-chat')){app.classList.remove('in-chat');return true}
+  return false}
+let exitArm=0;
+try{history.replaceState({orb:0},'');history.pushState({orb:1},'')}catch(e){}
+addEventListener('popstate',()=>{if(backStep()){try{history.pushState({orb:1},'')}catch(e){}return}
+  if(Date.now()-exitArm<2000){history.back();return}
+  exitArm=Date.now();toast('Нажмите «Назад» ещё раз для выхода');try{history.pushState({orb:1},'')}catch(e){}});
 function moveChat(d){const l=sorted().filter(c=>match(c,S.filter)),i=l.findIndex(c=>c.id===S.active),n=l[(i+d+l.length)%l.length];if(n)openChat(n.id,{noFocus:1})}
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('.pal')){closeLayer($('.pal'));closeLayer($('.scrim.pl'))}else openPalette();return}
   if(e.altKey&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveChat(e.key==='ArrowUp'?-1:1);return}
-  if(e.key==='Escape'){
-    if($('.sv')){svClose();return}
-    if(document.activeElement===$('#q')&&(S.q||$('.sres'))){$('#q').value='';S.q='';closeSearch();$('#q').blur();return}
-    if($('.menu,.popup')){closeMenus();return}
-    const t=['.lb','.pal','.modal','.drawer'].map(s=>$(s)).find(Boolean);
-    if(t){if(t.classList.contains('modal'))closeSettings();else if(t.classList.contains('drawer')){closeLayer($('.scrim.dr'));closeLayer(t)}else{closeLayer(t);if(t.classList.contains('pal'))closeLayer($('.scrim.pl'))}return}
-    if(S.rec){endRec(false);return}
-    if(CS){closeCS();return}
-    if(S.edit){cancelEdit();return}
-    if(S.reply){clearReply();return}
-    if(app.classList.contains('info-open')){toggleInfo(false);return}
-    if(innerWidth<=820)app.classList.remove('in-chat');
-  }
+  if(e.key==='Escape')backStep();
 });
 addEventListener('resize',moveInk);
 
