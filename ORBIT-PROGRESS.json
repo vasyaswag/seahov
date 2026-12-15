@@ -230,16 +230,28 @@
       "evidence": "Статически: сохранение прошло; в браузере не запускалось",
       "state": "review",
       "lastPatch": "T19: «Путь ручейка» в окне серии: полоса прогресса до следующего уровня и 7 точек-уровней с подсказками; звук и вибрация при повышении уровня (при включённых анимациях)."
+    },
+    {
+      "id": "T20",
+      "title": "Полноценная регистрация с номером телефона",
+      "files": [
+        "feat8.js"
+      ],
+      "accept": "Шаг телефона: страна, маска, валидация, согласие; номер в профиле; остальные шаги и тесты работают",
+      "remaining": "Тесты под новый шаг; сборка; проверка 390/1440",
+      "evidence": "",
+      "state": "doing",
+      "lastPatch": "T20 блок 1: регистрация из 5 шагов — приветствие, номер (страна, маска, проверка длины, вставка +7/8, согласие), имя, ник, аватар, итог с номером; номер пишется в ME.phone. SMS-кода нет: сервера нет."
     }
   ],
   "errors": {},
-  "note": "T19: «Путь ручейка» в окне серии: полоса прогресса до следующего уровня и 7 точек-уровней с подсказками; звук и вибрация при повышении уровня (при включённых анимациях).",
-  "next": "Проверка в браузере: полоса прогресса и точки уровней в окне серии (390/1440 px), звук и вибрация при повышении; затем build.py и smoke_stage9",
+  "note": "T20 блок 1: регистрация из 5 шагов — приветствие, номер (страна, маска, проверка длины, вставка +7/8, согласие), имя, ник, аватар, итог с номером; номер пишется в ME.phone. SMS-кода нет: сервера нет.",
+  "next": "Обновить smoke-тесты под шаг телефона (stage9, p2p, p2p_lib, smoke_common.js), затем build.py и проверка на 390/1440 px",
   "changed": [
-    "feat6.js",
-    "emoji.css"
+    "feat8.js"
   ],
   "receipts": [
+    "8202626876611-722270ea-bf03-4932-89bc-7157e33cb6ed",
     "8202627032146-7ccbe582-d269-4683-89aa-58b245d9938b",
     "8202627155054-3ef8f379-bf66-4d80-97c8-715025d53675",
     "8202627290176-f955f1d1-5c92-4756-a9a1-382a5e0b2a0c",
@@ -317,6 +329,10 @@
   ],
   "map": [
     {
+      "files": "feat8.js",
+      "purpose": "T20 блок 1: регистрация из 5 шагов — приветствие, номер (страна, маска, проверка длины, вставка +7/8, согласие), имя, ни"
+    },
+    {
       "files": "feat6.js emoji.css",
       "purpose": "T19: «Путь ручейка» в окне серии: полоса прогресса до следующего уровня и 7 точек-уровней с подсказками; звук и вибрация"
     },
@@ -331,10 +347,6 @@
     {
       "files": "app3.js feat7.js",
       "purpose": "Переименование в меню, настройках и сбросе: Огоньки → Ручейки."
-    },
-    {
-      "files": "emoji.css",
-      "purpose": "Фоны окна серии по 6 уровням: пузыри, градиент потока, бегущая волна, водопадные струи с авророй, космос со звёздами; вс"
     }
   ],
   "decisions": [
@@ -445,9 +457,9 @@
       "symbols": "myAct:30 actOf:33 actArt:34 actText:35 actLine:36 hms:37 actCard:38 setInterval:45 actCardWrap:46 myActLine:47 actRotate:48 setTimeout:49 ons:50 actRotate:53 actRotate:55 openActHub:56 body:57 sheet:59 opr:65 actPage:67 chips:68 privPage:75 devPage:81 dataPage:89 keysPage:96 setx:100 actPrev:108 drawerRefresh:109 devStop:111 devFill:112 devAct:118 devStop:121 loop:124 dataAct:126 settingsHook:135 pg:136 MutationObserver:137 t:141 pinHash:144 pinSheet:145 sheet:147 chk:148 blockedSheet:152 keys:153 sheet:154 sessSheet:157 body:158 sheet:159 setInterval:164 lockNow:166 unlock:173 draw:177 push:178 shake:180 kd:182"
     },
     "feat8.js": {
-      "sha": "588be40339a3b774eba20c6ae35a2e25f70e8a19",
+      "sha": "8bd234decbd7388dbd4bcba679d8ac5644bdea92",
       "summary": "---------- Этап 8/9: регистрация как в Telegram, профиль, эмодзи-аватары ---------- ",
-      "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 onboard:51 dots:56 hint:57 view:58 fin:71 next:72"
+      "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 addEventListener:15 setInterval:17 ccFlag:57 phMask:58 phOk:59 phFull:60 phParse:61 onboard:66 dots:71 phHint:72 hint:73 view:74 fin:88 next:89 view:104"
     },
     "feat9.js": {
       "sha": "f9634014c70168a4935bccb2df0b3127fd5882ca",
@@ -560,5 +572,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T15"
+  "active": "T20"
 }
