@@ -51,7 +51,7 @@ function seedStreaks(){
 }
 seedStreaks();
 const streakMini=c=>{const n=effN(c);return c.t==='user'&&S.flameOn&&n>0?`<span class="stk${skRisk(c)?' risk':''}" title="Серия общения: ${n} дн.">${flameSVG(n,null,15,0,null).replace('class="flame','class="flame mini')}<b>${n}</b></span>`:''};
-const flameBtn=c=>{const n=effN(c);return c.t==='user'&&c.p!=='bot'&&S.flameOn&&n>0?`<button class="ib fhead${skRisk(c)?' risk':''}" data-act="flame" aria-label="Огонёк">${flameSVG(n,null,22,skRisk(c)?'risk':0).replace('class="flame','class="flame mini')}<b>${n}</b></button>`:''};
+const flameBtn=c=>{const n=effN(c);return c.t==='user'&&c.p!=='bot'&&S.flameOn&&n>0?`<button class="ib fhead t${tierOf(n)}${skRisk(c)?' risk':''}" data-act="flame" aria-label="Ручеёк">${flameSVG(n,null,22,skRisk(c)?'risk':0).replace('class="flame','class="flame mini')}<b>${n}</b></button>`:''};
 function streakTouch(c,x){
   if(c.t!=='user'||c.p==='bot'||!S.flameOn)return;const t=dayNo();let s=c.sk;if(!s)s=c.sk={n:0,last:-9,best:0,fl:{d:t,me:false,them:false}};
   if(s.fl.d!==t)s.fl={d:t,me:false,them:false};if(x.out)s.fl.me=true;else s.fl.them=true;
@@ -59,14 +59,14 @@ function streakTouch(c,x){
 }
 function streakUp(c){
   const n=c.sk.n;renderList();if(S.active===c.id)renderHead(c);
-  setTimeout(()=>{toast(`🔥 Серия с ${first(nameOfChat(c))}: ${n} ${n%10===1&&n!==11?'день':'дней'} подряд`);Snd.play('pop');
+  setTimeout(()=>{toast(`💧 Серия с ${first(nameOfChat(c))}: ${n} ${n%10===1&&n!==11?'день':'дней'} подряд`);Snd.play('pop');
     const b=$('#hd .fhead');if(b&&S.anim&&!reduce)b.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-8deg)'},{transform:'scale(1)'}],{duration:D(650),easing:'cubic-bezier(.2,1.5,.4,1)'});
     [[7,'halo'],[30,'crown'],[100,'helmet']].forEach(([k,id])=>{if(n>=k&&!FL.own.includes(id)){FL.own.push(id);saveFl();setTimeout(()=>{toast('Новый наряд: '+OUT[id].n+'!');shower&&confetti&&confetti(40)},900)}})},400);
 }
 /* --- задания --- */
 const QUESTS=[['msg','Напишите 5 сообщений','msg',5],['voice','Отправьте голосовое','voice',1],['vid','Запишите видеосообщение-квадратик','vid',1],['react','Поставьте 3 реакции','react',3],['photo','Отправьте фото','photo',1],['ce','Отправьте Орбитку','ce',1],['reply','Ответьте на чьё-то сообщение','reply',2],['call','Позвоните контакту','call',1]];
 function qDay(){const t=dayNo();if(FL.q.day!==t){FL.q={day:t,c:{},cl:{}};saveFl()}return FL.q}
-function questEvt(k,n=1){const q=qDay();q.c[k]=(q.c[k]||0)+n;saveFl();const d=QUESTS.find(x=>x[2]===k);if(d&&q.c[k]===d[3]&&!q.cl[d[0]]){setTimeout(()=>{toast('Задание выполнено: '+d[1]+'. Заберите награду в «Огоньках»');Snd.play('pop')},300)}}
+function questEvt(k,n=1){const q=qDay();q.c[k]=(q.c[k]||0)+n;saveFl();const d=QUESTS.find(x=>x[2]===k);if(d&&q.c[k]===d[3]&&!q.cl[d[0]]){setTimeout(()=>{toast('Задание выполнено: '+d[1]+'. Заберите награду в «Ручейках»');Snd.play('pop')},300)}}
 function onMsg(c,x){
   streakTouch(c,x);if(!x.out)return;
   if(x.voice)questEvt('voice');else if(x.vid)questEvt('vid');else if(x.photo)questEvt('photo');else if(x.ce)questEvt('ce');else questEvt('msg');
@@ -85,19 +85,28 @@ function qHTML(){
 /* --- окно «Огонёк» --- */
 function flameHero(c){const n=effN(c),t=tierOf(n),nx=TIERS[t+1],s=c.sk||{fl:{}},ok=s.fl&&s.fl.d===dayNo()?s.fl:{me:false,them:false};
   const eq=FL.eq[c.id]||{};
-  return`<div class="fhero"><div class="fbig">${flameSVG(n,eq,150,skRisk(c)?'risk':0)}</div><h3>${n?n+' '+(n%10===1&&n!==11?'день':'дней')+' подряд':'Серия не начата'}</h3><p>${TIERS[t][1]}${nx?' · до уровня «'+TIERS[nx?t+1:t][1]+'»: '+(nx[0]-n)+' дн.':' · максимальный уровень'}</p>
+  return`<div class="fhero t${t}"><div class="fbig">${flameSVG(n,eq,150,skRisk(c)?'risk':0)}</div><h3>${n?n+' '+(n%10===1&&n!==11?'день':'дней')+' подряд':'Серия не начата'}</h3><p>${TIERS[t][1]}${nx?' · до уровня «'+TIERS[nx?t+1:t][1]+'»: '+(nx[0]-n)+' дн.':' · максимальный уровень'}</p>
   <div class="fday"><span class="${ok.me?'ok':''}">${ok.me?'✓':'○'} Вы</span><span class="${ok.them?'ok':''}">${ok.them?'✓':'○'} ${esc(first(nameOfChat(c)))}</span></div>${skRisk(c)&&!(ok.me&&ok.them)?'<p class="frisk">Напишите друг другу сегодня, иначе серия прервётся</p>':''}</div>`;
 }
 function wardHTML(c){
   const eq=FL.eq[c.id]||{};return`<div class="fsp">✨ <b>${FL.sparks}</b> искр</div><div class="ward">`+Object.entries(OUT).map(([k,o])=>{const own=FL.own.includes(k),on=eq[o.slot]===k;
     return`<button class="wi${on?' on':''}${own?'':' lock'}" data-wi="${k}">${flameSVG(5,{[o.slot]:k},54)}<b>${o.n}</b><small>${on?'Надето':own?'Надеть':HOW(o)}</small></button>`}).join('')+'</div>';
 }
+const boostHTML=()=>`<div class="fboost"><small>Тест серии</small><div>${[['1','+1'],['7','+7'],['30','+30'],['100','+100'],['next','Уровень ↑'],['0','Сброс']].map(([v,l])=>`<button class="btn g" data-bs="${v}">${l}</button>`).join('')}</div></div>`;
+function boost(c,v){const t=dayNo();let s=c.sk;if(!s)s=c.sk={n:0,last:-9,best:0,fl:{d:t,me:false,them:false}};
+  const cur=effN(c),nx=TIERS[tierOf(cur)+1],n=v==='0'?0:v==='next'?(nx?nx[0]:cur):cur+(+v);
+  s.n=n;s.last=n>0?t:-9;s.best=Math.max(s.best||0,n);s.fl={d:t,me:n>0,them:n>0};
+  [[7,'halo'],[30,'crown'],[100,'helmet']].forEach(([k,id])=>{if(n>=k&&!FL.own.includes(id)){FL.own.push(id);saveFl();setTimeout(()=>toast('Новый наряд: '+OUT[id].n+'!'),700)}});
+  renderList();if(S.active===c.id)renderHead(c)}
 function openFlame(c,tab='wear'){
-  const body=()=>flameHero(c)+`<div class="itabs ftabs"><button class="${tab==='wear'?'on':''}" data-ft="wear">Наряды</button><button class="${tab==='q'?'on':''}" data-ft="q">Задания</button></div>`+(tab==='q'?qHTML():wardHTML(c));
-  sheet('Огонёк · '+nameOfChat(c),body(),(e,close,p)=>{
+  const body=()=>flameHero(c)+boostHTML()+`<div class="itabs ftabs"><button class="${tab==='wear'?'on':''}" data-ft="wear">Наряды</button><button class="${tab==='q'?'on':''}" data-ft="q">Задания</button></div>`+(tab==='q'?qHTML():wardHTML(c));
+  sheet('Ручеёк · '+nameOfChat(c),body(),(e,close,p)=>{
     const redraw=()=>{const b=$('#shb',p);b.innerHTML=body()};
     const ft=e.target.closest('[data-ft]');if(ft){tab=ft.dataset.ft;Snd.play('tap');redraw();return}
     const qc=e.target.closest('[data-qc]');if(qc){claim(qc.dataset.qc);redraw();return}
+    const bs=e.target.closest('[data-bs]');if(bs){const t0=tierOf(effN(c));boost(c,bs.dataset.bs);redraw();const n1=effN(c),up=tierOf(n1)>t0;Snd.play('pop');
+      const fb=$('.fbig',p),fh=$('.fhero',p);if(fb&&S.anim&&!reduce)fb.animate([{transform:'scale(.55) translateY(24px)',opacity:.4},{transform:'scale(1.16) translateY(-6px)',opacity:1,offset:.6},{transform:'scale(1)'}],{duration:D(up?900:600),easing:'cubic-bezier(.2,1.4,.4,1)'});
+      if(up&&fh){fh.classList.add('lvl');setTimeout(()=>fh.classList.remove('lvl'),D(1400));try{confetti(45)}catch(er){}toast('Новый уровень: '+TIERS[tierOf(n1)][1]+'!')}return}
     const wi=e.target.closest('[data-wi]');if(wi){const k=wi.dataset.wi,o=OUT[k];
       if(!FL.own.includes(k)){const pr=o.how[0]==='p'?+o.how.slice(1):0;if(pr&&FL.sparks>=pr){FL.sparks-=pr;FL.own.push(k);toast('Куплено: '+o.n)}else{toast(pr?'Не хватает искр. Выполняйте задания':'Откроется: '+HOW(o));return}}
       const eq=FL.eq[c.id]=FL.eq[c.id]||{};eq[o.slot]=eq[o.slot]===k?undefined:k;saveFl();Snd.play('pop');redraw();renderList()}});
@@ -105,7 +114,7 @@ function openFlame(c,tab='wear'){
 function openFlameHub(){
   const list=CHATS.filter(c=>effN(c)>0).sort((a,b)=>effN(b)-effN(a));
   const body=()=>`<div class="fsp">✨ <b>${FL.sparks}</b> искр</div><h4 class="lh">Ваши серии</h4>`+(list.map(c=>`<div class="mem" data-fc="${c.id}">${av(c,44)}<span><b>${esc(nameOfChat(c))}</b><small>${skRisk(c)?'Нужно написать сегодня':'Серия продолжается'}</small></span><span class="stk big${skRisk(c)?' risk':''}">${flameSVG(effN(c),null,22).replace('class="flame','class="flame mini')}<b>${effN(c)}</b></span></div>`).join('')||'<p class="para">Серий пока нет. Переписывайтесь с друзьями каждый день.</p>')+`<h4 class="lh">Задания на сегодня</h4>`+qHTML();
-  sheet('Огоньки',body(),(e,close,p)=>{const fc=e.target.closest('[data-fc]');if(fc){close();setTimeout(()=>openFlame(chatById(fc.dataset.fc)),300);return}
+  sheet('Ручейки',body(),(e,close,p)=>{const fc=e.target.closest('[data-fc]');if(fc){close();setTimeout(()=>openFlame(chatById(fc.dataset.fc)),300);return}
     const qc=e.target.closest('[data-qc]');if(qc){claim(qc.dataset.qc);$('#shb',p).innerHTML=body()}});
 }
 Object.assign(window.__ORBIT||{},{FL,effN,questEvt,qDay,claim,openFlame,streakTouch,dayNo});

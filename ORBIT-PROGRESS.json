@@ -136,8 +136,8 @@
         "feat6.js"
       ],
       "accept": "Крупнее, пульс, поток, пузыри; учитывает тему через --accent",
-      "remaining": "Класс уровня на кнопке шапки",
-      "state": "doing",
+      "remaining": "Стили уровней на кнопке шапки",
+      "state": "todo",
       "evidence": ""
     },
     {
@@ -157,13 +157,13 @@
       "id": "T14",
       "title": "Тестовая накрутка серии",
       "files": [
-        "feat6.js",
-        "emoji.css"
+        "feat6.js"
       ],
       "accept": "Кнопки +1/+7/+30/+100/Уровень↑/Сброс в окне серии, анимация повышения уровня",
-      "remaining": "Панель и обработчик",
-      "state": "todo",
-      "evidence": ""
+      "remaining": "Проверить в браузере 390 и 1440 px",
+      "state": "review",
+      "evidence": "Статически: feat6.js прошёл проверку сохранения; в браузере не запускалось",
+      "lastPatch": "Панель «Тест серии» (+1/+7/+30/+100/Уровень↑/Сброс) с анимацией появления и вспышкой при новом уровне; уровень на кнопке шапки; тексты Огонёк→Ручеёк в feat6."
     },
     {
       "id": "T15",
@@ -199,13 +199,13 @@
     }
   ],
   "errors": {},
-  "note": "Огонёк заменён на ручеёк: капля с волнами, струйками, пузырями; 7 уровней (Капля→Океан) с нарастающими эффектами (рябь, искры, орбиты, аврора, звёзды). Анимации через CSS, учитывают S.anim.",
-  "next": "T12: перекрасить тексты Огонёк→Ручеёк, фон-темы героя по уровням, заметная кнопка в шапке; T14: панель накрутки серии",
+  "note": "Панель «Тест серии» (+1/+7/+30/+100/Уровень↑/Сброс) с анимацией появления и вспышкой при новом уровне; уровень на кнопке шапки; тексты Огонёк→Ручеёк в feat6.",
+  "next": "T13: CSS фонов героя по уровням t1..t6 и стиль панели .fboost, затем переименование в feat7.js/app3.js",
   "changed": [
-    "feat6.js",
-    "emoji.css"
+    "feat6.js"
   ],
   "receipts": [
+    "8202627469041-0ae09ab6-703f-4251-8e6a-74c838b03b6a",
     "8202627513072-c90bf7be-20d6-4725-801f-5d89c5ada15f",
     "8202628030031-9ba65442-97dc-4437-ae67-e229f68d6f1b",
     "8202628050474-659ccfa7-1a3f-4568-8f5a-9d076b291be5",
@@ -277,6 +277,10 @@
   ],
   "map": [
     {
+      "files": "feat6.js",
+      "purpose": "Панель «Тест серии» (+1/+7/+30/+100/Уровень↑/Сброс) с анимацией появления и вспышкой при новом уровне; уровень на кнопке"
+    },
+    {
       "files": "feat6.js emoji.css",
       "purpose": "Огонёк заменён на ручеёк: капля с волнами, струйками, пузырями; 7 уровней (Капля→Океан) с нарастающими эффектами (рябь, "
     },
@@ -291,10 +295,6 @@
     {
       "files": "feat9.js",
       "purpose": "T8 (+починка T12): в архив контактов теперь пишутся vk (проверенный ключ) и ls (время последнего онлайна) — без vk автоп"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "T10+T12: тост «прямое соединение недоступно» только если соединение с контактом ни разу не устанавливалось (!st.k); тайм"
     }
   ],
   "decisions": [
@@ -395,9 +395,9 @@
       "symbols": "audPlay:9 audSeek:10 audStop:11 clean:12 audC:13 vidC:14 pickMime:15 getMedia:16 toggleRecMode:21 toast:24 recBegin:26 recMedia:35 recMedia:37 audioRec:52 vrecShow:59 hideVrec:67 camLabel:68 camStart:73 mirrored:78 camLabel:89 camSwitch:91 camFlip:102 ds:105 camMenu:111 showMenu:114 recCleanup:116 clearInterval:117 recEnd:120 done:123 send:129 $:135 $:139 upH:145 $:152 $:156 vidHTML:163 vidStop:168 c:170 vidPlay:174 c:175 mkAmb:184 preDev:188 preName:189 preHide:190 preLabel:191 preOpen:192 $:196 preSwitch:201 preCams:202 setInterval:207"
     },
     "feat6.js": {
-      "sha": "3b8249650968c76ac16e38ba2dd340ae3edde4c8",
+      "sha": "b4e185ce17f810b4661014c28f2c442ecd4d8e1e",
       "summary": "---------- Этап 7: огонёк (серии общения), наряды, задания ---------- ",
-      "symbols": "dayNo:4 saveFl:6 tierOf:8 HOW:23 flameSVG:24 outfit:27 effN:46 skRisk:47 seedStreaks:48 seedStreaks:52 streakMini:53 flameBtn:54 streakTouch:55 streakUp:60 setTimeout:62 qDay:68 questEvt:69 onMsg:70 streakTouch:71 claim:75 q:76 pool:77 saveFl:79 qHTML:81 flameHero:86 wardHTML:91 openFlame:95 body:96 sheet:97 redraw:98 openFlameHub:105 list:106 body:107 sheet:108"
+      "symbols": "dayNo:4 saveFl:6 tierOf:8 HOW:23 flameSVG:24 outfit:27 effN:46 skRisk:47 seedStreaks:48 seedStreaks:52 streakMini:53 flameBtn:54 streakTouch:55 streakUp:60 setTimeout:62 qDay:68 questEvt:69 onMsg:70 streakTouch:71 claim:75 q:76 pool:77 saveFl:79 qHTML:81 flameHero:86 wardHTML:91 boostHTML:95 boost:96 renderList:100 openFlame:101 body:102 sheet:103 redraw:104 openFlameHub:114 list:115 body:116 sheet:117"
     },
     "feat7.js": {
       "sha": "ae74e86aabb3b989faca7acb960d9e89dd860f12",
@@ -515,5 +515,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T12"
+  "active": "T13"
 }
