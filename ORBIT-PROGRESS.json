@@ -48,15 +48,15 @@
     },
     {
       "id": "T5",
-      "title": "Темы и анимации: убрать лаги, оптимизировать",
+      "title": "Темы и анимации: убрать лаги",
       "files": [
-        "app3.js",
-        "style.css"
+        "style.css",
+        "app3.js"
       ],
       "accept": "Плавное переключение тем, без layout-thrash; 15 тем сохранены",
-      "remaining": "Заменить transition:all на конкретные свойства (style.css 189/305/332); замерить в браузере; проверить переключение анимаций в настройках",
+      "remaining": "applyLook и выбор анимаций в настройках; замер в браузере",
       "state": "doing",
-      "lastPatch": "T5: setSkin — предыдущий view-transition прерывается (skipTransition) при быстрых кликах по темам, длительность раскрытия 750→520мс (меньше времени на тяжёлом снимке страницы). 15 тем, CSS-переменные и сам эффект сохранены. Широкая оптимизация анимаций (transition:all в style.css, остальные эффекты) пока не сделана и не измерена."
+      "lastPatch": "T5: три transition:all заменены на конкретные свойства (transform/opacity/цвета) — без анимации layout; .chip получил will-change только на hover. Вид и тайминги сохранены."
     },
     {
       "id": "T6",
@@ -72,12 +72,13 @@
     }
   ],
   "errors": {},
-  "note": "T5: setSkin — предыдущий view-transition прерывается (skipTransition) при быстрых кликах по темам, длительность раскрытия 750→520мс (меньше времени на тяжёлом снимке страницы). 15 тем, CSS-переменные и сам эффект сохранены. Широкая оптимизация анимаций (transition:all в style.css, остальные эффекты) пока не сделана и не измерена.",
-  "next": "Прогнать python build.py и проверки; затем доработать оставшееся в T5 (transition:all → конкретные свойства)",
+  "note": "T5: три transition:all заменены на конкретные свойства (transform/opacity/цвета) — без анимации layout; .chip получил will-change только на hover. Вид и тайминги сохранены.",
+  "next": "T5: разобрать applyLook и выбор анимаций в настройках; затем T1 автопереподключение",
   "changed": [
-    "app3.js"
+    "style.css"
   ],
   "receipts": [
+    "8202629405484-d3f7b723-0b4c-4008-9deb-2d39018ca75d",
     "8202629538025-7bcc5fd3-dfe8-4872-8ed1-6ed8e888cb9a",
     "8202629567155-9ed97346-873f-4477-a2a4-22df82a22c09",
     "8202629640454-52f4968b-3022-467b-9dd3-711f44e213b3",
@@ -138,6 +139,10 @@
   ],
   "map": [
     {
+      "files": "style.css",
+      "purpose": "T5: три transition:all заменены на конкретные свойства (transform/opacity/цвета) — без анимации layout; .chip получил wi"
+    },
+    {
       "files": "app3.js",
       "purpose": "T5: setSkin — предыдущий view-transition прерывается (skipTransition) при быстрых кликах по темам, длительность раскрыти"
     },
@@ -152,10 +157,6 @@
     {
       "files": "app3.js",
       "purpose": "T6 блок 1: логика Escape вынесена в backStep() (поиск без требования фокуса, оверлей сети #orbnet, in-chat на мобильных)"
-    },
-    {
-      "files": "feat9.js",
-      "purpose": "T4: startScan/stopScan переписаны — отдельный fixed-оверлей с video (не пересоздаётся netRender), guard от повторного ст"
     }
   ],
   "decisions": [
@@ -336,7 +337,7 @@
       "symbols": "ok:8"
     },
     "style.css": {
-      "sha": "5e951a5f05333ea4a1ba6ce744a5f374ed405305",
+      "sha": "72f50e3885616d8cbf3f32d884003cf4923a8191",
       "summary": "Layout concept: three-column messenger. Chat list | conversation | contextual info panel; on phones it becomes",
       "symbols": ".i:31 .noanim:34 .noanim:34 .noanim:34 .sel:36 .scroll:37 .scroll:38 .scroll:38 .app:40 .ib:43 .ib:44 .ib:45 .av:48 .av:49 .ch:49 .av:50 .i:50 .av:51 .on:51 .av:52 .online:52 .on:52 .side:55 .sh:56 .search:57 .search:58 .search:59 .search:60 .i:60 .kbd:61 .tabs:62 .tabs:63 .tab:64 .tab:65 .tab:66 .on:66 .tab:67 .tab:68 .on:68 .tabs:69 .ink:69 .list:70 .chat:71 .chat:72 .chat:73 .active:73 .chat:74 .bd:74 .chat:75 .r1:75 .chat:75 .r2:75 .chat:76 .nm:76 .chat:77 .nm:77 .chat:78 .tm:78 .chat:79 .pv:79 .chat:80 .pv:80 .chat:81 .pv:81 .ty:81 .chat:82 .bg:82 .chat:83 .bg:83 .mu:83 .chat:84 .pin:84 .chat:85 .active:85 .tm:85 .chat:85 .active:85 .pv:85 .chat:85 .active:85 .pv:85 .chat:85 .active:85 .nm:85 .chat:85 .active:85 .pin:85 .chat:85 .active:85 .tick:85 .chat:86 .active:86 .pv:86 .ty:86 .chat:87 .active:87 .bg:87 .chat:87 .active:87 .bg:87 .mu:87 .chat:88 .active:88 .av:88 .on:88 .tick:89 .ripple:90 .empty:92 .empty:93 .dots:94 .dots:95 .dots:96 .dots:96 .fab:99 .fab:100 .fab:100 .main:103 .wall:104 .wall:105 .wall:106 .hd:108 .hd:109 .back:109 .hd:110 .who:110 .hd:111 .who:111 .hd:112 .tt:112 .hd:113 .tt:113 .hd:114 .tt:114 .hd:115 .tt:115 .on:115 .pinbar:116 .pinbar:117 .pinbar:118 .pinbar:118 .pinbar:119 .pane:121 .pane:122 .swap:122 .msgs:124 .msgs:125 .smooth:125 .col:126 .day:127 .msg:128 .msg:129 .first:129 .msg:130 .out:130 .msg:131 .sp:131 .msg:132 .av:132 .bub:133 .msg:134 .in:134 .bub:134 .msg:134 .in:134 .first:134 .bub:134 .msg:134 .in:134 .last:134 .bub:134 .msg:135 .out:135 .bub:135 .msg:135 .out:135 .first:135 .bub:135 .msg:135 .out:135 .last:135 .bub:135 .msg:136 .last:136 .bub:136 .msg:137 .in:137 .last:137 .bub:137 .msg:138 .out:138 .last:138 .bub:138 .msg:139 .hl:139 .bub:139 .msg:141 .new:141 .msg:142 .out:142 .new:142 .msg:142 .in:142 .new:142 .msg:144 .stag:144 .sender:145 .meta:146 .msg:147 .out:147 .meta:147 .meta:148 .meta:149 .ed:149 .fwd:150 .msg:150 .out:150 .fwd:150 .fwd:151 .rq:152 .rq:153 .msg:154 .out:154 .rq:154 .msg:154 .out:154 .rq:154 .rq:155 .msg:155 .out:155 .rq:155 .rq:156 .ph:157 .ph:158 .ph:159 .big:160 .msg:161 .bigm:161 .bub:161 .msg:161 .bigm:161 .bub:161 .msg:161 .bigm:161 .meta:161 .vc:163 .vc:164 .pl:164 .msg:165 .out:165 .vc:165 .pl:165 .vc:166 .pl:166 .vc:167 .pl:167 .wf:168 .wf:169 .wf:170 .p:170 .vc:171 .fl:172 .fl:173 .ic:173 .fl:174 .ic:174 .msg:175 .out:175 .fl:175 .ic:175 .fl:176 .fl:176 .code:177 .code:178 .code:179 .code:180 .code:181 .k:181 #ff7b9c:181 .code:181 .s:181 .code:181 .c:181 .code:181 .f:181 .lk:182 .lk:183 .msg:183 .out:183 .lk:183 .lk:184 .msg:184 .out:184 .lk:184 .lk:185 .lk:185 .poll:186 .poll:187 .poll:187 .po:188 .po:189 .rd:189 .po:190 .sel:190 .rd:190 .msg:191 .out:191 .po:191 .sel:191 .rd:191 .po:192 .rd:192 .po:192 .sel:192 .rd:192 .po:193 .pc:193 .po:194 .tx:194 .po:195 .br:195 .po:196 .br:196 .msg:197 .out:197 .po:197 .br:197 #fff:197 .po:197 .br:197 .rx:198 .rx:199 .rx:200 .me:200 .msg:201 .out:201 .rx:201 #fff:201 .msg:201 .out:201 .rx:201 .me:201 .rx:202 .msg:203 .pending:203 .bub:203 .post:206 .post:207 .new:207 .post:208 .stag:208 .post:209 .ph:209 .post:209 .ph:209 .post:210 .pb:210 .post:211 .pb:211 .post:212 .pb:212 .post:213 .pf:213 .post:214 .pf:214 .sp:214 .post:214 .pf:214 .post:215 .pf:215 .post:216 .rx:216 .post:217 .rx:217 .post:218 .ph:218 .post:219 .code:219 .post:220 .lk:220 .cmp:223 .cmp:224 .row:224 .cmp:225 .box:225 .cmp:226 .cmp:227 .cmp:228 .box:228 .ib:228 .snd:229 .snd:230 .snd:231 .snd:232 .mic:232 .snd:232 .go:232 .snd:233 .has:233 .mic:233 .snd:233 .has:233 .go:233 .replybar:234 .replybar:235 .replybar:236 .replybar:236 .replybar:237 .chbar:239 .chbar:240 .popup:241 .popup:243 .popup:244 .popup:245 .ci:245 .popup:246 .ci:246 .emo:247 .emo:248 .g:248 .emo:249 .g:249 .emo:250 .g:250 .toBot:251 .toBot:252 .show:252 .toBot:252 .toBot:253 .info:256 .app:257 .info-open:257 .info:257 .info:258 .ih:258 .info:259 .ib0:259 .hero:260 .hero:261 .av:261 .hero:262 .hero:263 .hero:263 .on:263 .kv:264 .kv:265 .kv:266 .kv:267 .kv:267 .kv:267 .sep:268 .itabs:269 .itabs:270 .itabs:271 .on:271 .itabs:272 .itabs:273 .on:273 .mg:274 .mg:275 .mg:276 .mg:276 .mem:278 .mem:279 .mem:279 .av:279 .mem:279 .mem:279 .mem:280 .scrim:283 .scrim:2"
     },

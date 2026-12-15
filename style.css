@@ -186,7 +186,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .poll{min-width:250px}
 .poll h5{margin:0 0 2px;font-size:15px}.poll small{opacity:.7;font-size:12px;display:block;margin-bottom:8px}
 .po{position:relative;display:flex;align-items:center;gap:9px;padding:6px 0;cursor:pointer}
-.po .rd{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;opacity:.55;flex:none;display:grid;place-items:center;transition:all .25s var(--ease)}
+.po .rd{width:20px;height:20px;border-radius:50%;border:2px solid currentColor;opacity:.55;flex:none;display:grid;place-items:center;transition:background-color .25s var(--ease),border-color .25s var(--ease),opacity .25s var(--ease),color .25s var(--ease)}
 .po.sel .rd{background:var(--accent);border-color:var(--accent);opacity:1;color:#fff}
 .msg.out .po.sel .rd{background:#fff;border-color:#fff;color:var(--out)}
 .po .rd svg{width:12px;height:12px;stroke-width:3.4;transform:scale(0);transition:transform .25s var(--ease)}.po.sel .rd svg{transform:scale(1)}
@@ -302,7 +302,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 @keyframes mIn{from{opacity:0;transform:translate(-50%,-46%) scale(.92)}}@keyframes mOut{to{opacity:0;transform:translate(-50%,-48%) scale(.96)}}
 .modal .nav{width:210px;flex:none;background:var(--panel2);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
 .modal .nav h3{margin:6px 12px 12px;font-size:19px}
-.modal .nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:700;color:var(--muted);transition:all .2s;text-align:left}
+.modal .nav button{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;font-weight:700;color:var(--muted);transition:background-color .2s,color .2s;text-align:left}
 .modal .nav button:hover{background:var(--hover);color:var(--fg)}
 .modal .nav button.on{background:var(--accent);color:#fff}
 .modal .body{flex:1;min-width:0;position:relative}
@@ -329,7 +329,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .opt span{flex:1}.opt small{display:block;font-weight:500;color:var(--muted)}
 .rng{width:170px;accent-color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:8px 14px;border-radius:18px;background:var(--panel2);font-weight:700;transition:all .2s var(--ease)}
+.chip{padding:8px 14px;border-radius:18px;background:var(--panel2);font-weight:700;transition:transform .2s var(--ease),background-color .2s var(--ease),color .2s var(--ease)}
 .chip:hover{transform:translateY(-2px)}.chip.on{background:var(--accent);color:#fff}
 .samp{border-radius:16px;padding:14px;margin-top:14px;position:relative;overflow:hidden;background:var(--w1)}
 .samp .col2{position:relative;display:flex;flex-direction:column;gap:6px}
