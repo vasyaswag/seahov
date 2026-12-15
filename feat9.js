@@ -139,9 +139,19 @@ const signal=NET.scr==='inv'?NET.offer:NET.scr==='join'?NET.ans:'';
 const warning=signal&&signal.endsWith('|')?"<p class='nerr' role='alert'>Нет сетевых адресов для P2P. Если у друга тоже нет адресов, связь не установится. Проверьте сеть или настройте TURN в аккаунте и создайте код заново.</p>":'';
 o.innerHTML=`<div class='nbox'>${warning}<div class='ntabs'>${tabs}</div>${NET.err?`<p class='nerr'>${esc(NET.err)}</p>`:''}${NET.msg?`<p class='nok'>${esc(NET.msg)}</p>`:''}${b}</div>`}
 let scanStream=null,scanOn=false;
-async function startScan(cb){if(!('BarcodeDetector' in window)){NET.err='Сканер QR не поддерживается этим браузером: вставьте код вручную.';return netRender()}
-try{const det=new BarcodeDetector({formats:['qr_code']});scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('#nvid',NET.el);v.hidden=false;v.srcObject=scanStream;await v.play();scanOn=true;const loop=async()=>{if(!scanOn)return;try{const r=await det.detect(v);if(r.length&&String(r[0].rawValue).startsWith('ORB1|')){stopScan();cb(r[0].rawValue);return}}catch(e){}setTimeout(loop,250)};loop()}catch(e){stopScan();NET.err='Нет доступа к камере. Вставьте код вручную.';netRender()}}
-function stopScan(){scanOn=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}}
+let scanEl=null;
+async function startScan(cb){if(scanOn||scanEl)return;if(!('BarcodeDetector' in window)){NET.err='Сканер QR не поддерживается этим браузером: вставьте код вручную.';return netRender()}
+let det;try{det=new BarcodeDetector({formats:['qr_code']})}catch(e){NET.err='Сканер QR не поддерживается этим браузером: вставьте код вручную.';return netRender()}
+const w=document.createElement('div');w.style.cssText='position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px';
+const v=document.createElement('video');v.muted=true;v.setAttribute('playsinline','');v.setAttribute('autoplay','');v.style.cssText='width:100%;max-height:80vh;object-fit:cover';
+const x=document.createElement('button');x.textContent='Закрыть';x.style.cssText='padding:12px 28px;border-radius:14px;border:0;font-size:16px';x.onclick=e=>{e.stopPropagation();stopScan()};
+w.append(v,x);document.body.appendChild(w);scanEl=w;
+try{let s;try{s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}catch(e){if(e&&e.name==='NotAllowedError')throw e;s=await navigator.mediaDevices.getUserMedia({video:true,audio:false})}
+if(scanEl!==w){s.getTracks().forEach(t=>t.stop());return}
+scanStream=s;v.srcObject=s;scanOn=true;try{await v.play()}catch(e){}
+const loop=async()=>{if(!scanOn||scanEl!==w)return;try{if(v.readyState>=2){const r=await det.detect(v);if(r.length&&String(r[0].rawValue).startsWith('ORB1|')){stopScan();cb(r[0].rawValue);return}}}catch(e){}setTimeout(loop,200)};loop()}
+catch(e){stopScan();NET.err=e&&e.name==='NotAllowedError'?'Доступ к камере запрещён: разрешите его в настройках браузера или вставьте код вручную.':'Не удалось открыть камеру. Вставьте код вручную.';netRender()}}
+function stopScan(){scanOn=false;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}if(scanEl){scanEl.remove();scanEl=null}}
 const RV='https://ntfy.sh/',RA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let RW=null;
 function rvNew(){const a=crypto.getRandomValues(new Uint8Array(8));return Array.from(a,x=>RA[x%32]).join('')}
 const rvNorm=s=>Array.from(String(s||'').toUpperCase()).filter(ch=>RA.indexOf(ch)>=0).join('');
