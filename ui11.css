@@ -75,3 +75,4 @@
 .qst>div{overflow-wrap:anywhere}
 .qst b{display:block}
 .qrw{max-width:100%}
+.sheet .rs .itabs{top:-6px;z-index:3;background:var(--panel)}

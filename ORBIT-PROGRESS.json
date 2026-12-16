@@ -8,10 +8,10 @@
         "feat10m.js"
       ],
       "accept": "Два клиента в разных сетях соединяются за 2 клика; переподключение при обрыве; tests/smoke_p2p.py проходит",
-      "remaining": "Сборка, tests/smoke_p2p.py, живая проверка в разных сетях",
+      "remaining": "Пересборка index.html; проверка в разных сетях",
       "state": "review",
       "lastPatch": "P2P: сбор ICE до 4 с (было 7) и 0,7 с после внешнего адреса; первые попытки переподключения чаще, дальние реже (меньше шанс лимита ntfy); части файлов крупнее (в пределах старого лимита приёма).",
-      "evidence": "Статически"
+      "evidence": "tests/smoke_p2p.py ALL OK локально (один нестабильный таймаут из трёх запусков)"
     },
     {
       "id": "T2",
@@ -176,9 +176,9 @@
         "feat9.js"
       ],
       "accept": "Звонок другу с аудио/видео",
-      "remaining": "Собрать index.html, живой звонок на двух устройствах; для CGNAT нужен TURN пользователя",
+      "remaining": "Пересборка index.html; звонок на двух реальных устройствах; TURN для CGNAT",
       "state": "review",
-      "evidence": "Статически. Веб-проверка: openrelay.metered.ca не работает (проверка 12.10.2026)",
+      "evidence": "tests/smoke_call.py: аудио и видео между двумя локальными клиентами проходят",
       "lastPatch": "Звонки: удалён мёртвый TURN openrelay (тормозил сбор ICE); ICE-пул заранее, ICE-restart при обрыве, низкий jitter-буфер, видео 960x540 с лимитом битрейта, восстановление медиа после перерисовки окна."
     },
     {
@@ -201,9 +201,9 @@
         "emoji.css"
       ],
       "accept": "Аккуратное оформление и уместные тексты",
-      "remaining": "Собрать index.html и проверить 390 px",
+      "remaining": "Пересборка index.html",
       "state": "review",
-      "evidence": "Статически: найдена причина .sheet .btn{width:100%}",
+      "evidence": "Снимок 390 px: строки заданий без выпирающих кнопок, вкладки не накладываются",
       "lastPatch": "T17: аккуратные плашки заданий (иконка-капля, водная полоса прогресса, чип награды) и понятные тексты: «Нимб откроется при серии в 7 дней», «стоит 60 ✨, у вас 25», с правильным склонением."
     },
     {
@@ -215,8 +215,8 @@
         "extra.css"
       ],
       "accept": "Ручеёк анимируется плавно (только transform/opacity, без лишних перерисовок)",
-      "remaining": "Собрать index.html и проверить визуально",
-      "evidence": "Статически: анимации мини-иконок и filter отключены в ui11.css",
+      "remaining": "Пересборка index.html; проверка на телефоне пользователя",
+      "evidence": "Сборка и тесты прошли; плавность на слабом телефоне не измерялась",
       "state": "review",
       "lastPatch": "Лаги ручейка: мини-иконки и наряды статичны, убраны drop-shadow/hue на анимируемом SVG и анимация штрихов, пульс кнопки на transform/opacity. Задания: кнопку растягивало общее правило .sheet .btn{width:100%} — исправлено, так же для .fboost."
     },
@@ -240,22 +240,23 @@
         "feat8.js"
       ],
       "accept": "Шаг телефона: страна, маска, валидация, согласие; номер в профиле; остальные шаги и тесты работают",
-      "remaining": "Тесты под новый шаг; сборка; проверка 390/1440",
-      "evidence": "",
-      "state": "todo",
+      "remaining": "Пересборка index.html; визуальная проверка шага телефона",
+      "evidence": "Тесты обновлены под шаг телефона, stage9 проходит на 390 и 1440",
+      "state": "review",
       "lastPatch": "T20 блок 1: регистрация из 5 шагов — приветствие, номер (страна, маска, проверка длины, вставка +7/8, согласие), имя, ник, аватар, итог с номером; номер пишется в ME.phone. SMS-кода нет: сервера нет."
     }
   ],
   "errors": {},
-  "note": "Тесты обновлены под шаг телефона. Локально прошли stage9, p2p (один нестабильный таймаут на первом прогоне, повтор прошёл), ui10, agent.",
-  "next": "Проверить живой звонок двух клиентов и экран заданий 390 px; пересобрать index.html.",
+  "note": "Главная причина неработающих звонков: feat10r.js обращался к CONN/tx/iceList/p2pChat вне их области видимости. Исправлено. Также новый звонок подхватывал закрывающееся окно старого; над вкладками листа просвечивал текст. Тесты stage9, p2p, call, ui10, agent прошли. Старые smoke_*.js падают так же, как до сессии (ждут удалённые демо-чаты).",
+  "next": "Пересобрать index.html (python build.py) и опубликовать; живая проверка звонка и P2P на двух устройствах в разных сетях; TURN для CGNAT; обновить старые smoke_*.js.",
   "changed": [
-    "tests/smoke_p2p.py",
-    "tests/smoke_p2p_lib.py",
-    "tests/smoke_stage9.py",
-    "smoke_common.js"
+    "feat10r.js",
+    "feat4.js",
+    "ui11.css",
+    "tests/smoke_call.py"
   ],
   "receipts": [
+    "8202591650484-fe062e7a-84c6-46a3-a031-d294948e9d48",
     "8202592406154-ed83e665-e8d4-416f-875e-e0e62a1a9261",
     "8202592798008-5d49ce69-2bc2-4cc7-9e3e-935eaa7753ca",
     "8202592820084-5aa74747-975c-4096-ab1a-9f59335c278a",
@@ -339,6 +340,10 @@
   ],
   "map": [
     {
+      "files": "feat10r.js feat4.js ui11.css tests/smoke_call.py",
+      "purpose": "Главная причина неработающих звонков: feat10r.js обращался к CONN/tx/iceList/p2pChat вне их области видимости. Исправлен"
+    },
+    {
       "files": "tests/smoke_p2p.py tests/smoke_p2p_lib.py tests/smoke_stage9.py smoke_common.js",
       "purpose": "Тесты обновлены под шаг телефона. Локально прошли stage9, p2p (один нестабильный таймаут на первом прогоне, повтор прошё"
     },
@@ -353,13 +358,10 @@
     {
       "files": "ui11.css",
       "purpose": "Лаги ручейка: мини-иконки и наряды статичны, убраны drop-shadow/hue на анимируемом SVG и анимация штрихов, пульс кнопки "
-    },
-    {
-      "files": "feat8.js",
-      "purpose": "T20 блок 1: регистрация из 5 шагов — приветствие, номер (страна, маска, проверка длины, вставка +7/8, согласие), имя, ни"
     }
   ],
   "decisions": [
+    "После изменений в коде сети и звонков запускать tests/smoke_call.py: модули feat10*.js берут CONN, tx, iceList, p2pChat только из ORB.n.",
     "Пользователь 16.12.2026: интерфейс и P2P не должны лагать; записывать все требования, не заменять задачи, исправлять первопричины и аналогичные проблемы во всём проекте, сохранять дизайн и производительность, экономить лимиты, сохранять каждый блок сразу.",
     "Решение пользователя: Премиум, Каталог каналов, Дни рождения, демо-подсказки поиска и телефон остаются как были; не убирать.",
     "Редизайн = отдельный ui11.css поверх существующих стилей (переопределения), без правок разметки, чтобы не ломать JS и темы.",
@@ -448,9 +450,9 @@
       "symbols": "saveFolders:7 mentionsMe:8 ambList:9 hm:10 pinsOf:15 togglePin:16 unpinCur:17 pinNext:18 openPinList:19 draw:20 renderSched:31 schedAt:35 fireSched:36 schedTick:41 openLater:43 pad:45 go:51 openSchedList:58 draw:59 groupRows:74 gmAdd:77 refreshGroup:78 editGroup:79 addMembers:91 ppl:92 html:94 leaveGroup:101 infoAct5:106 foldersHTML:118 applyFolders:123 folderClick:124 folderSheet:131 f:132 chats:133 chatFolderSheet:144 cf:145"
     },
     "feat4.js": {
-      "sha": "67747eaeb566c5b5c753b0d8f233b304e166cde0",
+      "sha": "103b729ca8eb6518f576d185324ca41eb2cf8fed",
       "summary": "---------- Этап 6: звонки, архив, темы отдельных чатов ---------- ",
-      "symbols": "toggleArch:8 applyChatLook:17 openChatLook:25 get:26 html:27 callable:45 callBtn:46 chatMenuExtra:47 extraRows:51 r:52 infoAct6:57 fmtDur:65 peerKey:66 callLog:67 startCall:72 incomingCall:80 ringStart:85 connectCall:86 endCall:93 drawCall:105 updCall:114 b:120 incLoop:138"
+      "symbols": "toggleArch:8 toast:10 applyChatLook:17 openChatLook:25 get:26 html:27 $$:40 callable:45 callBtn:46 chatMenuExtra:47 extraRows:51 r:52 infoAct6:57 fmtDur:65 peerKey:66 callLog:67 addMsg:69 startCall:72 drawCall:76 incomingCall:80 drawCall:83 ringStart:85 connectCall:86 endCall:93 callLog:103 drawCall:105 updCall:112 updCall:114 $:117 $:118 b:120 $:121 b:122 incLoop:138 incLoop:140 incLoop:141"
     },
     "feat5.js": {
       "sha": "5c9774eccaf9e4c93d9c2758ee9e33896d17aa9b",
@@ -568,14 +570,19 @@
       "symbols": "t:16"
     },
     "ui11.css": {
-      "sha": "c44c384c4509c600a783c65e99a80c09f2f618d7",
+      "sha": "885639e7fe2234de7da382eb4ee9c48402d860af",
       "summary": "Этап 11: скруглённый, насыщенный интерфейс в духе Telegram. Только переопределения, разметка не менялась. ",
-      "symbols": ".scroll:3 .sh:5 .search:6 .search:7 .tabs:8 .tabs:9 .ink:9 .tab:10 .tab:11 .on:11 .list:12 .chat:13 .chat:14 .av:14 .chat:15 .nm:15 .chat:16 .bg:16 .chat:17 .active:17 .av:18 .av:19 .ch:19 .fab:20 .empty:21 .empty:22 .o10invb:23 .wall:25 .hd:26 .hd:27 .who:27 .hd:28 .tt:28 .pinbar:29 .day:30 .col:32 .msg:33 .bub:34 .msg:35 .in:35 .bub:35 .msg:35 .in:35 .first:35 .bub:35 .msg:36 .out:36 .bub:36 .msg:36 .out:36 .first:36 .bub:36 .msg:37 .in:37 .last:37 .bub:37 .msg:37 .out:37 .last:37 .bub:37 .bub:38 .mo:38 .cmp:40 .cmp:41 .box:41 .cmp:42 .cmp:43 .box:43 .ib:43 .menu:45 .menu:46 .menu:46 .it:46 .modal:47 .drawer:48 .info:49 .sres:50 .sr:50 .kbd:51 .hd:52 .col:52 .cmp:52 .chat:52 .av:52 .flame:58 .mini:58 .flame:58 .mini:58 .wi:58 .flame:58 .wi:58 .flame:58 .flame:59 .flame:59 .mini:59 .wi:59 .flame:59 .wi:60 .lock:60 .flame:60 .flame:61 .st:61 .flame:62 .aur:62 .flame:63 .still:63 .fbig:64 .fbig:65 .fbig:66 .flame:66 .fhead:67 .fhead:67 .fhead:68 .risk:68 .fhead:70 .sheet:73 .qst:73 .btn:73 .sheet:73 .fboost:73 .btn:73 .sheet:74 .qst:74 .btn:74 .qst:75 .qst:76 .qrw:77"
+      "symbols": ".scroll:3 .sh:5 .search:6 .search:7 .tabs:8 .tabs:9 .ink:9 .tab:10 .tab:11 .on:11 .list:12 .chat:13 .chat:14 .av:14 .chat:15 .nm:15 .chat:16 .bg:16 .chat:17 .active:17 .av:18 .av:19 .ch:19 .fab:20 .empty:21 .empty:22 .o10invb:23 .wall:25 .hd:26 .hd:27 .who:27 .hd:28 .tt:28 .pinbar:29 .day:30 .col:32 .msg:33 .bub:34 .msg:35 .in:35 .bub:35 .msg:35 .in:35 .first:35 .bub:35 .msg:36 .out:36 .bub:36 .msg:36 .out:36 .first:36 .bub:36 .msg:37 .in:37 .last:37 .bub:37 .msg:37 .out:37 .last:37 .bub:37 .bub:38 .mo:38 .cmp:40 .cmp:41 .box:41 .cmp:42 .cmp:43 .box:43 .ib:43 .menu:45 .menu:46 .menu:46 .it:46 .modal:47 .drawer:48 .info:49 .sres:50 .sr:50 .kbd:51 .hd:52 .col:52 .cmp:52 .chat:52 .av:52 .flame:58 .mini:58 .flame:58 .mini:58 .wi:58 .flame:58 .wi:58 .flame:58 .flame:59 .flame:59 .mini:59 .wi:59 .flame:59 .wi:60 .lock:60 .flame:60 .flame:61 .st:61 .flame:62 .aur:62 .flame:63 .still:63 .fbig:64 .fbig:65 .fbig:66 .flame:66 .fhead:67 .fhead:67 .fhead:68 .risk:68 .fhead:70 .sheet:73 .qst:73 .btn:73 .sheet:73 .fboost:73 .btn:73 .sheet:74 .qst:74 .btn:74 .qst:75 .qst:76 .qrw:77 .sheet:78 .rs:78 .itabs:78"
     },
     "feat10r.js": {
-      "sha": "71e00e8f45834f0faed82b722f9e80c4b8d6eca3",
+      "sha": "fe9ba58cd79600c7cc2445b6f152f77b65e7ab24",
       "summary": "---------- T15: реальные аудио/видеозвонки по P2P (WebRTC; сигналинг через данные dc: cinv/cacc/cdec/cend/cofr",
-      "symbols": "RT:3 isP2P:4 conn:5 newId:6 sdpOk:7 mediaErr:9 media:10 attachLocal:16 attachRemote:17 tune:19 restart:20 ensurePc:21 realCall:34 drawCall:41 tx:42 onInvite:45 drawCall:51 accept:54 attachLocal:59 onAccepted:63 clearInterval:65 flushCand:70 onOffer:71 onAnswer:77 onCand:81 cleanup:99 clearTimeout:101 $$:103 _sc:107"
+      "symbols": "RT:5 isP2P:6 conn:7 newId:8 sdpOk:9 mediaErr:11 media:12 attachLocal:18 attachRemote:19 tune:21 restart:22 ensurePc:23 realCall:36 drawCall:43 tx:44 onInvite:47 drawCall:53 accept:56 attachLocal:61 onAccepted:65 clearInterval:67 flushCand:72 onOffer:73 onAnswer:79 onCand:83 cleanup:101 clearTimeout:103 $$:105 _sc:109"
+    },
+    "tests/smoke_call.py": {
+      "sha": "b8ef46108c08af3e6b6b50d7ca307bdd74e0d344",
+      "summary": "tests/smoke_call.py",
+      "symbols": ""
     }
   },
   "goal": "Орбита — мессенджер с P2P, личными и групповыми чатами.",

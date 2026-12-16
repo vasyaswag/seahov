@@ -86,7 +86,7 @@ function ringStart(){Snd.play('ring',true);CALL.ri=setInterval(()=>Snd.play('rin
 function connectCall(){
   const k=CALL;if(!k||k.st==='live')return;k.st='live';k.t0=Date.now();clearInterval(k.ri);k.tm.forEach(clearTimeout);k.tm=[];
   Snd.play('conn',true);questEvt('call');updCall();
-  k.tick=setInterval(()=>{const d=fmtDur(Math.floor((Date.now()-k.t0)/1000));const s=$('.call .cst'),m=$('.cmini .ct');if(s)s.textContent=d;if(m)m.textContent=d},500);
+  k.tick=setInterval(()=>{const d=fmtDur(Math.floor((Date.now()-k.t0)/1000));const s=$('.call:not(.out) .cst'),m=$('.cmini .ct');if(s)s.textContent=d;if(m)m.textContent=d},500);
   k.sp=setInterval(()=>{const t=$$('.call .tile,.call .cav');t.forEach(x=>x.classList.remove('sp'));if(t.length&&Math.random()<.8)rnd(t).classList.add('sp')},1300);
   if(k.grp){const pool=k.c.mem.slice(0,4);pool.forEach((m,i)=>k.tm.push(setTimeout(()=>{if(CALL!==k)return;k.peers.push(m);updCall();Snd.play('tap')},900+i*1500)))}
 }
@@ -103,7 +103,7 @@ function endCall(why){
   else callLog(c,ic+' Отклонённый звонок',false,true);
 }
 function drawCall(){
-  const k=CALL;if(!k)return;let el=$('.call');
+  const k=CALL;if(!k)return;let el=$('.call:not(.out)');
   if(!el){el=document.createElement('div');el.className='call';const bk=avKey(k.c);
     el.innerHTML=`<div class="cbg" style="${bk&&isImg(bk)?`background-image:url(${imgSrc(bk)})`:''}"></div><div class="cshade"></div><button class="ib cmin" data-cm aria-label="Свернуть">${I('down')}</button>
     <div class="cmain"><div class="cav">${av(k.c,148)}<i class="rg"></i><i class="rg r2"></i><i class="rg r3"></i></div><h2></h2><p class="cst"></p></div><div class="cgrid"></div>
@@ -112,7 +112,7 @@ function drawCall(){
   updCall();
 }
 function updCall(){
-  const k=CALL,el=$('.call');if(!k||!el)return;
+  const k=CALL,el=$('.call:not(.out)');if(!k||!el)return;
   el.className=`call ${k.dir==='in'&&k.st==='ring'?'inc':''} ${k.st==='live'?'live':''} ${k.video?'vid':''} ${k.grp?'grp':''} ${k.mini?'min':''}`;
   $('h2',el).textContent=nameOfChat(k.c);
   $('.cst',el).textContent=k.st==='live'?fmtDur(Math.floor((Date.now()-k.t0)/1000)):k.dir==='in'?(k.video?'Входящий видеозвонок':'Входящий звонок'):'Вызов…';

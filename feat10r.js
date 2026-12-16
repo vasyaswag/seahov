@@ -1,5 +1,7 @@
 /* ---------- T15: реальные аудио/видеозвонки по P2P (WebRTC; сигналинг через данные dc: cinv/cacc/cdec/cend/cofr/cans/cice) ---------- */
 (function(){
+if(!window.ORB||!ORB.n)return;
+const {CONN,tx,iceList,p2pChat}=ORB.n;
 const RT=()=>CALL&&CALL.real?CALL:null;
 const isP2P=c=>!!c&&c.t==='user'&&typeof c.p==='string'&&c.p.indexOf('p_')===0;
 const conn=c=>{const s=c&&CONN[c.p];return s&&s.dc&&s.dc.readyState==='open'?s:null};
@@ -13,8 +15,8 @@ function media(video){
   const size={width:{ideal:960},height:{ideal:540},frameRate:{ideal:24,max:30}},v=video?(S.cam?{deviceId:{ideal:S.cam},...size}:{facingMode:'user',...size}):false;
   return navigator.mediaDevices.getUserMedia({audio:a,video:v});
 }
-function attachLocal(k){const el=$('.call'),cam=el&&$('.cself .cam',el);if(!cam||!k.ms)return;const vt=k.ms.getVideoTracks();if(!vt.length)return;let v=$('video',cam);if(v&&v.srcObject)return;if(!v){v=document.createElement('video');v.muted=true;v.autoplay=true;v.playsInline=true;cam.appendChild(v)}cam.classList.toggle('mir',S.mirror!==false);v.srcObject=new MediaStream(vt);v.play&&v.play().catch(()=>{})}
-function attachRemote(k){const el=$('.call');if(!el||!k.rs)return;let a=$('.cla',el);if(!a){a=document.createElement('audio');a.className='cla';a.autoplay=true;el.appendChild(a)}if(a.srcObject!==k.rs){a.srcObject=k.rs;a.play&&a.play().catch(()=>{})}
+function attachLocal(k){const el=$('.call:not(.out)'),cam=el&&$('.cself .cam',el);if(!cam||!k.ms)return;const vt=k.ms.getVideoTracks();if(!vt.length)return;let v=$('video',cam);if(v&&v.srcObject)return;if(!v){v=document.createElement('video');v.muted=true;v.autoplay=true;v.playsInline=true;cam.appendChild(v)}cam.classList.toggle('mir',S.mirror!==false);v.srcObject=new MediaStream(vt);v.play&&v.play().catch(()=>{})}
+function attachRemote(k){const el=$('.call:not(.out)');if(!el||!k.rs)return;let a=$('.cla',el);if(!a){a=document.createElement('audio');a.className='cla';a.autoplay=true;el.appendChild(a)}if(a.srcObject!==k.rs){a.srcObject=k.rs;a.play&&a.play().catch(()=>{})}
   if(k.rs.getVideoTracks().length){let v=$('.crv',el);if(!v){v=document.createElement('video');v.className='crv';v.autoplay=true;v.playsInline=true;v.muted=true;const sh=$('.cshade',el);el.insertBefore(v,sh||null)}if(v.srcObject!==k.rs){v.srcObject=k.rs;v.play&&v.play().catch(()=>{})}el.dataset.rv='1'}}
 function tune(pc){pc.getSenders().forEach(s=>{if(!s.track||s.track.kind!=='video'||!s.getParameters)return;const p=s.getParameters();if(!p.encodings||!p.encodings.length)return;p.encodings[0].maxBitrate=900000;p.degradationPreference='maintain-framerate';s.setParameters(p).catch(()=>{})})}
 async function restart(k){const s=conn(k.c);if(!s||k.dir!=='out'||k.rst)return;k.rst=1;try{const o=await k.pc.createOffer({iceRestart:true});await k.pc.setLocalDescription(o);tx(s,{t:'cofr',cid:k.cid,sdp:o.sdp})}catch(e){}}
@@ -108,7 +110,7 @@ startCall=function(c,video){
 };
 connectCall=function(){const k=CALL;if(k&&k.real){if(k.dir==='in'&&!k.acc)accept(k);return}_cc()};
 endCall=function(why){const k=CALL;if(k&&k.real)cleanup(k,why);_ec(why)};
-updCall=function(){_uc();const k=RT(),el=$('.call');if(!k||!el)return;const s=$('.cst',el);if(k.st==='conn'&&s)s.textContent='Соединение…';attachRemote(k);attachLocal(k);if(!k.rs||!k.rs.getVideoTracks().length)delete el.dataset.rv};
+updCall=function(){_uc();const k=RT(),el=$('.call:not(.out)');if(!k||!el)return;const s=$('.cst',el);if(k.st==='conn'&&s)s.textContent='Соединение…';attachRemote(k);attachLocal(k);if(!k.rs||!k.rs.getVideoTracks().length)delete el.dataset.rv};
 document.addEventListener('click',e=>{const k=RT();if(!k||!k.ms)return;const t=e.target.closest('[data-cmu],[data-cvd]');if(!t)return;
   if(t.matches('[data-cmu]'))k.ms.getAudioTracks().forEach(x=>{x.enabled=!k.mute});
   else{const vt=k.ms.getVideoTracks();if(!vt.length){k.video=false;toast('Камеру можно включить только в видеозвонке');updCall();return}vt.forEach(x=>{x.enabled=!!k.video});updCall()}});
