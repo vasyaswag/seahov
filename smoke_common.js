@@ -19,7 +19,7 @@ const T={
  async mobile(p,ok){await chat(p,'alina');await p.fill('#inp','с телефона');await p.press('#inp','Enter');await p.waitForTimeout(500);
   ok('message sent',await p.evaluate(()=>__ORBIT.chatById('alina').msgs.some(m=>m.x==='с телефона')));await back(p);ok('back to list',await p.isVisible('#list'))},
  async notify(p,ok){await p.click('#menuBtn');await p.click('[data-d="sound"]');await p.waitForTimeout(600);await p.click('[data-p="notif"]');await p.click('[data-testnote]');await p.waitForTimeout(800);
-  const n=await p.$$eval('.nb',e=>e.length);ok('banner',n>0);await p.click('.nb [data-nx] >> nth=0');await p.waitForTimeout(1200);ok('banner closed',await p.$$eval('.nb',e=>e.length)<n)},
+  const h=await p.$('.nb');ok('banner',!!h);await (await h.$('[data-nx]')).click();await p.waitForTimeout(1200);ok('banner closed',!(await h.evaluate(e=>e.isConnected)))},
  async stage4(p,ok){await p.click('#menuBtn');await p.click('[data-d="group"]');await p.waitForTimeout(700);await p.fill('#gn','Тест-группа');await p.click('[data-gm="alina"]');await p.click('[data-gm="max"]');await p.click('[data-mk]');await p.waitForTimeout(1500);
   ok('group created',await p.evaluate(()=>CHATS.some(c=>c.t==='group'&&c.n==='Тест-группа')));
   await p.fill('#inp','как дела?');await p.press('#inp','Enter');await p.waitForTimeout(600);await p.press('#inp','ArrowUp');await p.keyboard.type(' (ред.)');await p.keyboard.press('Enter');await p.waitForTimeout(600);

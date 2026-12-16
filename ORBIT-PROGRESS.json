@@ -244,18 +244,34 @@
       "evidence": "Тесты обновлены под шаг телефона, stage9 проходит на 390 и 1440",
       "state": "review",
       "lastPatch": "T20 блок 1: регистрация из 5 шагов — приветствие, номер (страна, маска, проверка длины, вставка +7/8, согласие), имя, ник, аватар, итог с номером; номер пишется в ME.phone. SMS-кода нет: сервера нет."
+    },
+    {
+      "id": "T21",
+      "title": "Переписать старые JS-тесты smoke_*.js под текущее приложение",
+      "files": [
+        "smoke_common.js"
+      ],
+      "accept": "Все smoke_*.js проходят на 390 и 1440",
+      "remaining": "Не покрыты новыми сценариями: премиум, истории, дни рождения, каталог, настройки папок, редактирование группы",
+      "evidence": "Локальный прогон после python build.py: все пункты OK",
+      "state": "review"
     }
   ],
   "errors": {},
-  "note": "Главная причина неработающих звонков: feat10r.js обращался к CONN/tx/iceList/p2pChat вне их области видимости. Исправлено. Также новый звонок подхватывал закрывающееся окно старого; над вкладками листа просвечивал текст. Тесты stage9, p2p, call, ui10, agent прошли. Старые smoke_*.js падают так же, как до сессии (ждут удалённые демо-чаты).",
-  "next": "Пересобрать index.html (python build.py) и опубликовать; живая проверка звонка и P2P на двух устройствах в разных сетях; TURN для CGNAT; обновить старые smoke_*.js.",
+  "note": "7 старых JS-тестов переведены на общий smoke_common.js; проверка баннера стала устойчивой. Доступ на запись GitHub не подключён, index.html передан файлом.",
+  "next": "Залить свежий index.html в claude-work (нужна привязка GitHub); проверить звонки и P2P на двух устройствах.",
   "changed": [
-    "feat10r.js",
-    "feat4.js",
-    "ui11.css",
-    "tests/smoke_call.py"
+    "smoke_common.js",
+    "smoke_desktop.js",
+    "smoke_mobile.js",
+    "smoke_notify_mobile.js",
+    "smoke_stage4.js",
+    "smoke_stage5.js",
+    "smoke_stage6.js",
+    "smoke_stage7.js"
   ],
   "receipts": [
+    "8202591030986-4af25cf8-bcab-4842-be76-c8bcf3202326",
     "8202591650484-fe062e7a-84c6-46a3-a031-d294948e9d48",
     "8202592406154-ed83e665-e8d4-416f-875e-e0e62a1a9261",
     "8202592798008-5d49ce69-2bc2-4cc7-9e3e-935eaa7753ca",
@@ -340,6 +356,10 @@
   ],
   "map": [
     {
+      "files": "smoke_common.js smoke_desktop.js smoke_mobile.js smoke_notify_mobile.js smoke_stage4.js smoke_stage5.js smoke_stage6.js smoke_stage7.js",
+      "purpose": "7 старых JS-тестов переведены на общий smoke_common.js; проверка баннера стала устойчивой. Доступ на запись GitHub не по"
+    },
+    {
       "files": "feat10r.js feat4.js ui11.css tests/smoke_call.py",
       "purpose": "Главная причина неработающих звонков: feat10r.js обращался к CONN/tx/iceList/p2pChat вне их области видимости. Исправлен"
     },
@@ -354,10 +374,6 @@
     {
       "files": "feat10r.js feat9.js",
       "purpose": "Звонки: удалён мёртвый TURN openrelay (тормозил сбор ICE); ICE-пул заранее, ICE-restart при обрыве, низкий jitter-буфер,"
-    },
-    {
-      "files": "ui11.css",
-      "purpose": "Лаги ручейка: мини-иконки и наряды статичны, убраны drop-shadow/hue на анимируемом SVG и анимация штрихов, пульс кнопки "
     }
   ],
   "decisions": [
@@ -500,44 +516,44 @@
       "symbols": "raw:5 mul:6 rsDiv:7 rsRem:8 alignPos:9 addEcc:10 COND:11 encode:12 put:17 m:22 set:23 finder:25 bit:29 fmt:30 apply:36 pen:37"
     },
     "smoke_common.js": {
-      "sha": "0105a4d435be2bd43bfc50691d49238430476790",
+      "sha": "c2673a3324d5adf89c5af604a864839319822f92",
       "summary": "Общий прогон для smoke_",
-      "symbols": "open:4 chat:13 back:14 desktop:16 ok:17 mobile:19 ok:20 notify:21 n:22 stage4:23 ok:24 ok:26 chat:28 stage5:29 stage6:32 chat:34 ok:35 stage7:36 ok:37 run:41"
+      "symbols": "open:4 chat:13 back:14 desktop:16 ok:17 mobile:19 ok:20 notify:21 stage4:23 ok:24 ok:26 chat:28 stage5:29 stage6:32 chat:34 ok:35 stage7:36 ok:37 run:41"
     },
     "smoke_desktop.js": {
-      "sha": "49c5fde5534dea66baeb0f5f5d8d6c8a25c58355",
-      "summary": "/home/claude/orbit/index.html');await p.waitForTimeout(18",
-      "symbols": ""
+      "sha": "c5cc6e393b749c7496f097569a24ff3e033977e4",
+      "summary": "smoke_desktop.js",
+      "symbols": "require:1"
     },
     "smoke_mobile.js": {
-      "sha": "4373939ef3f079b6c1b182683a3fc9ad499307ca",
-      "summary": "/home/claude/orbit/index.html');await p.waitForTimeout(1500);await p.screenshot({path:'m1.png'});",
-      "symbols": ""
+      "sha": "43e261cdc80a592413ffc556482caab486c261f4",
+      "summary": "smoke_mobile.js",
+      "symbols": "require:1"
     },
     "smoke_notify_mobile.js": {
-      "sha": "b0ca4aaf534372bbe063d138eff77c77f1cecee9",
-      "summary": "/home/claude/orbit/index.html');await p.waitForTimeout(1200);",
-      "symbols": ""
+      "sha": "eea56718e10a60920a346863facdf4178e41d029",
+      "summary": "smoke_notify_mobile.js",
+      "symbols": "require:1"
     },
     "smoke_stage4.js": {
-      "sha": "0877bee91653f4f1582311ce1822fa96ddc5b1bd",
-      "summary": "/home/claude/orbit/index.html');await p.waitForTimeout(15",
-      "symbols": ""
+      "sha": "ce75d6ac038852f2694b1c9bd33d36ebb987e460",
+      "summary": "smoke_stage4.js",
+      "symbols": "require:1"
     },
     "smoke_stage5.js": {
-      "sha": "0c2d09e0e4e263312325a0f9660e12adf7ad3a4d",
+      "sha": "0117bb5c52a6c55abc012b1db679faeb3320bc5e",
       "summary": "smoke_stage5.js",
-      "symbols": "ok:8 us:29 n0:48"
+      "symbols": "require:1"
     },
     "smoke_stage6.js": {
-      "sha": "c9bdcf353e3d9f2a4a3ca037dd63d9f94e77ca60",
+      "sha": "15349585a127270812de61603ab336ec943bd387",
       "summary": "smoke_stage6.js",
-      "symbols": "ok:8 O:9"
+      "symbols": "require:1"
     },
     "smoke_stage7.js": {
-      "sha": "4a095039f722eb40317e7c35b3dad6a07f872f8b",
+      "sha": "9eb3fb925b1f73bcbab7f7b3299d448e73b476f0",
       "summary": "smoke_stage7.js",
-      "symbols": "ok:8"
+      "symbols": "require:1"
     },
     "style.css": {
       "sha": "73c9b73eca270f569234513c37f125e834ef49b1",
