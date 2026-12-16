@@ -4,7 +4,7 @@ const URL_='file://'+path.join(__dirname,'index.html')+'?debug';
 async function open(b,size){
   const ctx=await b.newContext({viewport:size,permissions:['camera','microphone']}),p=await ctx.newPage();
   p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));
-  await p.goto(URL_);await p.click('[data-next]');await p.fill('#ofn','Тест');await p.click('[data-next]');await p.fill('#onk','tester');
+  await p.goto(URL_);await p.click('[data-next]');await p.fill('#oph','9001234567');await p.check('#oag');await p.click('[data-next]');await p.fill('#ofn','Тест');await p.click('[data-next]');await p.fill('#onk','tester');
   await p.click('[data-next]');await p.click('[data-next]');await Promise.all([p.waitForNavigation(),p.click('[data-next]')]);
   await p.waitForFunction(()=>window.__ORBIT&&window.ORB&&ORB.n);
   await p.evaluate(()=>{const o=window.__ORBIT;for(const [k,n] of [['alina','Алина'],['max','Макс']]){PEOPLE[k]={n,s:'в сети',on:1,u:k,bio:''};

@@ -247,13 +247,16 @@
     }
   ],
   "errors": {},
-  "note": "P2P: сбор ICE до 4 с (было 7) и 0,7 с после внешнего адреса; первые попытки переподключения чаще, дальние реже (меньше шанс лимита ntfy); части файлов крупнее (в пределах старого лимита приёма).",
-  "next": "Собрать index.html (build.py), прогнать tests/smoke_stage9.py и smoke_p2p.py, проверить 390/1440; вернуться к T20.",
+  "note": "Тесты обновлены под шаг телефона. Локально прошли stage9, p2p (один нестабильный таймаут на первом прогоне, повтор прошёл), ui10, agent.",
+  "next": "Проверить живой звонок двух клиентов и экран заданий 390 px; пересобрать index.html.",
   "changed": [
-    "feat9.js",
-    "feat10m.js"
+    "tests/smoke_p2p.py",
+    "tests/smoke_p2p_lib.py",
+    "tests/smoke_stage9.py",
+    "smoke_common.js"
   ],
   "receipts": [
+    "8202592406154-ed83e665-e8d4-416f-875e-e0e62a1a9261",
     "8202592798008-5d49ce69-2bc2-4cc7-9e3e-935eaa7753ca",
     "8202592820084-5aa74747-975c-4096-ab1a-9f59335c278a",
     "8202592872437-1c3a4ec8-bfc5-4f4f-a0b1-5dce344fe040",
@@ -336,6 +339,10 @@
   ],
   "map": [
     {
+      "files": "tests/smoke_p2p.py tests/smoke_p2p_lib.py tests/smoke_stage9.py smoke_common.js",
+      "purpose": "Тесты обновлены под шаг телефона. Локально прошли stage9, p2p (один нестабильный таймаут на первом прогоне, повтор прошё"
+    },
+    {
       "files": "feat9.js feat10m.js",
       "purpose": "P2P: сбор ICE до 4 с (было 7) и 0,7 с после внешнего адреса; первые попытки переподключения чаще, дальние реже (меньше ш"
     },
@@ -350,10 +357,6 @@
     {
       "files": "feat8.js",
       "purpose": "T20 блок 1: регистрация из 5 шагов — приветствие, номер (страна, маска, проверка длины, вставка +7/8, согласие), имя, ни"
-    },
-    {
-      "files": "feat6.js emoji.css",
-      "purpose": "T19: «Путь ручейка» в окне серии: полоса прогресса до следующего уровня и 7 точек-уровней с подсказками; звук и вибрация"
     }
   ],
   "decisions": [
@@ -495,9 +498,9 @@
       "symbols": "raw:5 mul:6 rsDiv:7 rsRem:8 alignPos:9 addEcc:10 COND:11 encode:12 put:17 m:22 set:23 finder:25 bit:29 fmt:30 apply:36 pen:37"
     },
     "smoke_common.js": {
-      "sha": "239e19ee4db3135702bf99d4ce87e8bd764a9ecf",
+      "sha": "0105a4d435be2bd43bfc50691d49238430476790",
       "summary": "Общий прогон для smoke_",
-      "symbols": "open:4 chat:13 back:14 n:22 run:41"
+      "symbols": "open:4 chat:13 back:14 desktop:16 ok:17 mobile:19 ok:20 notify:21 n:22 stage4:23 ok:24 ok:26 chat:28 stage5:29 stage6:32 chat:34 ok:35 stage7:36 ok:37 run:41"
     },
     "smoke_desktop.js": {
       "sha": "49c5fde5534dea66baeb0f5f5d8d6c8a25c58355",
@@ -545,17 +548,17 @@
       "symbols": "friend_sees:24"
     },
     "tests/smoke_p2p.py": {
-      "sha": "78a2f44887bf0df8df26c260d48755f3783e37f2",
+      "sha": "25f338c8a77595dbd136645eefbe0dd820c54cfb",
       "summary": "тестовая копия: __t даёт тесту доступ к функциям внутри замыкания (в сборку не попадает)",
-      "symbols": "client:18 connect:36 got:45 do:49 ok:53"
+      "symbols": "client:18 connect:39 got:48 do:52 ok:56"
     },
     "tests/smoke_p2p_lib.py": {
-      "sha": "d56d5fb7181b1ed5e84eccede7c42a39fedf951c",
+      "sha": "445235c761eea9a35e673d28ee8d455110fdff1a",
       "summary": "тестовая копия: __t даёт тесту доступ к функциям внутри замыкания (в сборку не попадает)",
-      "symbols": "make_test_page:11 client:18 connect:36 got:45 do:49 ok:53"
+      "symbols": "make_test_page:11 client:18 connect:39 got:48 do:52 ok:56"
     },
     "tests/smoke_stage9.py": {
-      "sha": "2f8e08ce2f8b6821187697e51d4081b1c6117485",
+      "sha": "a686d81b5a98ee0c95db505e326dac6c2683b8e0",
       "summary": "tests/smoke_stage9.py",
       "symbols": "run:11"
     },
