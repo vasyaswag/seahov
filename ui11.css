@@ -53,3 +53,25 @@
 
 
 
+
+/* T18: плавный ручеёк — SVG-анимации и filter не перерисовываются в списках */
+.flame.mini,.flame.mini *,.wi .flame,.wi .flame *{animation:none!important}
+.flame,.flame.mini,.wi .flame{filter:none!important}
+.wi.lock .flame{filter:grayscale(1) opacity(.5)!important}
+.flame .st{animation:none}
+.flame .aur{animation:orb 7s linear infinite}
+.flame.still *{animation:none!important}
+.fbig{position:relative;contain:layout}
+.fbig::before{content:'';position:absolute;width:220px;height:220px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 30%,transparent),transparent 68%)}
+.fbig .flame{position:relative}
+.fhead.fhead{animation:none;position:relative}
+.fhead:not(.risk)::after{content:'';position:absolute;inset:0;border-radius:inherit;border:2px solid var(--accent);opacity:0;pointer-events:none;animation:fring 2.8s ease-out infinite}
+@keyframes fring{0%{transform:scale(1);opacity:.45}60%,100%{transform:scale(1.14,1.28);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fhead::after{animation:none!important}}
+
+/* T17: кнопки в строках заданий и ускорения не растягиваются на всю ширину */
+.sheet .qst .btn,.sheet .fboost .btn{width:auto;margin:0}
+.sheet .qst .btn{flex:none;height:36px;padding:0 14px;font-size:13px;white-space:nowrap}
+.qst>div{overflow-wrap:anywhere}
+.qst b{display:block}
+.qrw{max-width:100%}
