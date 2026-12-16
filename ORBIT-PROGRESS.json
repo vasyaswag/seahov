@@ -4,12 +4,14 @@
       "id": "T1",
       "title": "P2P: быстрое подключение в 2 клика через разные сети Wi-Fi",
       "files": [
-        "feat9.js"
+        "feat9.js",
+        "feat10m.js"
       ],
       "accept": "Два клиента в разных сетях соединяются за 2 клика; переподключение при обрыве; tests/smoke_p2p.py проходит",
-      "remaining": "16.12: улучшить P2P, соединение и передача слишком медленные",
-      "state": "doing",
-      "lastPatch": "T1 блок 3: автопереподключение — gone() запускает rcStart(k) для контактов с проверенным ключом (vk): сторона с меньшим ID каждые ~15с публикует offer в ntfy-тему rc<ID-ID>o, вторая опрашивает (since=20s), отвечает в ...a; до ~24 циклов по 3с. Для авто-соединений hello обязан быть подписан закреплённым ключом, иначе соединение закрывается. rvGet получил параметр since. Не проверено в живой сети."
+      "remaining": "Сборка, tests/smoke_p2p.py, живая проверка в разных сетях",
+      "state": "review",
+      "lastPatch": "P2P: сбор ICE до 4 с (было 7) и 0,7 с после внешнего адреса; первые попытки переподключения чаще, дальние реже (меньше шанс лимита ntfy); части файлов крупнее (в пределах старого лимита приёма).",
+      "evidence": "Статически"
     },
     {
       "id": "T2",
@@ -245,13 +247,14 @@
     }
   ],
   "errors": {},
-  "note": "Звонки: удалён мёртвый TURN openrelay (тормозил сбор ICE); ICE-пул заранее, ICE-restart при обрыве, низкий jitter-буфер, видео 960x540 с лимитом битрейта, восстановление медиа после перерисовки окна.",
-  "next": "T1: скорость P2P (переподключение, сбор ICE, передача файлов). Для звонков через CGNAT/мобильные сети нужен свой TURN (Аккаунт).",
+  "note": "P2P: сбор ICE до 4 с (было 7) и 0,7 с после внешнего адреса; первые попытки переподключения чаще, дальние реже (меньше шанс лимита ntfy); части файлов крупнее (в пределах старого лимита приёма).",
+  "next": "Собрать index.html (build.py), прогнать tests/smoke_stage9.py и smoke_p2p.py, проверить 390/1440; вернуться к T20.",
   "changed": [
-    "feat10r.js",
-    "feat9.js"
+    "feat9.js",
+    "feat10m.js"
   ],
   "receipts": [
+    "8202592798008-5d49ce69-2bc2-4cc7-9e3e-935eaa7753ca",
     "8202592820084-5aa74747-975c-4096-ab1a-9f59335c278a",
     "8202592872437-1c3a4ec8-bfc5-4f4f-a0b1-5dce344fe040",
     "8202592932657-4686d534-368f-479a-86ac-201ac385621c",
@@ -333,6 +336,10 @@
   ],
   "map": [
     {
+      "files": "feat9.js feat10m.js",
+      "purpose": "P2P: сбор ICE до 4 с (было 7) и 0,7 с после внешнего адреса; первые попытки переподключения чаще, дальние реже (меньше ш"
+    },
+    {
       "files": "feat10r.js feat9.js",
       "purpose": "Звонки: удалён мёртвый TURN openrelay (тормозил сбор ICE); ICE-пул заранее, ICE-restart при обрыве, низкий jitter-буфер,"
     },
@@ -347,10 +354,6 @@
     {
       "files": "feat6.js emoji.css",
       "purpose": "T19: «Путь ручейка» в окне серии: полоса прогресса до следующего уровня и 7 точек-уровней с подсказками; звук и вибрация"
-    },
-    {
-      "files": "feat10r.js build.py feat9.js emoji.css",
-      "purpose": "T15: реальные звонки по P2P. Отдельный RTCPeerConnection на звонок, сигналинг (cinv/cacc/cdec/cend/cofr/cans/cice) идёт "
     }
   ],
   "decisions": [
@@ -422,7 +425,7 @@
       "symbols": "q:3 norm:11 opt:12 excluded:13 save:21"
     },
     "feat10m.js": {
-      "sha": "cff7377220f8e571c473a7d88b7ee2972e505f27",
+      "sha": "7ee96dffb03bb6ebf3b33d06a82fc713ab8d4dd6",
       "summary": "---------- Этап 10Б: сообщения (ответы, пересылка, голос, файлы, очередь) ---------- ",
       "symbols": "fmtSize:6 refOf:7 findMsg:8 resolveRe:9 kindOf:11 targetsOf:12 emit:13 drain:14 prog:15 head:16 transmit:18 deliver:32 deliver:39 flushFor:41 recvMsg:45 addMsg:48 finishRx:52"
     },
@@ -467,7 +470,7 @@
       "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 addEventListener:15 setInterval:17 ccFlag:57 phMask:58 phOk:59 phFull:60 phParse:61 onboard:66 dots:71 phHint:72 hint:73 view:74 fin:88 next:89 view:104"
     },
     "feat9.js": {
-      "sha": "6ce0d24cfab339739965a2880b2ffe8ba284ee0e",
+      "sha": "0b0ec27ba7705695cf455922a4a0280074f7f76e",
       "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
       "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 lsText:31 p2pChat:34 iceList:37 pick:38 gathered:40 pack:41 unpack:42 cands:43 tx:45 mkOffer:46 acceptAnswer:47 mkAnswer:48 cancelPending:49 wire:50 rcStart:52 pid:53 gone:60 sendImg:62 setAct:63 onNet:64 pushAct:72 x:84 c:86 p2pSend:91 gsend:93 p2pEdit:94 p2pDel:95 imgJpeg:97 sendPhoto:98 pickFile:100 rmContact:104 mkGroup:105 mem:106 mkAgAct:110 agentAct:111 agPoll:112 setInterval:113 curAct:115 pushAct:116 setInterval:117 openNet:132 closeNet:134 rowsHTML:136 netRender:137 tabs:138 startScan:153 loop:162 stopScan:164 rvNew:166 rvNorm:167 rvPut:168 rvGet:169 rvStop:170 rvWatch:171 doConn:172 doGen:173 exportAcc:174 importAcc:175 wipeAcc:176 netClick:177 setTimeout:196 setInterval:197 setInterval:199 setInterval:200 setTimeout:201"
     },
@@ -577,5 +580,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T1"
+  "active": "T20"
 }

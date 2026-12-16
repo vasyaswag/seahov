@@ -2,7 +2,7 @@
 /* ---------- Этап 10Б: сообщения (ответы, пересылка, голос, файлы, очередь) ---------- */
 const M=ORB.m,N=ORB.n;
 if(M&&N){
-const CONN=N.CONN,MYK=N.key,CHS=12000,CHB=9000,MAXF=8e6;
+const CONN=N.CONN,MYK=N.key,CHS=15000,CHB=11250,MAXF=8e6;
 const fmtSize=n=>n<1024?n+' Б':n<1048576?Math.round(n/1024)+' КБ':(n/1048576).toFixed(1)+' МБ';
 const refOf=x=>x?{a:x.out?MYK:x.f,id:x.out?x.uid:x.rid}:null;
 const findMsg=(c,a,id)=>a===MYK?c.msgs.find(z=>z.out&&z.uid===id):c.msgs.find(z=>!z.out&&z.f===a&&z.rid===id);
