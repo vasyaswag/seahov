@@ -8,7 +8,7 @@
       ],
       "accept": "Два клиента в разных сетях соединяются за 2 клика; переподключение при обрыве; tests/smoke_p2p.py проходит",
       "remaining": "16.12: улучшить P2P, соединение и передача слишком медленные",
-      "state": "todo",
+      "state": "doing",
       "lastPatch": "T1 блок 3: автопереподключение — gone() запускает rcStart(k) для контактов с проверенным ключом (vk): сторона с меньшим ID каждые ~15с публикует offer в ntfy-тему rc<ID-ID>o, вторая опрашивает (since=20s), отвечает в ...a; до ~24 циклов по 3с. Для авто-соединений hello обязан быть подписан закреплённым ключом, иначе соединение закрывается. rvGet получил параметр since. Не проверено в живой сети."
     },
     {
@@ -171,15 +171,13 @@
       "title": "Звонки и видеозвонки по P2P",
       "files": [
         "feat10r.js",
-        "build.py",
-        "feat9.js",
-        "emoji.css"
+        "feat9.js"
       ],
       "accept": "Звонок другу с аудио/видео",
-      "remaining": "Баг 16.12: звонки с большой задержкой и не работают",
-      "state": "doing",
-      "evidence": "Статически: код сохранён, сборка и живой звонок не проверялись",
-      "lastPatch": "T15: реальные звонки по P2P. Отдельный RTCPeerConnection на звонок, сигналинг (cinv/cacc/cdec/cend/cofr/cans/cice) идёт по существующему dc; демо-звонки в демо-чатах не тронуты. Входящий звонок с принять/отклонить, микрофон/камера, удалённое видео на весь экран, своё превью, завершение с обеих сторон, таймауты, запись в чат. Новый файл feat10r.js подключён в build.py."
+      "remaining": "Собрать index.html, живой звонок на двух устройствах; для CGNAT нужен TURN пользователя",
+      "state": "review",
+      "evidence": "Статически. Веб-проверка: openrelay.metered.ca не работает (проверка 12.10.2026)",
+      "lastPatch": "Звонки: удалён мёртвый TURN openrelay (тормозил сбор ICE); ICE-пул заранее, ICE-restart при обрыве, низкий jitter-буфер, видео 960x540 с лимитом битрейта, восстановление медиа после перерисовки окна."
     },
     {
       "id": "T16",
@@ -247,12 +245,14 @@
     }
   ],
   "errors": {},
-  "note": "Лаги ручейка: мини-иконки и наряды статичны, убраны drop-shadow/hue на анимируемом SVG и анимация штрихов, пульс кнопки на transform/opacity. Задания: кнопку растягивало общее правило .sheet .btn{width:100%} — исправлено, так же для .fboost.",
-  "next": "T15: звонки — задержка и неработоспособность. Затем T1, T20, сборка index.html через build.py и проверка 390/1440.",
+  "note": "Звонки: удалён мёртвый TURN openrelay (тормозил сбор ICE); ICE-пул заранее, ICE-restart при обрыве, низкий jitter-буфер, видео 960x540 с лимитом битрейта, восстановление медиа после перерисовки окна.",
+  "next": "T1: скорость P2P (переподключение, сбор ICE, передача файлов). Для звонков через CGNAT/мобильные сети нужен свой TURN (Аккаунт).",
   "changed": [
-    "ui11.css"
+    "feat10r.js",
+    "feat9.js"
   ],
   "receipts": [
+    "8202592820084-5aa74747-975c-4096-ab1a-9f59335c278a",
     "8202592872437-1c3a4ec8-bfc5-4f4f-a0b1-5dce344fe040",
     "8202592932657-4686d534-368f-479a-86ac-201ac385621c",
     "8202626876611-722270ea-bf03-4932-89bc-7157e33cb6ed",
@@ -333,6 +333,10 @@
   ],
   "map": [
     {
+      "files": "feat10r.js feat9.js",
+      "purpose": "Звонки: удалён мёртвый TURN openrelay (тормозил сбор ICE); ICE-пул заранее, ICE-restart при обрыве, низкий jitter-буфер,"
+    },
+    {
       "files": "ui11.css",
       "purpose": "Лаги ручейка: мини-иконки и наряды статичны, убраны drop-shadow/hue на анимируемом SVG и анимация штрихов, пульс кнопки "
     },
@@ -347,10 +351,6 @@
     {
       "files": "feat10r.js build.py feat9.js emoji.css",
       "purpose": "T15: реальные звонки по P2P. Отдельный RTCPeerConnection на звонок, сигналинг (cinv/cacc/cdec/cend/cofr/cans/cice) идёт "
-    },
-    {
-      "files": "feat6.js emoji.css",
-      "purpose": "T17: аккуратные плашки заданий (иконка-капля, водная полоса прогресса, чип награды) и понятные тексты: «Нимб откроется п"
     }
   ],
   "decisions": [
@@ -467,7 +467,7 @@
       "symbols": "translit:4 nickCheck:5 emAv:7 qa:8 photoToAv:10 saveProfile:13 addEventListener:15 setInterval:17 ccFlag:57 phMask:58 phOk:59 phFull:60 phParse:61 onboard:66 dots:71 phHint:72 hint:73 view:74 fin:88 next:89 view:104"
     },
     "feat9.js": {
-      "sha": "f9634014c70168a4935bccb2df0b3127fd5882ca",
+      "sha": "6ce0d24cfab339739965a2880b2ffe8ba284ee0e",
       "summary": "---------- Этап 9: чистый старт, P2P по QR, контакты, группы, фото, активность ПК ---------- ",
       "symbols": "cleanImg:14 b64:15 keyReady:19 signStr:20 verStr:21 helloMsg:22 saveNet:25 saveNow:26 sigNow:28 setInterval:29 addEventListener:30 lsText:31 p2pChat:34 iceList:37 pick:38 gathered:40 pack:41 unpack:42 cands:43 tx:45 mkOffer:46 acceptAnswer:47 mkAnswer:48 cancelPending:49 wire:50 rcStart:52 pid:53 gone:60 sendImg:62 setAct:63 onNet:64 pushAct:72 x:84 c:86 p2pSend:91 gsend:93 p2pEdit:94 p2pDel:95 imgJpeg:97 sendPhoto:98 pickFile:100 rmContact:104 mkGroup:105 mem:106 mkAgAct:110 agentAct:111 agPoll:112 setInterval:113 curAct:115 pushAct:116 setInterval:117 openNet:132 closeNet:134 rowsHTML:136 netRender:137 tabs:138 startScan:153 loop:162 stopScan:164 rvNew:166 rvNorm:167 rvPut:168 rvGet:169 rvStop:170 rvWatch:171 doConn:172 doGen:173 exportAcc:174 importAcc:175 wipeAcc:176 netClick:177 setTimeout:196 setInterval:197 setInterval:199 setInterval:200 setTimeout:201"
     },
@@ -567,9 +567,9 @@
       "symbols": ".scroll:3 .sh:5 .search:6 .search:7 .tabs:8 .tabs:9 .ink:9 .tab:10 .tab:11 .on:11 .list:12 .chat:13 .chat:14 .av:14 .chat:15 .nm:15 .chat:16 .bg:16 .chat:17 .active:17 .av:18 .av:19 .ch:19 .fab:20 .empty:21 .empty:22 .o10invb:23 .wall:25 .hd:26 .hd:27 .who:27 .hd:28 .tt:28 .pinbar:29 .day:30 .col:32 .msg:33 .bub:34 .msg:35 .in:35 .bub:35 .msg:35 .in:35 .first:35 .bub:35 .msg:36 .out:36 .bub:36 .msg:36 .out:36 .first:36 .bub:36 .msg:37 .in:37 .last:37 .bub:37 .msg:37 .out:37 .last:37 .bub:37 .bub:38 .mo:38 .cmp:40 .cmp:41 .box:41 .cmp:42 .cmp:43 .box:43 .ib:43 .menu:45 .menu:46 .menu:46 .it:46 .modal:47 .drawer:48 .info:49 .sres:50 .sr:50 .kbd:51 .hd:52 .col:52 .cmp:52 .chat:52 .av:52 .flame:58 .mini:58 .flame:58 .mini:58 .wi:58 .flame:58 .wi:58 .flame:58 .flame:59 .flame:59 .mini:59 .wi:59 .flame:59 .wi:60 .lock:60 .flame:60 .flame:61 .st:61 .flame:62 .aur:62 .flame:63 .still:63 .fbig:64 .fbig:65 .fbig:66 .flame:66 .fhead:67 .fhead:67 .fhead:68 .risk:68 .fhead:70 .sheet:73 .qst:73 .btn:73 .sheet:73 .fboost:73 .btn:73 .sheet:74 .qst:74 .btn:74 .qst:75 .qst:76 .qrw:77"
     },
     "feat10r.js": {
-      "sha": "e5fb74136095e6936daaae8369f3bd3a149191ec",
+      "sha": "71e00e8f45834f0faed82b722f9e80c4b8d6eca3",
       "summary": "---------- T15: реальные аудио/видеозвонки по P2P (WebRTC; сигналинг через данные dc: cinv/cacc/cdec/cend/cofr",
-      "symbols": "RT:3 isP2P:4 conn:5 newId:6 sdpOk:7 mediaErr:9 media:10 attachLocal:16 attachRemote:17 ensurePc:19 realCall:31 drawCall:38 tx:39 onInvite:42 drawCall:48 accept:51 attachLocal:56 onAccepted:60 clearInterval:62 flushCand:67 onOffer:68 onAnswer:74 onCand:78 cleanup:96 clearTimeout:98 $$:100 _sc:104"
+      "symbols": "RT:3 isP2P:4 conn:5 newId:6 sdpOk:7 mediaErr:9 media:10 attachLocal:16 attachRemote:17 tune:19 restart:20 ensurePc:21 realCall:34 drawCall:41 tx:42 onInvite:45 drawCall:51 accept:54 attachLocal:59 onAccepted:63 clearInterval:65 flushCand:70 onOffer:71 onAnswer:77 onCand:81 cleanup:99 clearTimeout:101 $$:103 _sc:107"
     }
   },
   "goal": "Орбита — мессенджер с P2P, личными и групповыми чатами.",
@@ -577,5 +577,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T15"
+  "active": "T1"
 }
