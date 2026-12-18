@@ -76,13 +76,12 @@
       "id": "T7",
       "title": "Смена темы/ночного режима лагает; синий квадрат фокуса",
       "files": [
-        "style.css",
-        "app3.js"
+        "style.css"
       ],
-      "accept": "Смена темы без лагов, остальные анимации не тронуты; нет синей рамки после клика/тапа",
-      "remaining": "Замер в браузере; проверить, что ночной режим идёт через setSkin",
+      "accept": "Нет синего квадрата при тапе/фокусе мышью; смена темы без лагов",
+      "remaining": "Проверка в браузере 390/1440 (тап по строке чата, переключение тем и ночного режима)",
       "state": "review",
-      "lastPatch": "T7: (1) рамка focus-visible теперь только в режиме клавиатуры (класс kbd на body включается по Tab, снимается по pointerdown) + прозрачный tap-highlight — синий квадрат после клика исчезает; (2) на время смены темы html получает .vtrun: transition:none, пауза анимаций и backdrop-filter:none у всех элементов — без каскада из сотен переходов и пересчёта размытий; сам эффект круга сохранён. Не измерено в браузере."
+      "lastPatch": "T7: синий квадрат — системная подсветка тапа (tap-highlight) была отключена только для button/a/.th/.chip/.opt; строки чатов, сообщения и другие div-ы с обработчиками её показывали. Отключена глобально через *, плюс :focus:not(:focus-visible){outline:none}. Клавиатурный фокус (body.kbd *:focus-visible) сохранён. Смена темы: T5 уже схлопывает applyLook и использует один View Transition с .vtrun (transition:none, без backdrop-filter). Замер в браузере на 390/1440 не выполнен — done не ставлю."
     },
     {
       "id": "T8",
@@ -300,10 +299,13 @@
     }
   ],
   "errors": {},
-  "note": "Записаны 7 новых задач по выбору пользователя.",
-  "next": "Звонки (feat10r.js), затем файлы и очередь (feat10m.js), затем ручеёк (feat6.js).",
-  "changed": [],
+  "note": "T7: синий квадрат — системная подсветка тапа (tap-highlight) была отключена только для button/a/.th/.chip/.opt; строки чатов, сообщения и другие div-ы с обработчиками её показывали. Отключена глобально через *, плюс :focus:not(:focus-visible){outline:none}. Клавиатурный фокус (body.kbd *:focus-visible) сохранён. Смена темы: T5 уже схлопывает applyLook и использует один View Transition с .vtrun (transition:none, без backdrop-filter). Замер в браузере на 390/1440 не выполнен — done не ставлю.",
+  "next": "T9: кружок — превью камеры сразу, выбор камеры до записи; затем T10.",
+  "changed": [
+    "style.css"
+  ],
   "receipts": [
+    "8202387984554-4bbfd936-abf2-4879-b72f-526021dfac8a",
     "8202589594226-9e9ae948-f23f-43c6-b85d-64149f197b4b",
     "8202591030986-4af25cf8-bcab-4842-be76-c8bcf3202326",
     "8202591650484-fe062e7a-84c6-46a3-a031-d294948e9d48",
@@ -390,6 +392,10 @@
   ],
   "map": [
     {
+      "files": "style.css",
+      "purpose": "T7: синий квадрат — системная подсветка тапа (tap-highlight) была отключена только для button/a/.th/.chip/.opt; строки ч"
+    },
+    {
       "files": "smoke_common.js smoke_desktop.js smoke_mobile.js smoke_notify_mobile.js smoke_stage4.js smoke_stage5.js smoke_stage6.js smoke_stage7.js",
       "purpose": "7 старых JS-тестов переведены на общий smoke_common.js; проверка баннера стала устойчивой. Доступ на запись GitHub не по"
     },
@@ -404,10 +410,6 @@
     {
       "files": "feat9.js feat10m.js",
       "purpose": "P2P: сбор ICE до 4 с (было 7) и 0,7 с после внешнего адреса; первые попытки переподключения чаще, дальние реже (меньше ш"
-    },
-    {
-      "files": "feat10r.js feat9.js",
-      "purpose": "Звонки: удалён мёртвый TURN openrelay (тормозил сбор ICE); ICE-пул заранее, ICE-restart при обрыве, низкий jitter-буфер,"
     }
   ],
   "decisions": [
@@ -591,9 +593,9 @@
       "symbols": "require:1"
     },
     "style.css": {
-      "sha": "73c9b73eca270f569234513c37f125e834ef49b1",
+      "sha": "5d76fb9580a7acef38ae30a20366004da2de01a4",
       "summary": "Layout concept: three-column messenger. Chat list | conversation | contextual info panel; on phones it becomes",
-      "symbols": ".i:31 .kbd:34 #snd:35 .th:36 .chip:36 .opt:36 .vtrun:37 .vtrun:37 .vtrun:37 .noanim:38 .noanim:38 .noanim:38 .sel:40 .scroll:41 .scroll:42 .scroll:42 .app:44 .ib:47 .ib:48 .ib:49 .av:52 .av:53 .ch:53 .av:54 .i:54 .av:55 .on:55 .av:56 .online:56 .on:56 .side:59 .sh:60 .search:61 .search:62 .search:63 .search:64 .i:64 .kbd:65 .tabs:66 .tabs:67 .tab:68 .tab:69 .tab:70 .on:70 .tab:71 .tab:72 .on:72 .tabs:73 .ink:73 .list:74 .chat:75 .chat:76 .chat:77 .active:77 .chat:78 .bd:78 .chat:79 .r1:79 .chat:79 .r2:79 .chat:80 .nm:80 .chat:81 .nm:81 .chat:82 .tm:82 .chat:83 .pv:83 .chat:84 .pv:84 .chat:85 .pv:85 .ty:85 .chat:86 .bg:86 .chat:87 .bg:87 .mu:87 .chat:88 .pin:88 .chat:89 .active:89 .tm:89 .chat:89 .active:89 .pv:89 .chat:89 .active:89 .pv:89 .chat:89 .active:89 .nm:89 .chat:89 .active:89 .pin:89 .chat:89 .active:89 .tick:89 .chat:90 .active:90 .pv:90 .ty:90 .chat:91 .active:91 .bg:91 .chat:91 .active:91 .bg:91 .mu:91 .chat:92 .active:92 .av:92 .on:92 .tick:93 .ripple:94 .empty:96 .empty:97 .dots:98 .dots:99 .dots:100 .dots:100 .fab:103 .fab:104 .fab:104 .main:107 .wall:108 .wall:109 .wall:110 .hd:112 .hd:113 .back:113 .hd:114 .who:114 .hd:115 .who:115 .hd:116 .tt:116 .hd:117 .tt:117 .hd:118 .tt:118 .hd:119 .tt:119 .on:119 .pinbar:120 .pinbar:121 .pinbar:122 .pinbar:122 .pinbar:123 .pane:125 .pane:126 .swap:126 .msgs:128 .msgs:129 .smooth:129 .col:130 .day:131 .msg:132 .msg:133 .first:133 .msg:134 .out:134 .msg:135 .sp:135 .msg:136 .av:136 .bub:137 .msg:138 .in:138 .bub:138 .msg:138 .in:138 .first:138 .bub:138 .msg:138 .in:138 .last:138 .bub:138 .msg:139 .out:139 .bub:139 .msg:139 .out:139 .first:139 .bub:139 .msg:139 .out:139 .last:139 .bub:139 .msg:140 .last:140 .bub:140 .msg:141 .in:141 .last:141 .bub:141 .msg:142 .out:142 .last:142 .bub:142 .msg:143 .hl:143 .bub:143 .msg:145 .new:145 .msg:146 .out:146 .new:146 .msg:146 .in:146 .new:146 .msg:148 .stag:148 .sender:149 .meta:150 .msg:151 .out:151 .meta:151 .meta:152 .meta:153 .ed:153 .fwd:154 .msg:154 .out:154 .fwd:154 .fwd:155 .rq:156 .rq:157 .msg:158 .out:158 .rq:158 .msg:158 .out:158 .rq:158 .rq:159 .msg:159 .out:159 .rq:159 .rq:160 .ph:161 .ph:162 .ph:163 .big:164 .msg:165 .bigm:165 .bub:165 .msg:165 .bigm:165 .bub:165 .msg:165 .bigm:165 .meta:165 .vc:167 .vc:168 .pl:168 .msg:169 .out:169 .vc:169 .pl:169 .vc:170 .pl:170 .vc:171 .pl:171 .wf:172 .wf:173 .wf:174 .p:174 .vc:175 .fl:176 .fl:177 .ic:177 .fl:178 .ic:178 .msg:179 .out:179 .fl:179 .ic:179 .fl:180 .fl:180 .code:181 .code:182 .code:183 .code:184 .code:185 .k:185 #ff7b9c:185 .code:185 .s:185 .code:185 .c:185 .code:185 .f:185 .lk:186 .lk:187 .msg:187 .out:187 .lk:187 .lk:188 .msg:188 .out:188 .lk:188 .lk:189 .lk:189 .poll:190 .poll:191 .poll:191 .po:192 .po:193 .rd:193 .po:194 .sel:194 .rd:194 .msg:195 .out:195 .po:195 .sel:195 .rd:195 .po:196 .rd:196 .po:196 .sel:196 .rd:196 .po:197 .pc:197 .po:198 .tx:198 .po:199 .br:199 .po:200 .br:200 .msg:201 .out:201 .po:201 .br:201 #fff:201 .po:201 .br:201 .rx:202 .rx:203 .rx:204 .me:204 .msg:205 .out:205 .rx:205 #fff:205 .msg:205 .out:205 .rx:205 .me:205 .rx:206 .msg:207 .pending:207 .bub:207 .post:210 .post:211 .new:211 .post:212 .stag:212 .post:213 .ph:213 .post:213 .ph:213 .post:214 .pb:214 .post:215 .pb:215 .post:216 .pb:216 .post:217 .pf:217 .post:218 .pf:218 .sp:218 .post:218 .pf:218 .post:219 .pf:219 .post:220 .rx:220 .post:221 .rx:221 .post:222 .ph:222 .post:223 .code:223 .post:224 .lk:224 .cmp:227 .cmp:228 .row:228 .cmp:229 .box:229 .cmp:230 .cmp:231 .cmp:232 .box:232 .ib:232 .snd:233 .snd:234 .snd:235 .snd:236 .mic:236 .snd:236 .go:236 .snd:237 .has:237 .mic:237 .snd:237 .has:237 .go:237 .replybar:238 .replybar:239 .replybar:240 .replybar:240 .replybar:241 .chbar:243 .chbar:244 .popup:245 .popup:247 .popup:248 .popup:249 .ci:249 .popup:250 .ci:250 .emo:251 .emo:252 .g:252 .emo:253 .g:253 .emo:254 .g:254 .toBot:255 .toBot:256 .show:256 .toBot:256 .toBot:257 .info:260 .app:261 .info-open:261 .info:261 .info:262 .ih:262 .info:263 .ib0:263 .hero:264 .hero:265 .av:265 .hero:266 .hero:267 .hero:267 .on:267 .kv:268 .kv:269 .kv:270 .kv:271 .kv:271 .kv:271 .sep:272 .itabs:273 .itabs:274 .itabs:275 .on:275 .itabs:276 .itabs:277 .on:277 .mg:278 .mg:279 .mg:280 .mg:280 .mem:282"
+      "symbols": ".i:31 .kbd:34 #snd:35 .th:38 .chip:38 .opt:38 .vtrun:39 .vtrun:39 .vtrun:39 .noanim:40 .noanim:40 .noanim:40 .sel:42 .scroll:43 .scroll:44 .scroll:44 .app:46 .ib:49 .ib:50 .ib:51 .av:54 .av:55 .ch:55 .av:56 .i:56 .av:57 .on:57 .av:58 .online:58 .on:58 .side:61 .sh:62 .search:63 .search:64 .search:65 .search:66 .i:66 .kbd:67 .tabs:68 .tabs:69 .tab:70 .tab:71 .tab:72 .on:72 .tab:73 .tab:74 .on:74 .tabs:75 .ink:75 .list:76 .chat:77 .chat:78 .chat:79 .active:79 .chat:80 .bd:80 .chat:81 .r1:81 .chat:81 .r2:81 .chat:82 .nm:82 .chat:83 .nm:83 .chat:84 .tm:84 .chat:85 .pv:85 .chat:86 .pv:86 .chat:87 .pv:87 .ty:87 .chat:88 .bg:88 .chat:89 .bg:89 .mu:89 .chat:90 .pin:90 .chat:91 .active:91 .tm:91 .chat:91 .active:91 .pv:91 .chat:91 .active:91 .pv:91 .chat:91 .active:91 .nm:91 .chat:91 .active:91 .pin:91 .chat:91 .active:91 .tick:91 .chat:92 .active:92 .pv:92 .ty:92 .chat:93 .active:93 .bg:93 .chat:93 .active:93 .bg:93 .mu:93 .chat:94 .active:94 .av:94 .on:94 .tick:95 .ripple:96 .empty:98 .empty:99 .dots:100 .dots:101 .dots:102 .dots:102 .fab:105 .fab:106 .fab:106 .main:109 .wall:110 .wall:111 .wall:112 .hd:114 .hd:115 .back:115 .hd:116 .who:116 .hd:117 .who:117 .hd:118 .tt:118 .hd:119 .tt:119 .hd:120 .tt:120 .hd:121 .tt:121 .on:121 .pinbar:122 .pinbar:123 .pinbar:124 .pinbar:124 .pinbar:125 .pane:127 .pane:128 .swap:128 .msgs:130 .msgs:131 .smooth:131 .col:132 .day:133 .msg:134 .msg:135 .first:135 .msg:136 .out:136 .msg:137 .sp:137 .msg:138 .av:138 .bub:139 .msg:140 .in:140 .bub:140 .msg:140 .in:140 .first:140 .bub:140 .msg:140 .in:140 .last:140 .bub:140 .msg:141 .out:141 .bub:141 .msg:141 .out:141 .first:141 .bub:141 .msg:141 .out:141 .last:141 .bub:141 .msg:142 .last:142 .bub:142 .msg:143 .in:143 .last:143 .bub:143 .msg:144 .out:144 .last:144 .bub:144 .msg:145 .hl:145 .bub:145 .msg:147 .new:147 .msg:148 .out:148 .new:148 .msg:148 .in:148 .new:148 .msg:150 .stag:150 .sender:151 .meta:152 .msg:153 .out:153 .meta:153 .meta:154 .meta:155 .ed:155 .fwd:156 .msg:156 .out:156 .fwd:156 .fwd:157 .rq:158 .rq:159 .msg:160 .out:160 .rq:160 .msg:160 .out:160 .rq:160 .rq:161 .msg:161 .out:161 .rq:161 .rq:162 .ph:163 .ph:164 .ph:165 .big:166 .msg:167 .bigm:167 .bub:167 .msg:167 .bigm:167 .bub:167 .msg:167 .bigm:167 .meta:167 .vc:169 .vc:170 .pl:170 .msg:171 .out:171 .vc:171 .pl:171 .vc:172 .pl:172 .vc:173 .pl:173 .wf:174 .wf:175 .wf:176 .p:176 .vc:177 .fl:178 .fl:179 .ic:179 .fl:180 .ic:180 .msg:181 .out:181 .fl:181 .ic:181 .fl:182 .fl:182 .code:183 .code:184 .code:185 .code:186 .code:187 .k:187 #ff7b9c:187 .code:187 .s:187 .code:187 .c:187 .code:187 .f:187 .lk:188 .lk:189 .msg:189 .out:189 .lk:189 .lk:190 .msg:190 .out:190 .lk:190 .lk:191 .lk:191 .poll:192 .poll:193 .poll:193 .po:194 .po:195 .rd:195 .po:196 .sel:196 .rd:196 .msg:197 .out:197 .po:197 .sel:197 .rd:197 .po:198 .rd:198 .po:198 .sel:198 .rd:198 .po:199 .pc:199 .po:200 .tx:200 .po:201 .br:201 .po:202 .br:202 .msg:203 .out:203 .po:203 .br:203 #fff:203 .po:203 .br:203 .rx:204 .rx:205 .rx:206 .me:206 .msg:207 .out:207 .rx:207 #fff:207 .msg:207 .out:207 .rx:207 .me:207 .rx:208 .msg:209 .pending:209 .bub:209 .post:212 .post:213 .new:213 .post:214 .stag:214 .post:215 .ph:215 .post:215 .ph:215 .post:216 .pb:216 .post:217 .pb:217 .post:218 .pb:218 .post:219 .pf:219 .post:220 .pf:220 .sp:220 .post:220 .pf:220 .post:221 .pf:221 .post:222 .rx:222 .post:223 .rx:223 .post:224 .ph:224 .post:225 .code:225 .post:226 .lk:226 .cmp:229 .cmp:230 .row:230 .cmp:231 .box:231 .cmp:232 .cmp:233 .cmp:234 .box:234 .ib:234 .snd:235 .snd:236 .snd:237 .snd:238 .mic:238 .snd:238 .go:238 .snd:239 .has:239 .mic:239 .snd:239 .has:239 .go:239 .replybar:240 .replybar:241 .replybar:242 .replybar:242 .replybar:243 .chbar:245 .chbar:246 .popup:247 .popup:249 .popup:250 .popup:251 .ci:251 .popup:252 .ci:252 .emo:253 .emo:254 .g:254 .emo:255 .g:255 .emo:256 .g:256 .toBot:257 .toBot:258 .show:258 .toBot:258 .toBot:259 .info:262 .app:263 .info-open:263 .info:263 .info:264 .ih:264 .info:265 .ib0:265 .hero:266 .hero:267 .av:267 .hero:268 .hero:269 .hero:269 .on:269 .kv:270 .kv:271 .kv:272 .kv:273 .kv:273 .kv:273 .sep:274 .itabs:275 .itabs:276 .itabs:277 .on:277 .itabs:278 .itabs:279 .on:279 .mg:280 .mg:281 .mg:282 .mg:282 .mem:2"
     },
     "tests/smoke_agent.py": {
       "sha": "959e0c7f82f38afc33889ddbc6ee0728857d5af5",
@@ -641,5 +643,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T20"
+  "active": "T9"
 }
