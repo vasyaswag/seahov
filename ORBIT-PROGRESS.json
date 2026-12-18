@@ -101,9 +101,9 @@
         "feat5.js"
       ],
       "accept": "При входе в режим кружка виден превью, камеру можно выбрать до старта записи",
-      "remaining": "Проверка на устройстве; визуальная доводка .vrec.pre",
+      "remaining": "Проверка на устройстве (смена камеры на Android/iOS); визуальная доводка .vrec.pre",
       "state": "review",
-      "lastPatch": "T9: превью кружка до записи (.vrec.pre): живая камера, выбор/смена камеры (запоминается в S.cam), «Записать»/«Закрыть»; recMedia берёт уже открытый поток — без задержки. Камера гаснет при закрытии и смене чата. Без превью (режим video из настроек) старая задержка остаётся. Не проверено на устройстве."
+      "lastPatch": "T9: preSwitch теперь сначала останавливает текущий поток и только потом открывает другую камеру (на многих Android вторая камера не открывается, пока активна первая — NotReadableError). При ошибке возвращается прежняя камера, превью не остаётся чёрным; пока идёт смена, p.stream=null защищает от двойного тапа по кнопке. Остальное (vrecShow убирает .vrec.pre, recMedia забирает PRE.stream, камера гаснет при закрытии) проверено чтением кода. На устройстве не проверено."
     },
     {
       "id": "T10",
@@ -299,12 +299,13 @@
     }
   ],
   "errors": {},
-  "note": "T7: синий квадрат — системная подсветка тапа (tap-highlight) была отключена только для button/a/.th/.chip/.opt; строки чатов, сообщения и другие div-ы с обработчиками её показывали. Отключена глобально через *, плюс :focus:not(:focus-visible){outline:none}. Клавиатурный фокус (body.kbd *:focus-visible) сохранён. Смена темы: T5 уже схлопывает applyLook и использует один View Transition с .vtrun (transition:none, без backdrop-filter). Замер в браузере на 390/1440 не выполнен — done не ставлю.",
-  "next": "T9: кружок — превью камеры сразу, выбор камеры до записи; затем T10.",
+  "note": "T9: preSwitch теперь сначала останавливает текущий поток и только потом открывает другую камеру (на многих Android вторая камера не открывается, пока активна первая — NotReadableError). При ошибке возвращается прежняя камера, превью не остаётся чёрным; пока идёт смена, p.stream=null защищает от двойного тапа по кнопке. Остальное (vrecShow убирает .vrec.pre, recMedia забирает PRE.stream, камера гаснет при закрытии) проверено чтением кода. На устройстве не проверено.",
+  "next": "T10: ложное «прямое соединение недоступно» после успешной связи.",
   "changed": [
-    "style.css"
+    "feat5.js"
   ],
   "receipts": [
+    "8202387934751-805ce901-17cf-46fa-803a-5ab4f5e6262d",
     "8202387984554-4bbfd936-abf2-4879-b72f-526021dfac8a",
     "8202589594226-9e9ae948-f23f-43c6-b85d-64149f197b4b",
     "8202591030986-4af25cf8-bcab-4842-be76-c8bcf3202326",
@@ -392,6 +393,10 @@
   ],
   "map": [
     {
+      "files": "feat5.js",
+      "purpose": "T9: preSwitch теперь сначала останавливает текущий поток и только потом открывает другую камеру (на многих Android втора"
+    },
+    {
       "files": "style.css",
       "purpose": "T7: синий квадрат — системная подсветка тапа (tap-highlight) была отключена только для button/a/.th/.chip/.opt; строки ч"
     },
@@ -406,10 +411,6 @@
     {
       "files": "tests/smoke_p2p.py tests/smoke_p2p_lib.py tests/smoke_stage9.py smoke_common.js",
       "purpose": "Тесты обновлены под шаг телефона. Локально прошли stage9, p2p (один нестабильный таймаут на первом прогоне, повтор прошё"
-    },
-    {
-      "files": "feat9.js feat10m.js",
-      "purpose": "P2P: сбор ICE до 4 с (было 7) и 0,7 с после внешнего адреса; первые попытки переподключения чаще, дальние реже (меньше ш"
     }
   ],
   "decisions": [
@@ -508,7 +509,7 @@
       "symbols": "toggleArch:8 toast:10 applyChatLook:17 openChatLook:25 get:26 html:27 $$:40 callable:45 callBtn:46 chatMenuExtra:47 extraRows:51 r:52 infoAct6:57 fmtDur:65 peerKey:66 callLog:67 addMsg:69 startCall:72 drawCall:76 incomingCall:80 drawCall:83 ringStart:85 connectCall:86 endCall:93 callLog:103 drawCall:105 updCall:112 updCall:114 $:117 $:118 b:120 $:121 b:122 incLoop:138 incLoop:140 incLoop:141"
     },
     "feat5.js": {
-      "sha": "5c9774eccaf9e4c93d9c2758ee9e33896d17aa9b",
+      "sha": "1f1fc2b457105c0ba1ddc12223a65465ca241f94",
       "summary": "---------- Этап 7: настоящий голос, видеосообщения-квадратики ---------- ",
       "symbols": "audPlay:9 audSeek:10 audStop:11 clean:12 audC:13 vidC:14 pickMime:15 getMedia:16 toggleRecMode:21 toast:24 recBegin:26 recMedia:35 recMedia:37 audioRec:52 vrecShow:59 hideVrec:67 camLabel:68 camStart:73 mirrored:78 camLabel:89 camSwitch:91 camFlip:102 ds:105 camMenu:111 showMenu:114 recCleanup:116 clearInterval:117 recEnd:120 done:123 send:129 $:135 $:139 upH:145 $:152 $:156 vidHTML:163 vidStop:168 c:170 vidPlay:174 c:175 mkAmb:184 preDev:188 preName:189 preHide:190 preLabel:191 preOpen:192 $:196 preSwitch:201 preCams:202 setInterval:207"
     },
@@ -643,5 +644,5 @@
   "generated": [
     "index.html"
   ],
-  "active": "T9"
+  "active": "T10"
 }
